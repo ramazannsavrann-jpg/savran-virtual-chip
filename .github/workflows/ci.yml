@@ -25,6 +25,7 @@ jobs:
       - run: python3 sha256-virtual-asic/tests/run_rtl_tests.py --unroll 1,2,4,8,16 --n 200
       - run: sudo apt-get install -y yosys
       - run: python3 sha256-virtual-asic/synth/run_synth.py --unroll 1,2,4,8,16
+      - run: python3 sha256-virtual-asic/synth/run_synth_sky130.py --unroll 1,2,4
       - uses: actions/upload-artifact@v4
         with:
           name: rtl-results
