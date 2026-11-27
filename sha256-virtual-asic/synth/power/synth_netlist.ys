@@ -7,5 +7,6 @@ setundef -zero
 hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
 splitnets -ports
 opt_clean
+rename -top sha256d_miner
 write_verilog -noattr -noexpr sha256-virtual-asic/synth/power/out/miner_netlist.v
 tee -o sha256-virtual-asic/synth/power/out/stat.txt stat -liberty LIBPATH
