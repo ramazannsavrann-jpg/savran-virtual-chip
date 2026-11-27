@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-27 14:10 (Türkiye). Kota dolarsa çalışma 18:02'de buradan sürer.
+Son güncelleme: 2026-11-28 00:50 (Türkiye).
 
 ---
 
@@ -86,6 +86,7 @@ Doğru teknik yol (pozitif ve dürüst):
 | 2026-11-27 | Altyapı araştırması (`docs/research/2026-11-27-infrastructure-options.md`) | AWS F2 $1,98/saat, Tiny Tapeout tarihleri doğrulandı; XaxaMining testnet4 doğrulanamadı |
 | 2026-11-27 | EXP-0003 regtest uçtan uca madencilik (`remote-mining/`) | 5 share kabul, Bitcoin Core 5 bloğu zincire ekledi, coinbase bizim adrese ödedi |
 | 2026-11-27 | EXP-0002 C++ yazılım backend'i (`software-backend/`) | Scalar + SHA-NI FUNCTIONAL; 2 vCPU Xeon'da 15,96 MH/s (ölçüm) |
+| 2026-11-28 | RPS=4 simülasyon testi + EXP-0012 RPS=2 PNR planı | RPS=4 FUNCTIONAL; plan + config hazır |
 | 2026-11-27 | EXP-0001 sky130 sentezi | En iyi alan verimi UNROLL=2: ~40 M sıkıştırma/s/mm² (SYNTH:sky130); pipeline'sız açma verimi düşürüyor |
 
 ## 6. Ekip
@@ -117,6 +118,10 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
      0. ~~GÜÇ TABANI~~ YAPILDI (EXP-0009, docs/benchmarks/2026-11-27-miner-power-baseline.md, vektörsüz SYNTH:sky130): 0,75–1,18 W @200 MHz = ~3.700–5.900 J/TH; 78.595 flip-flop, gücün %76–92si FF+saat. EN BÜYÜK KALDIRAÇ: FF sayısını azaltmak (az aşama, AsicBoost, latch). Sırada: PNR gücüyle doğrula.
      0a. EXP-0010 TAM MADENCİ PNR BİTTİ (docs/benchmarks/2026-11-27-miner-core-v1-pnr.md, PNR:sky130): 147,4 MHz, 3,848 mm² hücre, 2,20 W, ≈11.000 J/TH, güç FF %42,8 + saat ağacı %28,3 = %71. 31 DRC ihlali kaldı. Sentez sayıları ~2× iyimser.
      0c. EXP-0011 SONUÇ (docs/benchmarks/2026-11-28-miner-rps-sweep.md, SYNTH:sky130): RPS=2 → yoğunluk -%17, hash başına enerji -%40; RPS=3 → -%33 / -%53; RPS=4 (henüz simüle edilmedi) → -%48 / -%60. SIRADAKİ: RPS=2'yi PNR ile doğrula, RPS=4 simülasyon testi.
+     0d. (2026-11-28) RPS=4 SİMÜLASYON TESTİ GEÇTİ: FUNCTIONAL (1.830 çıktı, 0 hata, genesis nonce bulundu). RPS=2 ve RPS=4 testleri CI'da.
+         RPS=2 PNR PLANI HAZIR: docs/plans/EXP-0012-rps2-pnr-plan.md, config eda/pnr/miner_rps2/ (VERILOG_TOP_PARAMS = RPS 2, saat 10 ns),
+         cloud_pnr.sh artık __CONFIG__ / __NICK__ yer tutucularıyla. Maliyet: CPX62 $0,2452/saat → ≈ $0,50 (en kötü 6 saat ≈ $1,47).
+         BEKLEYEN: kurucunun yeni Hetzner API token'ı + deploy key ekleme onayı. SIRADAKİ: sunucuyu aç, PNR çalıştır, kabul ölçütüne göre değerlendir.
      0b. EXP-0011 RPS taraması (aşama başına 2/3/4 tur, FF azaltma) ana oturumda başlatıldı (2026-11-27 23:20). RPS=3/4 sonucu bu dosyada yoksa yeniden çalıştır: `bash sha256-virtual-asic/synth/power/rps_sweep.sh "3 4" 5000` (her RPS ~20 dk, 2 CPU) ve abc_rps*.log'dan fmax al; sonra RPS=2'yi ORFS PNR ile doğrula (sentez ~2× iyimser). Gece döngüsü buna DOKUNMASIN. RPS=2 ilk sonuç: FF 78.595→39.747, alan 2,79→2,03 mm², döngü başına enerji -%39 (SYNTH:sky130, act 0,25).
      GECE DÖNGÜSÜNÜN İLK İŞİ: EXP-JC1 (madde 4, düşük emek) ya da EXP-AB1 ablasyonu (W zincirinin alan/güç payı).
      1. EXP-AB1 AsicBoost (arXiv:1604.00575, BIP 310): hash-1 W zinciri N versiyonla paylaşılır; hesap N=4 → %18,75. Önce ablasyon: W zincirinin alan payını ölç. Kabul: N=4'te ≥ +%10 hash/s/mm².
