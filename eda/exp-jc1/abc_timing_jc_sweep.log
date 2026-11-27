@@ -1,0 +1,4 @@
+ABC command line: "read_lib -w /root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib; read_blif t2_jc.blif; strash; map -D 5000; sweep; buffer; topo; stime".
+
+Parsing finished successfully.  Parsing time =     0.08 sec
+segfault (exit 139) with opt_clean -purge + sweep

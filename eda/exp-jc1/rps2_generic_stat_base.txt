@@ -1,0 +1,26 @@
+
+6. Printing statistics.
+
+=== $paramod\sha256d_miner\RPS=32'00000000000000000000000000000010 ===
+
+   Number of wires:             236625
+   Number of wire bits:         568196
+   Number of public wires:        2936
+   Number of public wire bits:  334284
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             286346
+     $_ANDNOT_                   49908
+     $_AND_                       6224
+     $_DFF_P_                    39740
+     $_MUX_                       3840
+     $_NAND_                      4861
+     $_NOR_                      34304
+     $_NOT_                      18672
+     $_ORNOT_                     7554
+     $_OR_                       27722
+     $_SDFFE_PP0P_                   7
+     $_XNOR_                     40484
+     $_XOR_                      53030
+

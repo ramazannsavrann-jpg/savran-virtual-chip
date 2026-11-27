@@ -1,0 +1,70 @@
+
+12. Printing statistics.
+
+=== $paramod\sha256d_miner\RPS=32'00000000000000000000000000000001 ===
+
+   Number of wires:             666140
+   Number of wire bits:         666140
+   Number of public wires:      527602
+   Number of public wire bits:  527602
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             231828
+     sky130_fd_sc_hd__a211oi_1      81
+     sky130_fd_sc_hd__a21bo_1       14
+     sky130_fd_sc_hd__a21boi_0      54
+     sky130_fd_sc_hd__a21o_1      2057
+     sky130_fd_sc_hd__a21oi_1     4957
+     sky130_fd_sc_hd__a22o_1         2
+     sky130_fd_sc_hd__a311oi_1       8
+     sky130_fd_sc_hd__a31o_1         4
+     sky130_fd_sc_hd__a31oi_1      193
+     sky130_fd_sc_hd__a32o_1        15
+     sky130_fd_sc_hd__a32oi_1       17
+     sky130_fd_sc_hd__a41oi_1       32
+     sky130_fd_sc_hd__and2_0      4668
+     sky130_fd_sc_hd__and3_1       577
+     sky130_fd_sc_hd__and3b_1       51
+     sky130_fd_sc_hd__and4b_1        1
+     sky130_fd_sc_hd__buf_1          1
+     sky130_fd_sc_hd__clkinv_1    7069
+     sky130_fd_sc_hd__dfxtp_1    78595
+     sky130_fd_sc_hd__lpflow_inputiso1p_1    461
+     sky130_fd_sc_hd__lpflow_isobufsrc_1   1669
+     sky130_fd_sc_hd__maj3_1     15920
+     sky130_fd_sc_hd__mux2_1       260
+     sky130_fd_sc_hd__mux2i_1     3548
+     sky130_fd_sc_hd__nand2_1     5774
+     sky130_fd_sc_hd__nand2b_1    4068
+     sky130_fd_sc_hd__nand3_1     2289
+     sky130_fd_sc_hd__nand3b_1       1
+     sky130_fd_sc_hd__nand4_1       63
+     sky130_fd_sc_hd__nand4b_1       3
+     sky130_fd_sc_hd__nor2_1      9227
+     sky130_fd_sc_hd__nor2b_1      963
+     sky130_fd_sc_hd__nor3_1      1812
+     sky130_fd_sc_hd__nor3b_1        9
+     sky130_fd_sc_hd__nor4_1       132
+     sky130_fd_sc_hd__nor4b_1        3
+     sky130_fd_sc_hd__o2111ai_1      2
+     sky130_fd_sc_hd__o211a_1        1
+     sky130_fd_sc_hd__o211ai_1      39
+     sky130_fd_sc_hd__o21a_1      3557
+     sky130_fd_sc_hd__o21ai_0     6922
+     sky130_fd_sc_hd__o21ba_1       10
+     sky130_fd_sc_hd__o21bai_1    1177
+     sky130_fd_sc_hd__o22a_1         1
+     sky130_fd_sc_hd__o311ai_0      10
+     sky130_fd_sc_hd__o31a_1        69
+     sky130_fd_sc_hd__o31ai_1       78
+     sky130_fd_sc_hd__o32a_1        31
+     sky130_fd_sc_hd__or3_1       1770
+     sky130_fd_sc_hd__or4_1         13
+     sky130_fd_sc_hd__xnor2_1    44113
+     sky130_fd_sc_hd__xnor3_1     1090
+     sky130_fd_sc_hd__xor2_1     25046
+     sky130_fd_sc_hd__xor3_1      3301
+
+   Chip area for module '$paramod\sha256d_miner\RPS=32'00000000000000000000000000000001': 2789419.024000
+

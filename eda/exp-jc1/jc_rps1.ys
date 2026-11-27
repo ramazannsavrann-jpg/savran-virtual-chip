@@ -1,0 +1,12 @@
+read_verilog -sv sha256-virtual-asic/rtl/sha256d_miner.sv sha256-virtual-asic/rtl/sha256d_miner_jc.sv
+chparam -set RPS 1 sha256d_miner_jc
+synth -top sha256d_miner_jc -flatten
+dfflibmap -liberty /root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib -D 5000
+opt_clean
+setundef -zero
+hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+splitnets -ports
+opt_clean
+write_verilog -noattr -noexpr /tmp/claude-0/jc/jc_rps1.v
+tee -o /tmp/claude-0/jc/jc_stat_rps1.txt stat -liberty /root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib

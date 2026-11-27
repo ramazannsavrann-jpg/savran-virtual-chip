@@ -1,0 +1,9 @@
+ABC command line: "read_lib -w /root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib; read_blif t_base.blif; strash; map -D 5000; buffer; topo; stime".
+
+Parsing finished successfully.  Parsing time =     0.08 sec
+Library "sky130_fd_sc_hd__tt_025C_1v80" from "/root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.11 sec
+Memory =   19.81 MB. Time =     0.11 sec
+Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+Warning: Constant-0 drivers added to 12652 non-driven nets in network "$paramod\sha256d_miner\RPS?32'00000000000000000000000000000001":
+ha[0].r.st_in[0], ha[0].r.st_in[1], ha[0].r.st_in[2], ha[0].r.st_in[3] ...
+WireLoad = "none"  Gates = 290721 ( 30.7 %)   Cap =  3.6 ff (  0.0 %)   Area =  1974198.38 (100.0 %)   Delay =  4982.07 ps  (  1.1 %)               
