@@ -23,7 +23,8 @@ ROOT = os.path.dirname(HERE)
 RTL = os.path.join(ROOT, "rtl", "sha256_core.sv")
 RTL_PIPE = os.path.join(ROOT, "rtl", "sha256_pipe.sv")
 DESIGNS = {"core": (RTL, "sha256_core", "UNROLL"), "pipe": (RTL_PIPE, "sha256_pipe", "STAGES"),
-           "pipe_pc": (os.path.join(ROOT, "rtl", "sha256_pipe_pc.sv"), "sha256_pipe_pc", "STAGES")}
+           "pipe_pc": (os.path.join(ROOT, "rtl", "sha256_pipe_pc.sv"), "sha256_pipe_pc", "STAGES"),
+           "pipe_csa": (os.path.join(ROOT, "rtl", "sha256_pipe_csa.sv"), "sha256_pipe_csa", "STAGES")}
 CORNER = "tt_025C_1v80"
 LIB_URL = ("https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/master/"
            f"flow/platforms/sky130hd/lib/sky130_fd_sc_hd__{CORNER}.lib")
@@ -100,7 +101,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--unroll", default="1,2,4,8,16")
     ap.add_argument("--target-ps", type=int, default=5000)
-    ap.add_argument("--design", choices=["core", "pipe", "pipe_pc"], default="core")
+    ap.add_argument("--design", choices=["core", "pipe", "pipe_pc", "pipe_csa"], default="core")
     args = ap.parse_args()
     lib = ensure_lib()
     results = [synth(int(u), lib, args.target_ps, args.design) for u in args.unroll.split(",")]

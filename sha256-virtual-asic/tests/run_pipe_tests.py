@@ -20,7 +20,8 @@ sys.path.insert(0, os.path.join(ROOT, "golden"))
 import run_rtl_tests as rt  # noqa: E402
 import sha256_golden as g  # noqa: E402
 
-DESIGNS = {"pipe": ("sha256_pipe.sv", "tb_sha256_pipe", 0), "pipe_pc": ("sha256_pipe_pc.sv", "tb_sha256_pipe_pc", 1)}
+DESIGNS = {"pipe": ("sha256_pipe.sv", "tb_sha256_pipe", 0), "pipe_pc": ("sha256_pipe_pc.sv", "tb_sha256_pipe_pc", 1),
+           "pipe_csa": ("sha256_pipe_csa.sv", "tb_sha256_pipe_csa", 1)}
 
 
 def run(stages: int, vecs, design: str = "pipe") -> tuple[int, int, int]:
