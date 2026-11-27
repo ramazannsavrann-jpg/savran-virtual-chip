@@ -10,7 +10,9 @@
 //
 // Benchmarks hash a fixed test header; this program does not connect to any pool.
 
+#include <algorithm>
 #include <atomic>
+#include <climits>
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
@@ -205,21 +207,32 @@ int main(int argc, char** argv) {
         CompressFn fn = pick(argv[5]);
         int threads = std::atoi(argv[6]);
         Job j = make_job(header);
+        // Optional: explicit share target (64 hex, big-endian) and a hit limit.
+        if (argc >= 8 && std::string(argv[7]) != "bits") {
+            auto tb = from_hex(argv[7]);
+            for (int i = 0; i < 8; ++i) j.target[i] = be32(&tb[4 * i]);
+        }
+        size_t max_hits = argc >= 9 ? std::stoul(argv[8]) : SIZE_MAX;
+        std::atomic<bool> enough{false};
         bool er = target_allows_early_reject(j);
         std::vector<uint32_t> hits;
         std::mutex mu;
         std::vector<std::thread> pool;
         for (int t = 0; t < threads; ++t) {
             pool.emplace_back([&, t] {
-                for (uint64_t n = start + t; n < start + count; n += threads) {
+                for (uint64_t n = start + t; n < start + count && !enough.load(std::memory_order_relaxed);
+                     n += threads) {
                     if (try_nonce(j, uint32_t(n), fn, er)) {
                         std::lock_guard<std::mutex> lk(mu);
                         hits.push_back(uint32_t(n));
+                        if (hits.size() >= max_hits) enough = true;
                     }
                 }
             });
         }
         for (auto& th : pool) th.join();
+        std::sort(hits.begin(), hits.end());
+        if (hits.size() > max_hits) hits.resize(max_hits);
         for (uint32_t n : hits) std::printf("%u\n", n);
         return 0;
     }
