@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-27
+Son güncelleme: 2026-11-27 14:10 (Türkiye). Kota dolarsa çalışma 18:02'de buradan sürer.
 
 ---
 
@@ -72,6 +72,8 @@ Doğru teknik yol (pozitif ve dürüst):
 | 2026-11-27 | RTL döngü sayıları | UNROLL 1/2/4/8/16 → 65/33/17/9/5 saat (SIM) |
 | 2026-11-27 | Yosys generic sentez | 5.986 / 7.976 / 11.691 / 19.513 / 35.239 hücre (SYNTH:generic, yalnız göreli) |
 | 2026-11-27 | 9 ajan + 11 skill (`.claude/`) | Kuruldu |
+| 2026-11-27 | EXP-0004 pipeline'lı çekirdek (kısmi) | 7 varyant FUNCTIONAL; STAGES=32 → 87,3 M sıkıştırma/s/mm² (SYNTH:sky130), iteratifin 2,2 katı |
+| 2026-11-27 | Altyapı araştırması (`docs/research/2026-11-27-infrastructure-options.md`) | AWS F2 $1,98/saat, Tiny Tapeout tarihleri doğrulandı; XaxaMining testnet4 doğrulanamadı |
 | 2026-11-27 | EXP-0003 regtest uçtan uca madencilik (`remote-mining/`) | 5 share kabul, Bitcoin Core 5 bloğu zincire ekledi, coinbase bizim adrese ödedi |
 | 2026-11-27 | EXP-0002 C++ yazılım backend'i (`software-backend/`) | Scalar + SHA-NI FUNCTIONAL; 2 vCPU Xeon'da 15,96 MH/s (ölçüm) |
 | 2026-11-27 | EXP-0001 sky130 sentezi | En iyi alan verimi UNROLL=2: ~40 M sıkıştırma/s/mm² (SYNTH:sky130); pipeline'sız açma verimi düşürüyor |
@@ -92,12 +94,26 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
 2. ~~sky130 sentezi~~ (tamam, EXP-0001, `docs/benchmarks/2026-11-27-sha256-core-sky130.md`)
 3. ~~C++ SHA-256d motoru~~ (tamam, EXP-0002: 2 vCPU SHA-NI ile 15,96 MH/s ölçüldü)
 4. ~~Stratum V1 istemcisi + test havuzu, Bitcoin Core regtest~~ (tamam, EXP-0003: 5/5 share kabul, 5 blok zincirde)
-5. **EXP-0004: pipeline'lı SHA-256 çekirdeği + ilk otomatik arama döngüsü (GA + Optuna)**  ← SIRADAKİ
+5. **EXP-0004: pipeline'lı SHA-256 çekirdeği**  ← DEVAM EDİYOR
+   - Yapıldı: `rtl/sha256_pipe.sv` (STAGES 1–64), 7 varyant FUNCTIONAL, CI testi `tests/run_pipe_tests.py`
+   - sky130: STAGES=64 → 83,7 M; STAGES=32 → **87,3 M** sıkıştırma/s/mm² (en iyi). STAGES=16 ve 8 eksik.
+   - SIRADAKİ KOMUT (her biri 5–10 dk, arka planda çalıştır):
+     `python3 sha256-virtual-asic/synth/run_synth_sky130.py --design pipe --unroll 16`
+     `python3 sha256-virtual-asic/synth/run_synth_sky130.py --design pipe --unroll 8`
+     Sonuçları `docs/benchmarks/2026-11-27-sha256-pipe-sky130.md` tablosuna yaz.
+   - Sonra: ilk otomatik arama döngüsü `chip-design-engine/` (Optuna; uzay: mimari × UNROLL/STAGES × çekirdek sayısı;
+     kademe: analitik model → Verilator FUNCTIONAL → sky130 sentezi; her deneme design memory'ye JSONL)
 6. testnet4 testi (gerçek ağ protokolü, değersiz coin)
 7. Gerçek pool testi — yalnız kurucu onayıyla ve madenciliğe izin veren yetkili sunucuda
 8. Sonra: design memory, OpenROAD PNR, Stratum V2, GPU kernel, FPGA
 
-## 8. Ortam notları
+## 8. Kurucunun açık soruları / bekleyen konular
+
+- YouTube: kurucu, gizli bilgileri vermeden aşamaları anlatan videolar istiyor (İngilizce Savran AI TV kanalı).
+  Gösterilmeyecek: kod, SVIR, ajan talimatları, arama stratejisi, repo adresi. Abartılı "evde madencilik" vaadi yok.
+  EXP-0004 bitince ilk bölüm senaryosu önerilecek.
+
+## 9. Ortam notları
 
 - Araçlar: `apt-get install -y verilator iverilog yosys` (Verilator 5.020, Yosys 0.33). Python: `pip install pytest pyyaml jsonschema`.
 - Testler: `python3 -m pytest -q sha256-virtual-asic/tests svir software-backend`

@@ -23,6 +23,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y verilator
       - run: verilator --lint-only -Wall sha256-virtual-asic/rtl/sha256_core.sv
       - run: python3 sha256-virtual-asic/tests/run_rtl_tests.py --unroll 1,2,4,8,16 --n 200
+      - run: python3 sha256-virtual-asic/tests/run_pipe_tests.py --stages 1,4,16,64 --n 100
       - run: sudo apt-get install -y yosys
       - run: python3 sha256-virtual-asic/synth/run_synth.py --unroll 1,2,4,8,16
       - run: python3 sha256-virtual-asic/synth/run_synth_sky130.py --unroll 1,2,4

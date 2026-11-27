@@ -21,6 +21,8 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RTL = os.path.join(ROOT, "rtl", "sha256_core.sv")
+RTL_PIPE = os.path.join(ROOT, "rtl", "sha256_pipe.sv")
+DESIGNS = {"core": (RTL, "sha256_core", "UNROLL"), "pipe": (RTL_PIPE, "sha256_pipe", "STAGES")}
 CORNER = "tt_025C_1v80"
 LIB_URL = ("https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/master/"
            f"flow/platforms/sky130hd/lib/sky130_fd_sc_hd__{CORNER}.lib")
@@ -34,14 +36,15 @@ def ensure_lib() -> str:
     return LIB
 
 
-def synth(unroll: int, lib: str, target_ps: int) -> dict:
+def synth(unroll: int, lib: str, target_ps: int, design: str = "core") -> dict:
+    rtl, top, pname = DESIGNS[design]
     with tempfile.TemporaryDirectory() as work:
         script = os.path.join(work, "s.ys")
         with open(script, "w") as fh:
             fh.write(
-                f"read_verilog -sv {RTL}\n"
-                f"chparam -set UNROLL {unroll} sha256_core\n"
-                "synth -top sha256_core -flatten\n"
+                f"read_verilog -sv {rtl}\n"
+                f"chparam -set {pname} {unroll} {top}\n"
+                f"synth -top {top} -flatten\n"
                 f"dfflibmap -liberty {lib}\n"
                 f"abc -liberty {lib} -D {target_ps}\n"
                 "opt_clean\n"
@@ -55,9 +58,9 @@ def synth(unroll: int, lib: str, target_ps: int) -> dict:
         tscript = os.path.join(work, "t.ys")
         with open(tscript, "w") as fh:
             fh.write(
-                f"read_verilog -sv {RTL}\n"
-                f"chparam -set UNROLL {unroll} sha256_core\n"
-                "synth -top sha256_core -flatten\n"
+                f"read_verilog -sv {rtl}\n"
+                f"chparam -set {pname} {unroll} {top}\n"
+                f"synth -top {top} -flatten\n"
                 "dffunmap\n"
                 "write_blif -gates t.blif\n"
             )
@@ -68,16 +71,17 @@ def synth(unroll: int, lib: str, target_ps: int) -> dict:
              f"read_lib -w {lib}; read_blif t.blif; strash; map -D {target_ps}; buffer; topo; stime"],
             cwd=work, capture_output=True, text=True, timeout=3000)
         clean = re.sub(r"\x1b\[[0-9;]*m", "", abc.stdout)
-    area = float(re.findall(r"Chip area for module '\\?sha256_core':\s+([\d.]+)", stat)[-1])
+    area = float(re.findall(r"Chip area for module .*:\s+([\d.]+)\s*$", stat, re.M)[-1])
     cells = int(re.findall(r"Number of cells:\s+(\d+)", stat)[-1])
     delays = [float(d) for d in re.findall(r"Delay =\s*([\d.]+)\s*ps", clean)]
     delay_ps = delays[-1] if delays else None
-    cycles = 64 // unroll + 1  # measured in SIM: one load cycle + 64/UNROLL round cycles
+    # measured in SIM: core = one load cycle + 64/UNROLL round cycles; pipe = 1 per cycle (throughput)
+    cycles = 1 if design == "pipe" else 64 // unroll + 1
     fmax_mhz = 1e6 / delay_ps if delay_ps else None
     hps = fmax_mhz * 1e6 / cycles if fmax_mhz else None  # compressions per second, one core
     return {
-        "design": "sha256_core",
-        "params": {"UNROLL": unroll},
+        "design": top,
+        "params": {pname: unroll},
         "pdk": "sky130_fd_sc_hd",
         "corner": CORNER,
         "cells": cells,
@@ -95,14 +99,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--unroll", default="1,2,4,8,16")
     ap.add_argument("--target-ps", type=int, default=5000)
+    ap.add_argument("--design", choices=["core", "pipe"], default="core")
     args = ap.parse_args()
     lib = ensure_lib()
-    results = [synth(int(u), lib, args.target_ps) for u in args.unroll.split(",")]
+    results = [synth(int(u), lib, args.target_ps, args.design) for u in args.unroll.split(",")]
     os.makedirs(os.path.join(ROOT, "..", "runs"), exist_ok=True)
-    with open(os.path.join(ROOT, "..", "runs", "synth_sky130.json"), "w") as fh:
+    with open(os.path.join(ROOT, "..", "runs", f"synth_sky130_{args.design}.json"), "w") as fh:
         json.dump(results, fh, indent=2)
     for r in results:
-        print(f"UNROLL={r['params']['UNROLL']:>2}  area={r['area_um2']:>10.0f} um2  "
+        print(f"{list(r['params'].items())[0]}  area={r['area_um2']:>10.0f} um2  "
               f"delay={r['logic_delay_ps']} ps  fmax~{r['fmax_est_mhz'] and round(r['fmax_est_mhz'],1)} MHz  "
               f"comp/s/mm2~{r['compressions_per_s_per_mm2_est'] and round(r['compressions_per_s_per_mm2_est'])}  "
               f"[{r['label']}]")
