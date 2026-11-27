@@ -72,6 +72,7 @@ Doğru teknik yol (pozitif ve dürüst):
 | 2026-11-27 | RTL döngü sayıları | UNROLL 1/2/4/8/16 → 65/33/17/9/5 saat (SIM) |
 | 2026-11-27 | Yosys generic sentez | 5.986 / 7.976 / 11.691 / 19.513 / 35.239 hücre (SYNTH:generic, yalnız göreli) |
 | 2026-11-27 | 9 ajan + 11 skill (`.claude/`) | Kuruldu |
+| 2026-11-27 | EXP-0002 C++ yazılım backend'i (`software-backend/`) | Scalar + SHA-NI FUNCTIONAL; 2 vCPU Xeon'da 15,96 MH/s (ölçüm) |
 | 2026-11-27 | EXP-0001 sky130 sentezi | En iyi alan verimi UNROLL=2: ~40 M sıkıştırma/s/mm² (SYNTH:sky130); pipeline'sız açma verimi düşürüyor |
 
 ## 6. Ekip
@@ -88,8 +89,10 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
 
 1. ~~9 ajan + birleştirilmiş skill'ler~~ (tamam)
 2. ~~sky130 sentezi~~ (tamam, EXP-0001, `docs/benchmarks/2026-11-27-sha256-core-sky130.md`)
-3. **C++ SHA-256d motoru**  ← SIRADAKİ (ardından EXP-0002: pipeline'lı çekirdek)
-   C++ SHA-256d motoru (yazılım backend'i): referans modelle + RTL ile aynı sonuç; gerçek CPU hızı ölçümü
+3. ~~C++ SHA-256d motoru~~ (tamam, EXP-0002: 2 vCPU SHA-NI ile 15,96 MH/s ölçüldü)
+4. **Stratum V1 istemcisi, Bitcoin Core regtest'te**  ← SIRADAKİ
+   (paralelde donanım: EXP-0003 pipeline'lı SHA-256 çekirdeği + ilk otomatik arama)
+   eski not: C++ SHA-256d motoru (yazılım backend'i): referans modelle + RTL ile aynı sonuç; gerçek CPU hızı ölçümü
 4. Stratum V1 istemcisi, önce Bitcoin Core regtest'te
 5. Gerçek pool testi — yalnız kurucu onayıyla ve madenciliğe izin veren yetkili sunucuda
 6. Sonra: ilk otomatik arama döngüsü (GA + Optuna), design memory, OpenROAD PNR, FPGA
@@ -97,7 +100,8 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
 ## 8. Ortam notları
 
 - Araçlar: `apt-get install -y verilator iverilog yosys` (Verilator 5.020, Yosys 0.33). Python: `pip install pytest pyyaml jsonschema`.
-- Testler: `python3 -m pytest -q sha256-virtual-asic/tests svir`
+- Testler: `python3 -m pytest -q sha256-virtual-asic/tests svir software-backend`
+- Hız ölçümü (CI'da DEĞİL, yalnız elle): `software-backend/cpp/sha256d_engine bench 5 2 shani`
 - RTL: `python3 sha256-virtual-asic/tests/run_rtl_tests.py --unroll 1,2,4,8,16 --n 200`
 - Sentez: `python3 sha256-virtual-asic/synth/run_synth.py --unroll 1,2,4,8,16` (generic)
 - sky130: `python3 sha256-virtual-asic/synth/run_synth_sky130.py --unroll 1,2,4,8,16` (kütüphane otomatik iner; ABC'de `upsize/dnsize` bellek tüketip öldürülüyor, `buffer` yeterli)

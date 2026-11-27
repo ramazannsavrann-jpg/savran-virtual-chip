@@ -9,3 +9,4 @@ runs/
 .env
 *.key
 secrets/
+software-backend/cpp/sha256d_engine
