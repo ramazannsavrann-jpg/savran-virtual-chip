@@ -9,7 +9,8 @@ module tb_sha256d_miner_proto;
     logic [31:0] found_nonce, h7_out, nonce_out;
     logic [639:0] job [2];   // 608 bits of job data + 32-bit start nonce
     int fd, phase;
-    sha256d_miner dut (.*);
+    parameter int RPS = 1;
+    sha256d_miner #(.RPS(RPS)) dut (.*);
     always #5 clk = ~clk;
     always @(negedge clk) if (out_valid) $fwrite(fd, "%0d %0d %08h %0d\n", phase, nonce_out, h7_out, found);
     initial begin

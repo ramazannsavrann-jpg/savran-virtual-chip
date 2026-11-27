@@ -9,7 +9,8 @@ module tb_sha256d_miner;
     logic [31:0] found_nonce, h7_out, nonce_out;
     logic [607:0] job [1];
     int fd;
-    sha256d_miner dut (.*);
+    parameter int RPS = 1;
+    sha256d_miner #(.RPS(RPS)) dut (.*);
     always #5 clk = ~clk;
     initial begin
         $readmemh("job.hex", job);

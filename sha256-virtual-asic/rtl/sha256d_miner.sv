@@ -71,7 +71,7 @@ endmodule
 // JOB PROTOCOL: mid/st3/w2/w16/w17/nonce_start may change only while run = 0. Raising run restarts at
 // nonce_start; outputs are valid LAT-1 cycles later, starting with nonce_start itself.
 module sha256d_miner #(
-    parameter integer UNUSED = 0
+    parameter integer RPS = 1  // rounds per pipeline stage (EXP-0011): fewer stages = fewer flip-flops
 ) (
     input  wire         clk,
     input  wire         rst_n,
@@ -88,7 +88,8 @@ module sha256d_miner #(
     output reg  [31:0]  nonce_out,
     output reg          out_valid
 );
-    localparam integer LAT = 125;  // input reg + 61 stages + mid reg + 61 stages + output reg
+    localparam integer NS  = (61 + RPS - 1) / RPS;  // stages per hash (61 rounds each)
+    localparam integer LAT = 2 * NS + 3;            // input reg + NS stages + mid reg + NS stages + output reg
 
     function automatic [31:0] rotr(input [31:0] x, input integer n);
         rotr = (x >> n) | (x << (32 - n));
@@ -118,16 +119,16 @@ module sha256d_miner #(
     end
 
     // ---------------- hash 1: rounds 3..63
-    wire [255:0] ast [0:61];
-    wire [511:0] aw  [0:61];
-    wire [31:0]  ahk [0:61];
+    wire [255:0] ast [0:NS];
+    wire [511:0] aw  [0:NS];
+    wire [31:0]  ahk [0:NS];
     assign ast[0] = a_st0; assign aw[0] = a_w0; assign ahk[0] = a_hk0;
     genvar s;
     generate
-        for (s = 0; s < 61; s = s + 1) begin : ha
+        for (s = 0; s < NS; s = s + 1) begin : ha
             wire [255:0] nst; wire [511:0] nw; wire [31:0] nhk;
             reg  [255:0] st_q; reg [511:0] w_q; reg [31:0] hk_q;
-            sha256_rounds_m #(.R(1), .START(3 + s)) r (.st_in(ast[s]), .w_in(aw[s]), .hkw_in(ahk[s]),
+            sha256_rounds_m #(.R((61 - s * RPS) < RPS ? (61 - s * RPS) : RPS), .START(3 + s * RPS)) r (.st_in(ast[s]), .w_in(aw[s]), .hkw_in(ahk[s]),
                                                        .st_out(nst), .w_out(nw), .hkw_out(nhk));
             always @(posedge clk) begin st_q <= nst; w_q <= nw; hk_q <= nhk; end
             assign ast[s + 1] = st_q; assign aw[s + 1] = w_q; assign ahk[s + 1] = hk_q;
@@ -135,7 +136,7 @@ module sha256d_miner #(
     endgenerate
 
     // ---------------- middle stage: digest1 = mid + state, block for hash 2, hkw0 = IV_h + K0 + W0
-    wire [255:0] f1 = ast[61];
+    wire [255:0] f1 = ast[NS];
     wire [255:0] d1 = {mid[255:224] + f1[255:224], mid[223:192] + f1[223:192], mid[191:160] + f1[191:160],
                        mid[159:128] + f1[159:128], mid[127:96] + f1[127:96], mid[95:64] + f1[95:64],
                        mid[63:32] + f1[63:32], mid[31:0] + f1[31:0]};
@@ -147,16 +148,16 @@ module sha256d_miner #(
     end
 
     // ---------------- hash 2: rounds 0..60 from the constant IV
-    wire [255:0] bst [0:61];
-    wire [511:0] bw  [0:61];
-    wire [31:0]  bhk [0:61];
+    wire [255:0] bst [0:NS];
+    wire [511:0] bw  [0:NS];
+    wire [31:0]  bhk [0:NS];
     assign bst[0] = 256'h6a09e667bb67ae853c6ef372a54ff53a510e527f9b05688c1f83d9ab5be0cd19;
     assign bw[0] = b_w0; assign bhk[0] = b_hk0;
     generate
-        for (s = 0; s < 61; s = s + 1) begin : hb
+        for (s = 0; s < NS; s = s + 1) begin : hb
             wire [255:0] nst; wire [511:0] nw; wire [31:0] nhk;
             reg  [255:0] st_q; reg [511:0] w_q; reg [31:0] hk_q;
-            sha256_rounds_m #(.R(1), .START(s)) r (.st_in(bst[s]), .w_in(bw[s]), .hkw_in(bhk[s]),
+            sha256_rounds_m #(.R((61 - s * RPS) < RPS ? (61 - s * RPS) : RPS), .START(s * RPS)) r (.st_in(bst[s]), .w_in(bw[s]), .hkw_in(bhk[s]),
                                                    .st_out(nst), .w_out(nw), .hkw_out(nhk));
             always @(posedge clk) begin st_q <= nst; w_q <= nw; hk_q <= nhk; end
             assign bst[s + 1] = st_q; assign bw[s + 1] = w_q; assign bhk[s + 1] = hk_q;
@@ -164,7 +165,7 @@ module sha256d_miner #(
     endgenerate
 
     // ---------------- output: H7 = e60 + IV7
-    wire [31:0] h7 = bst[61][127:96] + 32'h5be0cd19;
+    wire [31:0] h7 = bst[NS][127:96] + 32'h5be0cd19;
     always @(posedge clk) begin
         out_valid   <= (fill >= LAT[6:0] - 7'd1);
         h7_out      <= h7;

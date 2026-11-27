@@ -52,11 +52,14 @@ def simulate(header: bytes, start: int, cycles: int, workdir: str, binary: str):
     return rows
 
 
+RPS_ARGS: list = []  # set from --rps
+
+
 def proto_test(work: str) -> bool:
     """Audit F1: job change while run = 0 and run toggle restart at nonce_start, all outputs vs golden."""
     tb = os.path.join(HERE, "tb_sha256d_miner_proto.sv")
     subprocess.run(["verilator", "--binary", "-Wno-fatal", "--top-module", "tb_sha256d_miner_proto",
-                    "-o", "simp", RTL, tb], cwd=work, check=True, capture_output=True)
+                    *RPS_ARGS, "-o", "simp", RTL, tb], cwd=work, check=True, capture_output=True)
     rng = random.Random(9)
     headers = [bytes(rng.getrandbits(8) for _ in range(80)) for _ in range(2)]
     starts = [1000, 50000]
@@ -80,10 +83,12 @@ def proto_test(work: str) -> bool:
 
 
 def main() -> int:
+    if "--rps" in sys.argv:
+        RPS_ARGS.append(f"-GRPS={int(sys.argv[sys.argv.index('--rps') + 1])}")
     work = tempfile.mkdtemp(prefix="miner_")
     try:
         subprocess.run(["verilator", "--binary", "-Wno-fatal", "--top-module", "tb_sha256d_miner",
-                        "-GCYCLES=400", "-o", "sim", RTL, TB], cwd=work, check=True, capture_output=True)
+                        "-GCYCLES=400", *RPS_ARGS, "-o", "sim", RTL, TB], cwd=work, check=True, capture_output=True)
         binary = os.path.join(work, "obj_dir", "sim")
         rng = random.Random(5)
         bad = checked = 0

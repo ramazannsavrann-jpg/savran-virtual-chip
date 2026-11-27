@@ -25,7 +25,7 @@ RTL_PIPE = os.path.join(ROOT, "rtl", "sha256_pipe.sv")
 DESIGNS = {"core": (RTL, "sha256_core", "UNROLL"), "pipe": (RTL_PIPE, "sha256_pipe", "STAGES"),
            "pipe_pc": (os.path.join(ROOT, "rtl", "sha256_pipe_pc.sv"), "sha256_pipe_pc", "STAGES"),
            "pipe_csa": (os.path.join(ROOT, "rtl", "sha256_pipe_csa.sv"), "sha256_pipe_csa", "STAGES"),
-           "miner": (os.path.join(ROOT, "rtl", "sha256d_miner.sv"), "sha256d_miner", "UNUSED")}
+           "miner": (os.path.join(ROOT, "rtl", "sha256d_miner.sv"), "sha256d_miner", "RPS")}
 CORNER = "tt_025C_1v80"
 LIB_URL = ("https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/master/"
            f"flow/platforms/sky130hd/lib/sky130_fd_sc_hd__{CORNER}.lib")
