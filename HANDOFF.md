@@ -9,12 +9,8 @@ Son güncelleme: 2026-11-27 14:10 (Türkiye). Kota dolarsa çalışma 18:02'de b
 ---
 
 
-## !!! AÇIK BULUT SUNUCUSU (MALİYET) !!!
-- 2026-11-27 21:15 TR: Hetzner projesi `savran-pnr`, sunucu `savran-pnr-1` (id 177976416, CPX62 16 vCPU/32 GB, nbg1,
-  0,2452 €/saat brüt). Görevi: tam Miner Core OpenROAD PNR, sonuçları `pnr-results` dalına iter (`eda/pnr/cloud_pnr.sh`).
-- Sonuçlar gelince (veya 8 saat sonra en geç) SUNUCU SİLİNMELİ. API anahtarı yalnız ilk oturumda; başka hesaptan
-  devam ediliyorsa kurucuya şunu söyle: console.hetzner.com → savran-pnr → Servers → savran-pnr-1 → Delete.
-- İş bitince: Hetzner API anahtarını (savran-claude) ve GitHub deploy key'i (savran-pnr-deploy) sil.
+## Bulut sunucusu durumu
+Hetzner PNR sunucusu 177976416 SİLİNDİ (2026-11-27 20:28 UTC). Açık sunucu YOK. Kurucuya hatırlatıldı: Hetzner API token "savran-claude" ve GitHub deploy key "savran-pnr-deploy" silinmeli.
 
 ## 1. Kurucunun istekleri (değişmez)
 
@@ -119,6 +115,7 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
    - LİTERATÜR TARAMASI BİTTİ (2026-11-27 21:55): `docs/research/2026-11-27-sha256d-asic-literature.md`.
      YENİ SIRA (önce güç tabanı, sonra deneyler):
      0. ~~GÜÇ TABANI~~ YAPILDI (EXP-0009, docs/benchmarks/2026-11-27-miner-power-baseline.md, vektörsüz SYNTH:sky130): 0,75–1,18 W @200 MHz = ~3.700–5.900 J/TH; 78.595 flip-flop, gücün %76–92si FF+saat. EN BÜYÜK KALDIRAÇ: FF sayısını azaltmak (az aşama, AsicBoost, latch). Sırada: PNR gücüyle doğrula.
+     0a. EXP-0010 TAM MADENCİ PNR BİTTİ (docs/benchmarks/2026-11-27-miner-core-v1-pnr.md, PNR:sky130): 147,4 MHz, 3,848 mm² hücre, 2,20 W, ≈11.000 J/TH, güç FF %42,8 + saat ağacı %28,3 = %71. 31 DRC ihlali kaldı. Sentez sayıları ~2× iyimser.
      0b. EXP-0011 RPS taraması (aşama başına 2/3/4 tur, FF azaltma) ANA OTURUMDA DEVAM EDİYOR (2026-11-27 23:20) — gece döngüsü buna DOKUNMASIN. RPS=2 ilk sonuç: FF 78.595→39.747, alan 2,79→2,03 mm², döngü başına enerji -%39 (SYNTH:sky130, act 0,25).
      GECE DÖNGÜSÜNÜN İLK İŞİ: EXP-JC1 (madde 4, düşük emek) ya da EXP-AB1 ablasyonu (W zincirinin alan/güç payı).
      1. EXP-AB1 AsicBoost (arXiv:1604.00575, BIP 310): hash-1 W zinciri N versiyonla paylaşılır; hesap N=4 → %18,75. Önce ablasyon: W zincirinin alan payını ölç. Kabul: N=4'te ≥ +%10 hash/s/mm².
