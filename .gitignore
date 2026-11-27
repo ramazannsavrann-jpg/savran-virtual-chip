@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+obj_dir/
+*.vcd
+*.fst
+build/
+runs/
+.env
+*.key
+secrets/
