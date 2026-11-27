@@ -46,3 +46,13 @@ it is a small optimization, not a breakthrough.
 - Nonce precompute: nonce is W3 of block 2, so rounds 0..2 and W-schedule terms not
   depending on W3 are per-job constants. Each precomputed term gets an equivalence test.
 - Output byte order of the reported nonce and hash (little-endian) against Stratum.
+
+## Amendment 2026-11-27 (audit EXP-0007)
+- SAVRAN Miner Core v1 implements the filter in RTL (`found` when e60 + IV7 == 0). It is a candidate flag only;
+  the host must do the full 256-bit `hash <= target` compare (equality valid).
+- Accepted restriction: the hardware core is specified for target < 2^224 only (pool difficulty >= 1, mainnet,
+  testnet). Easier targets (regtest bits 0x207fffff, difficulty < 1) use the software backend, which disables
+  the filter automatically.
+- Formal property `valid_share -> !rejected` is deferred: the identity H7 = e60 + IV7 is proven in this ADR and
+  checked bit-exact in simulation (golden model, >1,900 consecutive outputs incl. genesis and nonce wrap).
+  A SymbiYosys proof is planned before any tape-out.

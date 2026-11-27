@@ -68,8 +68,12 @@ def main() -> int:
             print(f"{top} S{args.stages} D={d}: area={area:,.0f} um2 delay={delay:.0f}+{FF_OVERHEAD_PS} ps "
                   f"-> {rec['compressions_per_s_per_mm2_est']/1e6:.1f} M/mm2 [SYNTH:sky130]", flush=True)
     os.makedirs(os.path.join(rs.ROOT, "..", "runs"), exist_ok=True)
-    with open(os.path.join(rs.ROOT, "..", "runs", f"sweep_{args.design}_S{args.stages}.json"), "w") as fh:
-        json.dump(out, fh, indent=2)
+    path = os.path.join(rs.ROOT, "..", "runs", f"sweep_{args.design}_S{args.stages}.json")
+    old = json.load(open(path)) if os.path.exists(path) else []
+    merged = {r["target_ps"]: r for r in old}
+    merged.update({r["target_ps"]: r for r in out})
+    with open(path, "w") as fh:
+        json.dump([merged[k] for k in sorted(merged)], fh, indent=2)
     return 0
 
 

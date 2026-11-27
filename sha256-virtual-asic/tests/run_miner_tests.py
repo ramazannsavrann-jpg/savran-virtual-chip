@@ -74,9 +74,19 @@ def main() -> int:
         gn = 2083236893
         rows = simulate(genesis, gn - 150, 400, work, binary)
         found = [n for n, _h, f in rows if f]
+        # Audit B1: the winning nonce equal to nonce_start must not be dropped.
+        rows0 = simulate(genesis, gn, 400, work, binary)
+        first_ok = rows0[0][0] == gn and [n for n, _h, f in rows0 if f] == [gn]
+        # II = 1 and wrap: consecutive nonces every cycle, across 0xFFFFFFFF -> 0.
+        hdr = bytes(range(80))
+        rows_w = simulate(hdr, 0xFFFFFF80, 400, work, binary)
+        consec = all(((b[0] - a[0]) & 0xFFFFFFFF) == 1 for a, b in zip(rows_w, rows_w[1:]))
+        wrap_ok = consec and rows_w[0][0] == 0xFFFFFF80 and any(n == 0 for n, _h, _f in rows_w) \
+            and all(h == h7_golden(hdr, n) for n, h, _f in rows_w)
         print(f"random jobs: {checked} outputs checked, {bad} mismatches [SIM]")
         print(f"genesis: outputs {rows[0][0]}..{rows[-1][0]}, found nonces {found} (expected [{gn}]) [SIM]")
-        return 0 if bad == 0 and checked > 0 and found == [gn] else 1
+        print(f"start nonce = winning nonce found: {first_ok}; II=1 + wrap 0xFFFFFFFF->0: {wrap_ok} [SIM]")
+        return 0 if bad == 0 and checked > 0 and found == [gn] and first_ok and wrap_ok else 1
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

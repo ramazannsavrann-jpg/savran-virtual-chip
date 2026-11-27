@@ -66,7 +66,10 @@ endmodule
 // Hash 1 (block 2 of the header) runs rounds 3..63 (rounds 0..2 are per-job constants precomputed by the host).
 // Hash 2 runs rounds 0..60 only: H7 = e60 + IV7 is final after round 60 (ADR-007), rounds 61..63 are dropped.
 // Constants (padding words, IV) are literals so synthesis folds them; init states are not carried per stage.
-// found = candidate with H7 == 0 (valid filter only when target < 2^224; host does the full 256-bit compare).
+// found = CANDIDATE with H7 == 0: a necessary, not sufficient, condition, valid only for target < 2^224
+// (pool difficulty >= 1, ADR-007); the host must do the full 256-bit hash <= target compare.
+// JOB PROTOCOL: mid/st3/w2/w16/w17/nonce_start may change only while run = 0. Raising run restarts at
+// nonce_start; outputs are valid LAT-1 cycles later, starting with nonce_start itself.
 module sha256d_miner #(
     parameter integer UNUSED = 0
 ) (
@@ -163,10 +166,10 @@ module sha256d_miner #(
     // ---------------- output: H7 = e60 + IV7
     wire [31:0] h7 = bst[61][127:96] + 32'h5be0cd19;
     always @(posedge clk) begin
-        out_valid   <= (fill >= LAT[6:0]);
+        out_valid   <= (fill >= LAT[6:0] - 7'd1);
         h7_out      <= h7;
         nonce_out   <= nonce - (LAT[31:0] - 32'd1);
-        found       <= (fill >= LAT[6:0]) && (h7 == 32'd0);
+        found       <= (fill >= LAT[6:0] - 7'd1) && (h7 == 32'd0);
         found_nonce <= nonce - (LAT[31:0] - 32'd1);
     end
 endmodule
