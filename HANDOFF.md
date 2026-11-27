@@ -101,6 +101,14 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
 
    - Sonra: ilk otomatik arama döngüsü `chip-design-engine/` (Optuna; uzay: mimari × UNROLL/STAGES × çekirdek sayısı;
      kademe: analitik model → Verilator FUNCTIONAL → sky130 sentezi; her deneme design memory'ye JSONL)
+   - Motor v1 kuralları (Perplexity önerisi, kabul edildi):
+     * Mutasyon katmanları: yapısal (aşama sayısı, aşama başına round, register yeri), aritmetik (toplayıcı türü:
+       ripple / carry-save / carry-lookahead / Sklansky prefix), değerlendirme (yalnız FUNCTIONAL puanlanır).
+     * Her kayıtta: id, parent_id, mutation_type, functional_status, sky130_area_um2, critical_path_ns,
+       throughput_per_mm2, score, failure_reason.
+     * "Keşif" ölçütü: daha önce test edilmemiş bir yapı FUNCTIONAL olup 87,3 M/mm² değerini geçerse keşif sayılır;
+       mevcut kayıtları yeniden sıralamak keşif değildir.
+     * Not: sabit-K katlama pipe çekirdeğinde zaten var. Sentez→yerleşim alan artışı %0–27,5 olabilir; PNR ile doğrula.
 6. testnet4 testi (gerçek ağ protokolü, değersiz coin)
 7. Gerçek pool testi — yalnız kurucu onayıyla ve madenciliğe izin veren yetkili sunucuda
 8. Sonra: design memory, OpenROAD PNR, Stratum V2, GPU kernel, FPGA
