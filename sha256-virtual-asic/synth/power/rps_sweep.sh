@@ -12,7 +12,7 @@ for R in $1; do
   sed "s#LIBPATH#$LIB_LOCAL#g; s#^synth -top#chparam -set RPS $R sha256d_miner\nsynth -top#; s#-D 5000#-D $D#; s#miner_netlist.v#miner_rps$R.v#; s#out/stat.txt#out/stat_rps$R.txt#" \
     sha256-virtual-asic/synth/power/synth_netlist.ys > /tmp/rps$R.ys
   yosys -q -s /tmp/rps$R.ys 2>/dev/null
-  sed -i "1,5s#^module .*sha256d_miner[^ ]* #module sha256d_miner #" $OUT/miner_rps$R.v
+  sed -i "1,5s#^module \\\\\$paramod[^ ]* (#module sha256d_miner (#" $OUT/miner_rps$R.v
   docker run --rm -v $PWD:/w -w /w -e NET=$OUT/miner_rps$R.v openroad/orfs:latest \
     /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit sha256-virtual-asic/synth/power/sta_power.tcl \
     > $OUT/sta_rps$R.log 2>&1 || true
