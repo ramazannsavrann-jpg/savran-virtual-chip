@@ -57,7 +57,7 @@ Doğru teknik yol (pozitif ve dürüst):
   W16 ve W17 de nonce'tan bağımsızdır (mesaj kelimesi tasarrufu; round sayısını 59'a düşürmez).
 - Erken eleme: yalnız hedef < 2^224 iken; `e60 + 0x5BE0CD19 != 0` ise reddet; geçenler tam 256-bit `hash <= target` kontrolünden geçer.
   Yalnız son 3 round atlanır (~%2). Durum: referans modelde kanıtlı ve testli; RTL + formal kanıt bekliyor. (ADR-007)
-- "1,86 sıkıştırma/nonce" iddiası ve Agentic Architect / HORIZON / EvolVE kaynakları henüz doğrulanmadı.
+- "1,86" sabiti DOĞRULANDI: Courtois/Grajek/Naik arXiv:1310.7935 (özet: maliyet en fazla 1,86 olarak tahmin edilen bir sabite bağlı). Agentic Architect / HORIZON / EvolVE hâlâ doğrulanmadı. Kaynak listesi: docs/research/2026-11-27-prior-art-and-pnr-infra.md
 
 ## 5. Yapılanlar
 

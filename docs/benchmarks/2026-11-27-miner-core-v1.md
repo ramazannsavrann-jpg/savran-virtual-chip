@@ -29,4 +29,5 @@ area saving comes from (not an ablation): no per-stage init registers ~44%, cons
 
 Prior art (known design, nothing new claimed; citations to verify before use): fully unrolled SHA-256d pipelines with
 midstate, 3-round precompute and early H7 termination are standard in FPGA/ASIC miners, e.g. the open-source
-fpgaminer project (2011), cgminer/getwork midstate, Courtois/Grajek/Naik 2014 (arXiv:1402.1718).
+fpgaminer project (2011), cgminer/getwork midstate, Courtois/Grajek/Naik "The Unreasonable Fundamental
+Incertitudes Behind Bitcoin Mining" (arXiv:1310.7935, verified; NOTE: arXiv:1402.1718 cited earlier is a different paper).
