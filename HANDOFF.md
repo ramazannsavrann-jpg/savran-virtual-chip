@@ -138,6 +138,10 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
 7. Gerçek pool testi — yalnız kurucu onayıyla ve madenciliğe izin veren yetkili sunucuda
 8. Sonra: design memory, OpenROAD PNR, Stratum V2, GPU kernel, FPGA
 
+## 7b. Otomatik gece Ar-Ge döngüsü
+
+Zamanlanmış görev "Savran gece Ar-Ge" (id trig_013q8QuZdQp8boirNtGLNupc): her gece 01:45 TR, gecede TEK deney, ~2 saat, bulut/para/madencilik yok, sabah Türkçe özet + push bildirimi. Kurucu onayı 2026-11-27 23:19. Sıradaki işi bu dosyanın 7. bölümünden alır; bu yüzden 7. bölüm her zaman güncel tutulmalı.
+
 ## 8. Kurucunun açık soruları / bekleyen konular
 
 - YouTube: kurucu, gizli bilgileri vermeden aşamaları anlatan videolar istiyor (İngilizce Savran AI TV kanalı).
