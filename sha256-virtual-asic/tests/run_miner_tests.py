@@ -52,6 +52,33 @@ def simulate(header: bytes, start: int, cycles: int, workdir: str, binary: str):
     return rows
 
 
+def proto_test(work: str) -> bool:
+    """Audit F1: job change while run = 0 and run toggle restart at nonce_start, all outputs vs golden."""
+    tb = os.path.join(HERE, "tb_sha256d_miner_proto.sv")
+    subprocess.run(["verilator", "--binary", "-Wno-fatal", "--top-module", "tb_sha256d_miner_proto",
+                    "-o", "simp", RTL, tb], cwd=work, check=True, capture_output=True)
+    rng = random.Random(9)
+    headers = [bytes(rng.getrandbits(8) for _ in range(80)) for _ in range(2)]
+    starts = [1000, 50000]
+    with open(os.path.join(work, "jobs.hex"), "w") as fh:
+        for h, st in zip(headers, starts):
+            mid, st3, w2, w16, w17 = job_words(h)
+            fh.write(struct.pack(">8I", *mid).hex() + struct.pack(">8I", *st3).hex()
+                     + struct.pack(">4I", w2, w16, w17, st).hex() + "\n")
+    subprocess.run([os.path.join(work, "obj_dir", "simp")], cwd=work, check=True, capture_output=True)
+    rows = [tuple(int(x, 16) if i == 2 else int(x) for i, x in enumerate(l.split()))
+            for l in open(os.path.join(work, "results.txt"))]
+    ok = True
+    for ph in (0, 1):
+        # Attribute each output to its job by nonce range: the pipeline tail of job A may still leave
+        # (correctly, still valid) for a cycle after run drops.
+        r = [x for x in rows if starts[ph] <= x[1] < starts[ph] + 400]
+        ok &= len(r) > 100 and r[0][1] == starts[ph]
+        ok &= all(((b[1] - a[1]) & 0xFFFFFFFF) == 1 for a, b in zip(r, r[1:]))
+        ok &= all(h == h7_golden(headers[ph], n) for _p, n, h, _f in r)
+    return ok
+
+
 def main() -> int:
     work = tempfile.mkdtemp(prefix="miner_")
     try:
@@ -85,8 +112,10 @@ def main() -> int:
             and all(h == h7_golden(hdr, n) for n, h, _f in rows_w)
         print(f"random jobs: {checked} outputs checked, {bad} mismatches [SIM]")
         print(f"genesis: outputs {rows[0][0]}..{rows[-1][0]}, found nonces {found} (expected [{gn}]) [SIM]")
+        proto_ok = proto_test(work)
         print(f"start nonce = winning nonce found: {first_ok}; II=1 + wrap 0xFFFFFFFF->0: {wrap_ok} [SIM]")
-        return 0 if bad == 0 and checked > 0 and found == [gn] and first_ok and wrap_ok else 1
+        print(f"job change while run=0 + run restart at nonce_start: {proto_ok} [SIM]")
+        return 0 if bad == 0 and checked > 0 and found == [gn] and first_ok and wrap_ok and proto_ok else 1
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
