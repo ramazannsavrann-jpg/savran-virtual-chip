@@ -97,7 +97,7 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
 5. **EXP-0004: pipeline'lı SHA-256 çekirdeği**  ← DEVAM EDİYOR
    - Yapıldı: `rtl/sha256_pipe.sv` (STAGES 1–64), 7 varyant FUNCTIONAL, CI testi `tests/run_pipe_tests.py`
    - sky130: STAGES=64 → 83,7 M; STAGES=32 → **87,3 M** (en iyi), STAGES=16 → 57,8 M, STAGES=8 → 35,2 M. Sentez tamam.
-   - SIRADAKİ: otomatik arama döngüsü (aşağıda)
+   - SIRADAKİ: `chip-design-engine/dse.py` yazıldı ve design memory dolduruldu (9 kayıt). Çalıştır: `pip install --break-system-packages optuna` sonra `python3 chip-design-engine/dse.py --trials 20`; sonra ARAMA UZAYINI GENİŞLET (karışık aşama: aşama başına farklı round sayısı, carry-save toplayıcı, sabit-K ön hesap)
 
    - Sonra: ilk otomatik arama döngüsü `chip-design-engine/` (Optuna; uzay: mimari × UNROLL/STAGES × çekirdek sayısı;
      kademe: analitik model → Verilator FUNCTIONAL → sky130 sentezi; her deneme design memory'ye JSONL)
