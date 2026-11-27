@@ -6,12 +6,24 @@ on:
   workflow_dispatch:
 
 jobs:
-  golden-model:
+  python:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest
-      - run: python -m pytest -q sha256-virtual-asic/tests
+      - run: pip install pytest pyyaml jsonschema
+      - run: python -m pytest -q sha256-virtual-asic/tests svir
+
+  rtl:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator
+      - run: verilator --lint-only -Wall sha256-virtual-asic/rtl/sha256_core.sv
+      - run: python3 sha256-virtual-asic/tests/run_rtl_tests.py --unroll 1,2,4,8,16 --n 200
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtl-results
+          path: runs/rtl_results.json

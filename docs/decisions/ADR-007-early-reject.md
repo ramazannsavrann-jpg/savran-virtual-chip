@@ -14,6 +14,19 @@ A wrong filter silently drops valid shares, so the rule must be proven, not assu
 3. In the second compression `h63 = g62 = f61 = e60`, so `H7 = e60 + 0x5BE0CD19`
    is known after round 60.
 
+Feed-forward is included: the final word is `H7 = h63 + IV7`, and the second SHA-256 is a
+single block starting from the standard IV, so `IV7 = 0x5BE0CD19` is a constant. An internal
+state word is never used as a digest word without this addition.
+
+Note on what can be skipped: only the last 3 of 64 rounds of the second hash (H7 is fixed after
+round 60, H6 after 61, H5 after 62). Expected saving is about 3 of 128 rounds per nonce (~2%);
+it is a small optimization, not a breakthrough.
+
+## Status
+- Proven and tested in the golden model (2026-11-27).
+- NOT yet an accepted RTL feature: needs the RTL implementation, a formal property
+  (`valid_share -> !rejected`) and golden-model comparison first.
+
 ## Decision
 - Early reject = "discard nonce if `e60 + 0x5BE0CD19 != 0`".
 - Allowed only when `target < 2^224`. Then `hash_int <= target` implies the top 32 bits

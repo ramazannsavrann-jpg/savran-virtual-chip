@@ -1,0 +1,28 @@
+# First reference implementation described in SVIR: one SHA-256 compression engine.
+svir_version: "0.1"
+name: sha256-compression-iterative
+family: fixed_pipeline
+description: Iterative SHA-256 compression; UNROLL rounds per cycle.
+workloads: [sha256, sha256d]
+processing_units:
+  - id: round_unit
+    kind: hash_round
+    count: 1
+    width_bits: 32
+    pipeline_stages: 0
+    implementation: sha256-virtual-asic/rtl/sha256_core.sv
+    params:
+      UNROLL: 1
+memory:
+  levels:
+    - {id: state, kind: register_file, size_bits: 256}
+    - {id: init_state, kind: register_file, size_bits: 256}
+    - {id: w_window, kind: shift_window, size_bits: 512}
+interconnect:
+  topology: none
+clocking:
+  style: synchronous
+constraints:
+  pdk: sky130
+search_space:
+  UNROLL: [1, 2, 4, 8, 16, 32, 64]

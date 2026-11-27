@@ -17,9 +17,11 @@ measurably. Three goals to protect:
 SHA-256d (Bitcoin) is the **first provable experiment**, not the final product.
 
 ## Evidence rules (mandatory)
+Correctness status (not a performance number): `FUNCTIONAL` = matches the golden model.
 Every performance number carries exactly one label:
 - `SIM` — measured in simulation (RTL or architectural model)
-- `SYNTH:<pdk>` — synthesis/place-and-route estimate, with the process named (e.g. `SYNTH:sky130`)
+- `SYNTH:<pdk>` — post-synthesis area/timing estimate (Yosys), process named
+- `PNR:<pdk>` — place-and-route physical estimate (OpenROAD), process named
 - `FPGA` — measured on real FPGA hardware
 - `SILICON` — measured on real silicon
 
