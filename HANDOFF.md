@@ -4,17 +4,14 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 01:20 (Türkiye, gece döngüsü EXP-JC1).
+Son güncelleme: 2026-11-28 02:50 (Türkiye).
 
 ---
 
 
 ## Bulut sunucusu durumu
-AÇIK SUNUCU VAR: Hetzner 177997429 `savran-pnr-rps2` (cpx62, hel1, 204.168.156.236), 2026-11-27 21:52 UTC açıldı, EXP-0012 RPS=2 PNR.
-Sonuç dalı: `pnr-results-sha256d_miner_rps2`. Dal gelince VEYA en geç 2026-11-28 04:30 UTC'de sunucuyu SİL (betikte 6 saat sınırı var).
-Silme: `curl -X DELETE -H "Authorization: Bearer <token>" https://api.hetzner.cloud/v1/servers/177997429`.
-İş bitince kurucuya hatırlat: Hetzner token `savran-claude-2` ve GitHub deploy key `savran-pnr-deploy-2` silinsin.
-(Önceki: 177976416 EXP-0010 için açılıp 2026-11-27 20:28 UTC silindi.)
+Açık sunucu YOK. EXP-0012 sunucusu 177997429 2026-11-27 23:40 UTC silindi (önceki 177976416, 20:28 UTC silindi).
+Kurucuya hatırlatıldı: Hetzner token `savran-claude-2` ve GitHub deploy key `savran-pnr-deploy-2` silinsin.
 
 ## 1. Kurucunun istekleri (değişmez)
 
@@ -90,8 +87,8 @@ Doğru teknik yol (pozitif ve dürüst):
 | 2026-11-27 | Altyapı araştırması (`docs/research/2026-11-27-infrastructure-options.md`) | AWS F2 $1,98/saat, Tiny Tapeout tarihleri doğrulandı; XaxaMining testnet4 doğrulanamadı |
 | 2026-11-27 | EXP-0003 regtest uçtan uca madencilik (`remote-mining/`) | 5 share kabul, Bitcoin Core 5 bloğu zincire ekledi, coinbase bizim adrese ödedi |
 | 2026-11-27 | EXP-0002 C++ yazılım backend'i (`software-backend/`) | Scalar + SHA-NI FUNCTIONAL; 2 vCPU Xeon'da 15,96 MH/s (ölçüm) |
+| 2026-11-28 | EXP-0012 RPS=2 PNR (Hetzner hel1, 1 s 28 dk) | Hash başına enerji -%27, yoğunluk -%23 (PNR:sky130), kabul geçici |
 | 2026-11-28 | RPS=4 simülasyon testi + EXP-0012 RPS=2 PNR planı | RPS=4 FUNCTIONAL; plan + config hazır |
-| 2026-11-28 | EXP-JC1 (gece döngüsü) iş-sabiti FF'leri sil, `rtl/sha256d_miner_jc.sv` | FUNCTIONAL RPS 1–4 (SIM, golden + döngü döngü fark testi); RPS=1: FF -%1,95, alan -%1,32, güç -%1,4…1,7 (SYNTH:sky130, vektörsüz, üst sınır); fmax ÖLÇÜLMEDİ → ADAY. Denetim: ONAY (yalnız FUNCTIONAL+SYNTH kaydı olarak) |
 | 2026-11-27 | EXP-0001 sky130 sentezi | En iyi alan verimi UNROLL=2: ~40 M sıkıştırma/s/mm² (SYNTH:sky130); pipeline'sız açma verimi düşürüyor |
 
 ## 6. Ekip
@@ -126,20 +123,16 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
      0d. (2026-11-28) RPS=4 SİMÜLASYON TESTİ GEÇTİ: FUNCTIONAL (1.830 çıktı, 0 hata, genesis nonce bulundu). RPS=2 ve RPS=4 testleri CI'da.
          RPS=2 PNR PLANI HAZIR: docs/plans/EXP-0012-rps2-pnr-plan.md, config eda/pnr/miner_rps2/ (VERILOG_TOP_PARAMS = RPS 2, saat 10 ns),
          cloud_pnr.sh artık __CONFIG__ / __NICK__ yer tutucularıyla. Maliyet: CPX62 $0,2452/saat → ≈ $0,50 (en kötü 6 saat ≈ $1,47).
-         BEKLEYEN: kurucunun yeni Hetzner API token'ı + deploy key ekleme onayı. SIRADAKİ: sunucuyu aç, PNR çalıştır, kabul ölçütüne göre değerlendir.
+     0e. EXP-0012 RPS=2 PNR BİTTİ (docs/benchmarks/2026-11-28-miner-rps2-pnr.md, PNR:sky130): 82,2 MHz, 2,774 mm², 0,803 W @10 ns,
+         hash başına enerji 8,03 nJ vs RPS=1 11,0 nJ = -%27 (oran 0,73 ≤ 0,75 → KABUL, GEÇİCİ), yoğunluk 29,6 M vs 38,3 M = -%23.
+         Denetçi: saat hedefleri eşit sıkı değil (RPS=1 %74, RPS=2 %82) → kesin kabul için RPS=2'yi ~9,0 ns hedefle yeniden PNR et.
+         Sentez -%40 demişti; PNR -%27. Kombinasyonel güç artık en büyük pay (%43). SIRADAKİ: eşit sıkılıkta tekrar (≈$0,42), sonra EXP-AB1/JC1.
      0b. EXP-0011 RPS taraması (aşama başına 2/3/4 tur, FF azaltma) ana oturumda başlatıldı (2026-11-27 23:20). RPS=3/4 sonucu bu dosyada yoksa yeniden çalıştır: `bash sha256-virtual-asic/synth/power/rps_sweep.sh "3 4" 5000` (her RPS ~20 dk, 2 CPU) ve abc_rps*.log'dan fmax al; sonra RPS=2'yi ORFS PNR ile doğrula (sentez ~2× iyimser). Gece döngüsü buna DOKUNMASIN. RPS=2 ilk sonuç: FF 78.595→39.747, alan 2,79→2,03 mm², döngü başına enerji -%39 (SYNTH:sky130, act 0,25).
-     GECE DÖNGÜSÜ: 2026-11-28 EXP-JC1 yapıldı (aday, docs/benchmarks/2026-11-28-exp-jc1-job-constant-ffs.md, eda/exp-jc1/).
-       JC1 AÇIK: fmax ölçülmedi (ABC `buffer/stime` jc BLIF'inde "node has no fanout" / segfault). Kapatma yolu: ABC hatasını
-       çöz (ör. dffunmap sonrası kullanılmayan girişleri temizle) VEYA bir sonraki PNR'da sha256d_miner_jc'yi de çalıştır.
-       JC1, RPS ile birleşir (RPS=2'de -832 FF); ana hat RPS=2'ye geçerse jc varyantı RPS=2 ile ölçülmeli.
-     GECE DÖNGÜSÜNÜN SIRADAKİ İŞİ (TAM ADIM): EXP-AB1 ablasyonu — sha256d_miner'da (RPS=2, ana hat) hash-1 W zincirinin
-       (mesaj çizelgesi: s0/s1 toplayıcıları + W pencere FF'leri) alan ve FF payını ölç: aynı akış (synth_netlist.ys +
-       sta_power.tcl), W zincirini sabitlenmiş bir ablasyon kopyası ile karşılaştır (yalnız ölçüm, FUNCTIONAL olmayan
-       ablasyon PPA kaydı değil, 'ablation' etiketiyle). Sonuç AsicBoost N=4 kabul hesabını (≥ +%10 hash/s/mm²) besler.
+     GECE DÖNGÜSÜNÜN İLK İŞİ: EXP-JC1 (madde 4, düşük emek) ya da EXP-AB1 ablasyonu (W zincirinin alan/güç payı).
      1. EXP-AB1 AsicBoost (arXiv:1604.00575, BIP 310): hash-1 W zinciri N versiyonla paylaşılır; hesap N=4 → %18,75. Önce ablasyon: W zincirinin alan payını ölç. Kabul: N=4'te ≥ +%10 hash/s/mm².
      2. EXP-DA1 Intel tur yeniden zamanlama (patent US10755242): D ön-toplama, A'yı 1–2 saat geç hesapla. Kabul: ≥ +%5 alan başına, ≥ +%8 fmax.
      3. EXP-LAT1 latch tabanlı pipeline (Bonanza Mine ISSCC 2022; TICA 17 kalıpta ölçülü %19,3). Kabul: ≥ -%15 pJ/hash. Yüksek emek.
-     4. ~~EXP-JC1~~ ADAY (2026-11-28): gerçek tasarruf 1.536 FF (RPS=1), alan -%1,32; fmax bekliyor. Ca/Ce ön hesap kısmı yapılmadı.
+     4. EXP-JC1 tur 3–5'te kalan iş-sabiti mantığı sil (384 FF sabit taşıyor). Düşük emek, kabul alan ≤ -%1.
      5. Mesaj çizelgesi toplamasını 3 tura yay (yalnız kritik yol oraya kayarsa).
      Not: sky130 standart kütüphanesi düşük voltajı (<1,28 V) modellemiyor; Intel tarzı düşük voltaj kazancı ölçülemez.
      Not: Bonanza Mine 137 GH/s / 258 motor < 1 hash/saat — makale okunmadan referans alma.

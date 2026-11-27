@@ -1,0 +1,146 @@
+
+23. Printing statistics.
+
+=== sha256d_miner ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+   221565        -   221565        - wires
+   222292        -   222292        - wire bits
+    56691        -    56691        - public wires
+    57418        -    57418        - public wire bits
+       14        -       14        - ports
+      741        -      741        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+   189374 2.09E+06   189374 2.09E+06 cells
+       38   427.91       38   427.91   sky130_fd_sc_hd__a2111o_1
+      263  2.3E+03      263  2.3E+03   sky130_fd_sc_hd__a2111oi_0
+        5   50.048        5   50.048   sky130_fd_sc_hd__a2111oi_1
+        5   75.072        5   75.072   sky130_fd_sc_hd__a2111oi_2
+        4  110.106        4  110.106   sky130_fd_sc_hd__a2111oi_4
+      336 2.94E+03      336 2.94E+03   sky130_fd_sc_hd__a211o_1
+      921 6.91E+03      921 6.91E+03   sky130_fd_sc_hd__a211oi_1
+        4   50.048        4   50.048   sky130_fd_sc_hd__a211oi_2
+        1    10.01        1    10.01   sky130_fd_sc_hd__a21bo_1
+       17  170.163       17  170.163   sky130_fd_sc_hd__a21bo_2
+      253  1.9E+03      253  1.9E+03   sky130_fd_sc_hd__a21boi_0
+       34  255.245       34  255.245   sky130_fd_sc_hd__a21boi_1
+     4320 3.24E+04     4320 3.24E+04   sky130_fd_sc_hd__a21o_1
+    10468 5.24E+04    10468 5.24E+04   sky130_fd_sc_hd__a21oi_1
+        8   70.067        8   70.067   sky130_fd_sc_hd__a21oi_2
+       79  790.758       79  790.758   sky130_fd_sc_hd__a221o_1
+      109  954.666      109  954.666   sky130_fd_sc_hd__a221oi_1
+        3   45.043        3   45.043   sky130_fd_sc_hd__a221oi_2
+       51  446.678       51  446.678   sky130_fd_sc_hd__a22o_1
+       60  450.432       60  450.432   sky130_fd_sc_hd__a22oi_1
+       24  210.202       24  210.202   sky130_fd_sc_hd__a2bb2oi_1
+       69  690.662       69  690.662   sky130_fd_sc_hd__a311o_1
+      141 1.23E+03      141 1.23E+03   sky130_fd_sc_hd__a311oi_1
+        2   30.029        2   30.029   sky130_fd_sc_hd__a311oi_2
+        7   61.309        7   61.309   sky130_fd_sc_hd__a31o_1
+      238 2.08E+03      238 2.08E+03   sky130_fd_sc_hd__a31o_2
+      771 4.82E+03      771 4.82E+03   sky130_fd_sc_hd__a31oi_1
+        2   25.024        2   25.024   sky130_fd_sc_hd__a31oi_2
+        4   40.038        4   40.038   sky130_fd_sc_hd__a32o_1
+        9   78.826        9   78.826   sky130_fd_sc_hd__a32oi_1
+      130  1.3E+03      130  1.3E+03   sky130_fd_sc_hd__a41o_1
+      278 2.43E+03      278 2.43E+03   sky130_fd_sc_hd__a41oi_1
+        1    6.256        1    6.256   sky130_fd_sc_hd__and2_0
+      618 3.87E+03      618 3.87E+03   sky130_fd_sc_hd__and2_1
+      902 5.64E+03      902 5.64E+03   sky130_fd_sc_hd__and3_1
+        2   22.522        2   22.522   sky130_fd_sc_hd__and3_4
+       14  122.618       14  122.618   sky130_fd_sc_hd__and3b_1
+      128 1.12E+03      128 1.12E+03   sky130_fd_sc_hd__and4_1
+       12  120.115       12  120.115   sky130_fd_sc_hd__and4b_1
+       44  165.158       44  165.158   sky130_fd_sc_hd__buf_1
+        5   25.024        5   25.024   sky130_fd_sc_hd__buf_2
+       39  292.781       39  292.781   sky130_fd_sc_hd__buf_4
+     3907 1.47E+04     3907 1.47E+04   sky130_fd_sc_hd__clkbuf_1
+        5   18.768        5   18.768   sky130_fd_sc_hd__clkinv_1
+        2    7.507        2    7.507   sky130_fd_sc_hd__conb_1
+    39747 7.96E+05    39747 7.96E+05   sky130_fd_sc_hd__dfxtp_1
+    13294 2.66E+05    13294 2.66E+05   sky130_fd_sc_hd__fa_1
+    18981 2.37E+05    18981 2.37E+05   sky130_fd_sc_hd__ha_1
+    10593 3.98E+04    10593 3.98E+04   sky130_fd_sc_hd__inv_1
+        6   22.522        6   22.522   sky130_fd_sc_hd__inv_2
+     3667 3.67E+04     3667 3.67E+04   sky130_fd_sc_hd__maj3_1
+        2   22.522        2   22.522   sky130_fd_sc_hd__maj3_2
+        2   22.522        2   22.522   sky130_fd_sc_hd__mux2_1
+     1989 2.24E+04     1989 2.24E+04   sky130_fd_sc_hd__mux2_2
+      304 3.04E+03      304 3.04E+03   sky130_fd_sc_hd__mux2i_1
+     5937 2.23E+04     5937 2.23E+04   sky130_fd_sc_hd__nand2_1
+     1910 1.19E+04     1910 1.19E+04   sky130_fd_sc_hd__nand2b_1
+     1953 9.77E+03     1953 9.77E+03   sky130_fd_sc_hd__nand3_1
+      124  930.893      124  930.893   sky130_fd_sc_hd__nand3b_1
+      403 2.52E+03      403 2.52E+03   sky130_fd_sc_hd__nand4_1
+       28  245.235       28  245.235   sky130_fd_sc_hd__nand4b_1
+     6903 2.59E+04     6903 2.59E+04   sky130_fd_sc_hd__nor2_1
+     1615 1.01E+04     1615 1.01E+04   sky130_fd_sc_hd__nor2b_1
+     2057 1.03E+04     2057 1.03E+04   sky130_fd_sc_hd__nor3_1
+        4   40.038        4   40.038   sky130_fd_sc_hd__nor3_2
+       92  690.662       92  690.662   sky130_fd_sc_hd__nor3b_1
+        1   12.512        1   12.512   sky130_fd_sc_hd__nor3b_2
+      164 1.03E+03      164 1.03E+03   sky130_fd_sc_hd__nor4_1
+       32  280.269       32  280.269   sky130_fd_sc_hd__nor4b_1
+        8   80.077        8   80.077   sky130_fd_sc_hd__nor4bb_1
+       21  236.477       21  236.477   sky130_fd_sc_hd__o2111a_1
+      195 1.71E+03      195 1.71E+03   sky130_fd_sc_hd__o2111ai_1
+      107 1.07E+03      107 1.07E+03   sky130_fd_sc_hd__o211a_1
+      573  4.3E+03      573  4.3E+03   sky130_fd_sc_hd__o211ai_1
+        1   12.512        1   12.512   sky130_fd_sc_hd__o211ai_2
+     1963 1.47E+04     1963 1.47E+04   sky130_fd_sc_hd__o21a_1
+        1    8.758        1    8.758   sky130_fd_sc_hd__o21a_2
+     6472 3.24E+04     6472 3.24E+04   sky130_fd_sc_hd__o21ai_0
+      165  825.792      165  825.792   sky130_fd_sc_hd__o21ai_1
+        6    52.55        6    52.55   sky130_fd_sc_hd__o21ai_2
+      101  1010.97      101  1010.97   sky130_fd_sc_hd__o21ba_2
+     2834 2.13E+04     2834 2.13E+04   sky130_fd_sc_hd__o21bai_1
+        1   11.261        1   11.261   sky130_fd_sc_hd__o21bai_2
+       15  168.912       15  168.912   sky130_fd_sc_hd__o221a_2
+       47  411.645       47  411.645   sky130_fd_sc_hd__o221ai_1
+        2   30.029        2   30.029   sky130_fd_sc_hd__o221ai_2
+       29  253.994       29  253.994   sky130_fd_sc_hd__o22a_1
+      139  869.584      139  869.584   sky130_fd_sc_hd__o22ai_1
+        1   12.512        1   12.512   sky130_fd_sc_hd__o22ai_2
+        2   20.019        2   20.019   sky130_fd_sc_hd__o2bb2a_1
+       22  192.685       22  192.685   sky130_fd_sc_hd__o2bb2ai_1
+        1   15.014        1   15.014   sky130_fd_sc_hd__o2bb2ai_2
+       59  590.566       59  590.566   sky130_fd_sc_hd__o311a_1
+       81   709.43       81   709.43   sky130_fd_sc_hd__o311ai_0
+       30  262.752       30  262.752   sky130_fd_sc_hd__o311ai_1
+        1   16.266        1   16.266   sky130_fd_sc_hd__o311ai_2
+      247 2.16E+03      247 2.16E+03   sky130_fd_sc_hd__o31a_1
+        1    10.01        1    10.01   sky130_fd_sc_hd__o31a_2
+      398 2.99E+03      398 2.99E+03   sky130_fd_sc_hd__o31ai_1
+        3   37.536        3   37.536   sky130_fd_sc_hd__o31ai_2
+        3   30.029        3   30.029   sky130_fd_sc_hd__o32a_1
+        8   70.067        8   70.067   sky130_fd_sc_hd__o32ai_1
+      158 1.78E+03      158 1.78E+03   sky130_fd_sc_hd__o41a_1
+      297  2.6E+03      297  2.6E+03   sky130_fd_sc_hd__o41ai_1
+       10  162.656       10  162.656   sky130_fd_sc_hd__o41ai_2
+        1    6.256        1    6.256   sky130_fd_sc_hd__or2_0
+        8   50.048        8   50.048   sky130_fd_sc_hd__or2_1
+      355  2220.88      355  2220.88   sky130_fd_sc_hd__or2_2
+      892 5.58E+03      892 5.58E+03   sky130_fd_sc_hd__or3_1
+        3   26.275        3   26.275   sky130_fd_sc_hd__or3b_1
+       15  131.376       15  131.376   sky130_fd_sc_hd__or3b_2
+      183 1.37E+03      183 1.37E+03   sky130_fd_sc_hd__or4_1
+        5   50.048        5   50.048   sky130_fd_sc_hd__or4b_1
+       12  120.115       12  120.115   sky130_fd_sc_hd__or4b_2
+        1   11.261        1   11.261   sky130_fd_sc_hd__or4bb_1
+    34303    3E+05    34303    3E+05   sky130_fd_sc_hd__xnor2_1
+       21  341.578       21  341.578   sky130_fd_sc_hd__xnor2_2
+        1   27.526        1   27.526   sky130_fd_sc_hd__xnor2_4
+       70 1.58E+03       70 1.58E+03   sky130_fd_sc_hd__xnor3_1
+     5300 4.64E+04     5300 4.64E+04   sky130_fd_sc_hd__xor2_1
+        3   48.797        3   48.797   sky130_fd_sc_hd__xor2_2
+       58 1.38E+03       58 1.38E+03   sky130_fd_sc_hd__xor3_1
+
+   Chip area for module '\sha256d_miner': 2090167.136001
+     of which used for sequential elements: 795703.142400 (38.07%)
+
