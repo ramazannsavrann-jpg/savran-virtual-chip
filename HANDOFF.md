@@ -18,6 +18,12 @@ Son güncelleme: 2026-11-27 14:10 (Türkiye). Kota dolarsa çalışma 18:02'de b
 
 ## 1. Kurucunun istekleri (değişmez)
 
+- (2026-11-27 21:38) ÖNCELİK: Şimdi madencilik YOK, tamamen çipe odaklan. Hedef: "dünyanın en gelişmiş çipi"
+  (ölçüt: aynı süreçte J/TH ve TH/s/mm²'de en iyi). Gerçek ağ madencilik denemesi SONRA: kurucunun Windows 10 32-bit
+  (2011) bilgisayarında tek dosya `savran-miner.exe` (kurulumsuz), önce testnet4, sonra Binance Pool. Hetzner'de
+  madencilik YASAK (sözleşme), orada asla madencilik yapılmayacak.
+
+
 - **Ana hedef:** Sanal donanımımızla tasarlanan çip, fiziksel çiplerden daha iyi performanslı bir sistem olsun ve **Bitcoin madenciliği yapsın**.
 - **Yaklaşım:** Her zaman çözüm odaklı ve pozitif ol. "Olmaz" deyip durma; nasıl olacağını bul, ara adımları tasarla, dene, ölç.
 - **Vizyon:** Proje yalnızca SHA-256 ASIC değil. Henüz tasarlanmamış işlemci mimarilerini keşfeden bir AI donanım araştırma platformu:
