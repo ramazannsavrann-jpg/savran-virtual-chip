@@ -1,0 +1,10 @@
+# EXP-0012: full SAVRAN Miner Core at RPS=2 (2 rounds per pipeline stage), sky130hd.
+# Same RTL file and same flow as EXP-0010 (RPS=1); only the top parameter and the clock target change.
+export DESIGN_NAME = sha256d_miner
+export DESIGN_NICKNAME = sha256d_miner_rps2
+export PLATFORM    = sky130hd
+export VERILOG_FILES = /work/repo/sha256-virtual-asic/rtl/sha256d_miner.sv
+export VERILOG_TOP_PARAMS = RPS 2
+export SDC_FILE      = /work/repo/eda/pnr/miner_rps2/constraint.sdc
+export CORE_UTILIZATION = 40
+export PLACE_DENSITY = 0.55
