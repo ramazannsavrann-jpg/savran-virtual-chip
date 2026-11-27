@@ -96,10 +96,9 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
 4. ~~Stratum V1 istemcisi + test havuzu, Bitcoin Core regtest~~ (tamam, EXP-0003: 5/5 share kabul, 5 blok zincirde)
 5. **EXP-0004: pipeline'lı SHA-256 çekirdeği**  ← DEVAM EDİYOR
    - Yapıldı: `rtl/sha256_pipe.sv` (STAGES 1–64), 7 varyant FUNCTIONAL, CI testi `tests/run_pipe_tests.py`
-   - sky130: STAGES=64 → 83,7 M; STAGES=32 → **87,3 M** (en iyi), STAGES=16 → 57,8 M. STAGES=8 eksik.
-   - SIRADAKİ KOMUT (her biri 5–10 dk, arka planda çalıştır):
-     `python3 sha256-virtual-asic/synth/run_synth_sky130.py --design pipe --unroll 8`
-     Sonuçları `docs/benchmarks/2026-11-27-sha256-pipe-sky130.md` tablosuna yaz.
+   - sky130: STAGES=64 → 83,7 M; STAGES=32 → **87,3 M** (en iyi), STAGES=16 → 57,8 M, STAGES=8 → 35,2 M. Sentez tamam.
+   - SIRADAKİ: otomatik arama döngüsü (aşağıda)
+
    - Sonra: ilk otomatik arama döngüsü `chip-design-engine/` (Optuna; uzay: mimari × UNROLL/STAGES × çekirdek sayısı;
      kademe: analitik model → Verilator FUNCTIONAL → sky130 sentezi; her deneme design memory'ye JSONL)
 6. testnet4 testi (gerçek ağ protokolü, değersiz coin)
