@@ -92,8 +92,6 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
 3. ~~C++ SHA-256d motoru~~ (tamam, EXP-0002: 2 vCPU SHA-NI ile 15,96 MH/s ölçüldü)
 4. **Stratum V1 istemcisi, Bitcoin Core regtest'te**  ← SIRADAKİ
    (paralelde donanım: EXP-0003 pipeline'lı SHA-256 çekirdeği + ilk otomatik arama)
-   eski not: C++ SHA-256d motoru (yazılım backend'i): referans modelle + RTL ile aynı sonuç; gerçek CPU hızı ölçümü
-4. Stratum V1 istemcisi, önce Bitcoin Core regtest'te
 5. Gerçek pool testi — yalnız kurucu onayıyla ve madenciliğe izin veren yetkili sunucuda
 6. Sonra: ilk otomatik arama döngüsü (GA + Optuna), design memory, OpenROAD PNR, FPGA
 
