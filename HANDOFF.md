@@ -1,0 +1,102 @@
+# SAVRAN VIRTUAL CHIP — DEVAM DOSYASI (HANDOFF)
+
+> Bu dosya, çalışma başka bir Claude hesabından veya yeni bir oturumdan devam ettiğinde
+> kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
+> Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
+
+Son güncelleme: 2026-11-27
+
+---
+
+## 1. Kurucunun istekleri (değişmez)
+
+- **Ana hedef:** Sanal donanımımızla tasarlanan çip, fiziksel çiplerden daha iyi performanslı bir sistem olsun ve **Bitcoin madenciliği yapsın**.
+- **Yaklaşım:** Her zaman çözüm odaklı ve pozitif ol. "Olmaz" deyip durma; nasıl olacağını bul, ara adımları tasarla, dene, ölç.
+- **Vizyon:** Proje yalnızca SHA-256 ASIC değil. Henüz tasarlanmamış işlemci mimarilerini keşfeden bir AI donanım araştırma platformu:
+  1. SAVRAN Virtual Chip (farklı mimarileri sanalda kur, dene, karşılaştır)
+  2. AI Chip Discovery Engine (AI yeni mimari önerir, tasarlar, test eder, geliştirir)
+  3. Self-Evolving Hardware (sistem deney sonuçlarından öğrenip kendi mimarisini değiştirir)
+- SHA-256d ilk kanıtlanabilir deneydir; nihai ürün değildir.
+- Kurucu Android telefondan çalışır, yazılım bilgisi sınırlıdır. Claude işi yürütür, PR'ları kendisi birleştirir.
+  Kurucunun yapması gerekenler tek tek, kopyala-yapıştır satırlarla verilir; manuel işler akşama toplanır.
+- Uzun işlerde kısa ara bilgi verilir (kurucu takıldı sanmasın).
+- Bütçe: başlangıçta 0 $; Claude Pro kullanılıyor, başka AI aboneliği yok.
+- Dil: kurucuyla Türkçe konuşulur. Repo dosyaları İngilizce olabilir.
+
+## 2. Mantığımız: "Sanal çip fiziksel çipi nasıl geçer ve madencilik yapar?"
+
+Doğru teknik yol (pozitif ve dürüst):
+
+| Aşama | Ne yapılır | Ne kanıtlar | Etiket |
+| --- | --- | --- | --- |
+| A | Sanalda en iyi SHA-256d mimarisini AI ile keşfet (RTL + sentez) | Tasarım kalitesi | SIM, SYNTH, PNR |
+| B | Aynı SVIR'den yazılım backend'i: optimize C++ miner (SIMD/SHA-NI, sonra GPU) | Gerçek hash üretimi | ölçülen makine adıyla |
+| C | Miner'ı yetkili uzak sunucuda Stratum ile pool'a bağla, kabul edilmiş share al | Gerçek madencilik akışı | gerçek ölçüm |
+| D | En iyi RTL'yi bulut FPGA'da çalıştır | Fiziksel donanım hızı | FPGA |
+| E | AI'nin keşfettiği tasarımı silikona taşı (Tiny Tapeout → MPW → tam ASIC) | **Sanalda tasarlanan çipin fiziksel rakipleri geçmesi** | SILICON |
+
+- "Fiziksel çipleri geçmek" = **sanalda AI ile tasarlanıp üretilen çipin**, mevcut ASIC'lerden daha iyi J/TH ve TH/s vermesi.
+  Yazılım simülasyonu kendisini çalıştıran makineden hızlı olamaz; bu yüzden üstünlük tasarımda kazanılır, üretimde kanıtlanır.
+- Uzaktan madencilik (aşama C), kullanıcının donanım sahibi olmadığı bir modeldir: hash'i uzak sunucunun fiziksel işlemcisi hesaplar.
+  Doğru ifade: "SAVRAN, kullanıcının fiziksel donanım sahibi olmadığı uzaktan hesaplama altyapısında çalışan, sanal çip tasarımından türetilmiş bir Bitcoin madencilik motoru sunar."
+  Kullanılmayacak ifadeler: "fiziksel donanımsız madencilik", "sıfır enerji", "sanal işlemci gerçek hash üretiyor".
+- Aşama C ekonomik olarak gelir değil, kanıt deneyidir (CPU/GPU, ASIC'ten binlerce–milyonlarca kat yavaş). Kârlılık iddiası yapılmaz.
+- **GitHub Actions'ta madencilik YASAK** (kullanım şartları). Google Cloud yazılı onay ister. Önce regtest/testnet.
+
+## 3. Kanıt kuralları
+
+- Sonuç etiketleri: `FUNCTIONAL` (doğruluk) → `SIM` → `SYNTH:<pdk>` → `PNR:<pdk>` → `FPGA` → `SILICON`. Birbirinin yerine kullanılmaz.
+- Her RTL önce referans modelle bit bit eşleşmeli.
+- İş atlatan her optimizasyon (erken eleme, ön hesap) kanıtlanmalı.
+- Hiçbir ajan kendi işini onaylamaz; `independent-auditor` denetler.
+
+## 4. Teknik doğrular (dış AI'ların hatalarına karşı kayıt)
+
+- Nonce: 80 baytlık başlığın 76–79. baytları = **birinci** SHA-256'nın ikinci bloğunun W3 kelimesi.
+- Midstate ile nonce başına 2 sıkıştırma. İlk 3 round (W0–W2) önceden hesaplanır → **61 round** yeniden hesaplanır.
+  W16 ve W17 de nonce'tan bağımsızdır (mesaj kelimesi tasarrufu; round sayısını 59'a düşürmez).
+- Erken eleme: yalnız hedef < 2^224 iken; `e60 + 0x5BE0CD19 != 0` ise reddet; geçenler tam 256-bit `hash <= target` kontrolünden geçer.
+  Yalnız son 3 round atlanır (~%2). Durum: referans modelde kanıtlı ve testli; RTL + formal kanıt bekliyor. (ADR-007)
+- "1,86 sıkıştırma/nonce" iddiası ve Agentic Architect / HORIZON / EvolVE kaynakları henüz doğrulanmadı.
+
+## 5. Yapılanlar
+
+| Tarih | İş | Sonuç |
+| --- | --- | --- |
+| 2026-11-27 | Araştırma raporu (Claude Docs: "SAVRAN VIRTUAL CHIP — Ar-Ge Araştırma Raporu ve Mimari Plan") | https://claude.ai/artifact/4rXcqXUg44qFCwhGrp11dY |
+| 2026-11-27 | Özel repo `ramazannsavrann-jpg/savran-virtual-chip`, CI (push + workflow_dispatch) | CI yeşil |
+| 2026-11-27 | SHA-256/SHA-256d referans modeli (`sha256-virtual-asic/golden/`) | Genesis blok hash'i doğru; 9 test |
+| 2026-11-27 | Erken eleme kanıtı (ADR-007), platform yapısı + SVIR + kademe (ADR-008) | Kayıtlı |
+| 2026-11-27 | SVIR v0 şeması + araçlar (`svir/`) | Doğrulama + varyant üretimi, 3 test |
+| 2026-11-27 | Parametrik SHA-256 RTL çekirdeği (UNROLL 1–64), Verilator + Yosys uyumlu | 5 varyant × 200 vektör: FUNCTIONAL |
+| 2026-11-27 | RTL döngü sayıları | UNROLL 1/2/4/8/16 → 65/33/17/9/5 saat (SIM) |
+| 2026-11-27 | Yosys generic sentez | 5.986 / 7.976 / 11.691 / 19.513 / 35.239 hücre (SYNTH:generic, yalnız göreli) |
+| 2026-11-27 | 9 ajan + 11 skill (`.claude/`) | Kuruldu |
+
+## 6. Ekip
+
+Ajanlar (`.claude/agents/`): chief-architect, hardware-researcher, chip-microarchitect, rtl-designer,
+formal-verification-engineer, eda-physical-engineer, design-space-explorer, compiler-runtime-engineer, independent-auditor.
+İleride eklenecek: mining-protocol-engineer, distributed-compute-engineer (Stratum ve uzak sunucu işi başlayınca).
+
+Skill'ler (`.claude/skills/`): chip-architecture, systemverilog-rtl, hardware-verification, sha256-asic-design,
+eda-synthesis-flow, design-space-exploration, virtual-hardware-simulation, compiler-llvm-mlir,
+native-miner-development, hardware-benchmarking, hardware-security-audit.
+
+## 7. Onaylanan sıra ve SIRADAKİ ADIM
+
+1. ~~9 ajan + birleştirilmiş skill'ler~~ (tamam)
+2. **sky130 sentezi** → gerçek alan (µm²) ve mantık gecikmesi tahmini, etiket `SYNTH:sky130`  ← SIRADAKİ
+3. C++ SHA-256d motoru (yazılım backend'i): referans modelle + RTL ile aynı sonuç; gerçek CPU hızı ölçümü
+4. Stratum V1 istemcisi, önce Bitcoin Core regtest'te
+5. Gerçek pool testi — yalnız kurucu onayıyla ve madenciliğe izin veren yetkili sunucuda
+6. Sonra: ilk otomatik arama döngüsü (GA + Optuna), design memory, OpenROAD PNR, FPGA
+
+## 8. Ortam notları
+
+- Araçlar: `apt-get install -y verilator iverilog yosys` (Verilator 5.020, Yosys 0.33). Python: `pip install pytest pyyaml jsonschema`.
+- Testler: `python3 -m pytest -q sha256-virtual-asic/tests svir`
+- RTL: `python3 sha256-virtual-asic/tests/run_rtl_tests.py --unroll 1,2,4,8,16 --n 200`
+- Sentez: `python3 sha256-virtual-asic/synth/run_synth.py --unroll 1,2,4,8,16`
+- Yosys 0.33 unpacked localparam dizilerini okumaz; RTL'de `case` fonksiyonu kullan.
+- cocotb 2.x, Verilator ≥ 5.036 ister; bu yüzden vektör dosyası + `verilator --binary` akışı kullanılıyor.

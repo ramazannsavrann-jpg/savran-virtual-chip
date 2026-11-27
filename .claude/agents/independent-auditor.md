@@ -1,5 +1,5 @@
 ---
-name: auditor
+name: independent-auditor
 description: Independent technical auditor. Use before merging any change that claims performance, novelty, correctness of an optimization, or a comparison with existing chips. Read-only reviewer.
 tools: Read, Grep, Glob, Bash
 ---

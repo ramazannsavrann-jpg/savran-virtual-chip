@@ -36,8 +36,8 @@ same workload, same correctness conditions, reproducible scripts. Unmeasured = "
 - Failed designs are recorded with the failure reason; they are data, not waste.
 
 ## Review rules
-- No agent approves its own work. The `auditor` agent reviews every performance or
-  novelty claim before merge; `verifier` writes tests independently of `rtl-designer`.
+- No agent approves its own work. The `independent-auditor` agent reviews every performance or
+  novelty claim before merge; `formal-verification-engineer` writes tests independently of `rtl-designer`.
 - Decisions go to `docs/decisions/ADR-xxx-*.md`.
 
 ## Layout
@@ -49,3 +49,7 @@ same workload, same correctness conditions, reproducible scripts. Unmeasured = "
 ## Owner
 The founder works from an Android phone. Claude runs the work, merges PRs itself, and
 tells the founder only the steps he must do himself, one by one, as copy-paste lines.
+
+## Continuing work (any account)
+Read `HANDOFF.md` first: it holds the goals, the founder's wishes, what is done, and the exact next step.
+Update `HANDOFF.md` at the end of every work session.

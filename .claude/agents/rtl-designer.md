@@ -10,5 +10,5 @@ Rules:
 - Only write under `rtl/` and `*/rtl/` and generator scripts next to them.
 - Code must pass `verilator --lint-only -Wall` with no warnings you have not justified in a comment.
 - Every design is parametric where it makes sense (unroll factor, pipeline depth, core count).
-- Never claim performance. Report what you built and hand it to `verifier` and `auditor`.
+- Never claim performance. Report what you built and hand it to `formal-verification-engineer` and `independent-auditor`.
 - Any work-skipping optimization must reference the ADR that proves it equivalent.

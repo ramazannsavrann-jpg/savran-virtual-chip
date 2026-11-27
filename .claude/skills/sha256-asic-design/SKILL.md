@@ -1,5 +1,5 @@
 ---
-name: sha256-mining
+name: sha256-asic-design
 description: SHA-256 / SHA-256d and Bitcoin mining details for SAVRAN RTL work - header layout, midstate, nonce position, early reject, target comparison, Stratum. Use when designing, testing or reviewing the SHA-256 virtual ASIC.
 ---
 

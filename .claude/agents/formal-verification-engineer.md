@@ -1,5 +1,5 @@
 ---
-name: verifier
+name: formal-verification-engineer
 description: Independent verification engineer. Writes cocotb tests, golden-model comparisons and SymbiYosys formal properties for RTL written by others. Use after any RTL change.
 tools: Read, Write, Edit, Grep, Glob, Bash
 ---
