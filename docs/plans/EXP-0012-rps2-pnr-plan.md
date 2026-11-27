@@ -1,6 +1,6 @@
 # EXP-0012 plan — place-and-route of Miner Core at RPS=2 (sky130hd)
 
-Status: **plan, not run**. Written 2026-11-28.
+Status: **run 2026-11-27 21:53–23:21 UTC** → results `docs/benchmarks/2026-11-28-miner-rps2-pnr.md`. Written 2026-11-28.
 
 ## Question
 EXP-0011 (SYNTH:sky130) says RPS=2 cuts energy per hash by ~40% for ~17% less density versus RPS=1.
@@ -16,7 +16,7 @@ Synthesis was ~2× optimistic on power and 33% on fmax for RPS=1 (EXP-0010). Doe
 
 ## What changes
 - Clock target 10 ns (RPS=1 used 5 ns). RPS=2 synth fmax 121.6 MHz → expected PNR ~80 MHz (~12 ns).
-- Energy per hash is computed as power × achieved clock period (one nonce per clock), so the target clock
+- Energy per hash is computed as power × the SDC target period (power is reported at that clock; corrected after audit) (one nonce per clock), so the target clock
   does not bias the comparison much (dynamic energy per cycle is roughly period-independent).
 
 ## Acceptance

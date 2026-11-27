@@ -1,0 +1,6 @@
+start=2026-11-27T21:53:10Z
+end=2026-11-27T23:21:37Z
+exit=0
+16
+               total        used        free      shared  buff/cache   available
+Mem:              30           1          16           0          13          29

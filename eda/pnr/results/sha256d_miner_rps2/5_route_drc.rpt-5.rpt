@@ -1,0 +1,51 @@
+violation type: Metal Spacing
+	srcs: net:_083376_
+	bbox = (237.9000, 1443.0150) - (237.9800, 1443.1500) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9000, 1443.0150) - (237.9800, 1443.2000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_083376_
+	bbox = (237.9000, 1443.0150) - (237.9800, 1443.2300) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9000, 1443.0600) - (237.9800, 1443.2000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_083375_
+	bbox = (238.1200, 1443.0150) - (238.1350, 1443.2000) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_083375_ net:_083376_
+	bbox = (238.1200, 1443.0150) - (238.1350, 1443.2300) on Layer met1
+violation type: Metal Spacing
+	srcs: net:_083375_ net:_083376_
+	bbox = (238.1200, 1443.0900) - (238.1350, 1443.2300) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9800, 1443.0100) - (238.1200, 1443.1500) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9800, 1443.0100) - (238.1200, 1443.2000) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9800, 1443.0150) - (238.1200, 1443.1500) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9800, 1443.0600) - (238.1200, 1443.2000) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9800, 1443.0600) - (238.4250, 1443.1500) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9800, 1443.0900) - (238.1200, 1443.1500) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9800, 1443.0900) - (238.1200, 1443.2000) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (237.9800, 1443.0900) - (238.4250, 1443.1500) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (238.1350, 1443.0150) - (238.4250, 1443.1500) on Layer met1
+violation type: Short
+	srcs: net:_083375_ net:_083376_
+	bbox = (238.1350, 1443.0900) - (238.4250, 1443.1500) on Layer met1

@@ -17,7 +17,7 @@ Raw reports: `eda/pnr/results/miner/` (6_finish.rpt, 6_report.log, images). Conf
 | Power split | Sequential 42.8%, Clock tree 28.3%, Combinational 28.9% | FF + clock = **71%** |
 | Energy per hash | ≈ 11.0 nJ → **≈ 11,000 J/TH** | 2.20 W / 200 MHz; energy per cycle is roughly period-independent |
 | Cells | 78,595 flip-flops, 10,302 clock buffers, 4,081 clock inverters | |
-| DRC | **31 metal-spacing violations left** (met1) | not sign-off clean |
+| DRC | final `5_route_drc.rpt` empty; 31 metal-spacing entries are from the iteration-5 snapshot (corrected 2026-11-28, EXP-0012 audit); final count to verify | not sign-off clean |
 
 Worst path: `hb[17].st_q[97]` → `hb[18].st_q[254]` (one hash-2 round, the `a` update), 9.19 ns arrival including clock-tree insertion.
 
@@ -32,4 +32,4 @@ Cutting flip-flop count (EXP-0011 RPS, AsicBoost, latches) is the main lever for
 
 ## Limits
 - Not comparable to vendor J/TH (different process, voltage, at-the-wall). Comparison only inside this flow.
-- Power uses default switching activity, not a simulation trace. DRC not clean. Not audited yet.
+- Power uses default switching activity, not a simulation trace. DRC final count to verify. Not audited yet.
