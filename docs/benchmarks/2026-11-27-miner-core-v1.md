@@ -7,7 +7,7 @@ state carried per stage. `found` = H7 == 0 CANDIDATE: necessary, not sufficient,
 (pool difficulty >= 1, ADR-007 amendment); the host does the full 256-bit compare.
 Job protocol: job inputs change only while run = 0; raising run restarts at nonce_start (no resume).
 
-FUNCTIONAL [SIM]: 5 random jobs, 1,375 consecutive outputs, 0 H7 mismatches vs golden; genesis block: `found`
+FUNCTIONAL [SIM]: 5 random jobs, 1,380 consecutive outputs, 0 H7 mismatches vs golden; genesis block: `found`
 exactly at nonce 2083236893 (`tests/run_miner_tests.py`, CI).
 
 | Metric | Value | Label |

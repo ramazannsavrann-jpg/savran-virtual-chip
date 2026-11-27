@@ -35,3 +35,8 @@ module slice_pc #(parameter integer N = 4) (input wire clk, input wire [31:0] di
     always @(posedge clk) dout <= x;
 endmodule
 `default_nettype wire
+
+// 16-stage version of the pc slice (less shared I/O overhead per stage), used for energy-per-round estimates.
+module slice_pc16 (input wire clk, input wire [31:0] din, output wire [31:0] dout);
+    slice_pc #(.N(16)) u (.clk(clk), .din(din), .dout(dout));
+endmodule
