@@ -101,7 +101,7 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
 
    - Sonra: ilk otomatik arama döngüsü `chip-design-engine/` (Optuna; uzay: mimari × UNROLL/STAGES × çekirdek sayısı;
      kademe: analitik model → Verilator FUNCTIONAL → sky130 sentezi; her deneme design memory'ye JSONL)
-   - YENİ YAPI (2026-11-27 14:30): `rtl/sha256_pipe_pc.sv` = h+K+W ön hesaplamalı pipeline (kritik yoldan bir toplama çıkar), STAGES 8/16/32/64 FUNCTIONAL (gecikme STAGES+1). sky130 sentezi: `python3 sha256-virtual-asic/synth/run_synth_sky130.py --design pipe_pc --unroll 32` (sonuç runs/synth_sky130_pipe_pc.json). 87,3 M/mm² geçerse ilk KEŞİF adayı → independent-auditor denetimi.
+   - YENİ YAPI (2026-11-27 14:30): `rtl/sha256_pipe_pc.sv` = h+K+W ön hesaplamalı pipeline (kritik yoldan bir toplama çıkar), STAGES 8/16/32/64 FUNCTIONAL (gecikme STAGES+1). sky130 sentezi: `python3 sha256-virtual-asic/synth/run_synth_sky130.py --design pipe_pc --unroll 32` (sonuç runs/synth_sky130_pipe_pc.json). SONUÇ: STAGES=32 → 90,5 M/mm² (+%3,7, SYNTH:sky130) = ilk keşif ADAYI (literatürde bilinen teknik; bizim motor için yeni). SIRADAKİ: independent-auditor denetimi, STAGES 16/64 pc sentezi, sonra toplayıcı mutasyonları.
    - Motor v1 kuralları (Perplexity önerisi, kabul edildi):
      * Mutasyon katmanları: yapısal (aşama sayısı, aşama başına round, register yeri), aritmetik (toplayıcı türü:
        ripple / carry-save / carry-lookahead / Sklansky prefix), değerlendirme (yalnız FUNCTIONAL puanlanır).
