@@ -20,17 +20,19 @@ sys.path.insert(0, os.path.join(ROOT, "golden"))
 import run_rtl_tests as rt  # noqa: E402
 import sha256_golden as g  # noqa: E402
 
-RTL = os.path.join(ROOT, "rtl", "sha256_pipe.sv")
-TB = os.path.join(HERE, "tb_sha256_pipe.sv")
+DESIGNS = {"pipe": ("sha256_pipe.sv", "tb_sha256_pipe", 0), "pipe_pc": ("sha256_pipe_pc.sv", "tb_sha256_pipe_pc", 1)}
 
 
-def run(stages: int, vecs) -> tuple[int, int, int]:
+def run(stages: int, vecs, design: str = "pipe") -> tuple[int, int, int]:
+    rtl_name, top, _extra = DESIGNS[design]
+    rtl = os.path.join(ROOT, "rtl", rtl_name)
+    tb = os.path.join(HERE, top + ".sv")
     work = tempfile.mkdtemp(prefix=f"pipe_s{stages}_")
     try:
         with open(os.path.join(work, "vectors.hex"), "w") as fh:
             fh.write("".join(struct.pack(">8I", *s).hex() + b.hex() + "\n" for s, b in vecs))
-        subprocess.run(["verilator", "--binary", "-Wno-fatal", "--top-module", "tb_sha256_pipe",
-                        f"-GSTAGES={stages}", f"-GN={len(vecs)}", "-o", "sim", RTL, TB],
+        subprocess.run(["verilator", "--binary", "-Wno-fatal", "--top-module", top,
+                        f"-GSTAGES={stages}", f"-GN={len(vecs)}", "-o", "sim", rtl, tb],
                        cwd=work, check=True, capture_output=True)
         subprocess.run([os.path.join(work, "obj_dir", "sim")], cwd=work, check=True, capture_output=True)
         lines = [l for l in open(os.path.join(work, "results.txt")).read().split("\n") if l]
@@ -47,13 +49,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stages", default="1,2,4,8,16,32,64")
     ap.add_argument("--n", type=int, default=100)
+    ap.add_argument("--design", choices=list(DESIGNS), default="pipe")
     args = ap.parse_args()
     vecs = rt.make_vectors(args.n)
     ok = True
     for s in (int(x) for x in args.stages.split(",")):
-        outs, mism, lat = run(s, vecs)
-        print(f"STAGES={s:>2} outputs={outs} mismatches={mism} latency={lat} throughput=1/cycle [SIM]")
-        ok &= mism == 0 and lat == s
+        outs, mism, lat = run(s, vecs, args.design)
+        print(f"{args.design} STAGES={s:>2} outputs={outs} mismatches={mism} latency={lat} throughput=1/cycle [SIM]")
+        ok &= mism == 0 and lat == s + DESIGNS[args.design][2]
     return 0 if ok else 1
 
 

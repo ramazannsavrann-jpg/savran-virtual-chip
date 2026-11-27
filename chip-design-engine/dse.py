@@ -22,7 +22,7 @@ MEM = os.path.join(HERE, "design_memory.jsonl")
 sys.path.insert(0, os.path.join(ROOT, "sha256-virtual-asic", "synth"))
 sys.path.insert(0, os.path.join(ROOT, "sha256-virtual-asic", "tests"))
 
-SPACE = {"core": [1, 2, 4, 8, 16], "pipe": [8, 16, 32, 64]}
+SPACE = {"core": [1, 2, 4, 8, 16], "pipe": [8, 16, 32, 64], "pipe_pc": [16, 32, 64]}
 
 
 def load_memory() -> list[dict]:
@@ -37,10 +37,12 @@ def remember(rec: dict) -> None:
 
 
 def functional(arch: str, p: int) -> bool:
-    script = "run_rtl_tests.py" if arch == "core" else "run_pipe_tests.py"
-    flag = "--unroll" if arch == "core" else "--stages"
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "sha256-virtual-asic", "tests", script),
-                        flag, str(p), "--n", "50"], capture_output=True, text=True)
+    tests = os.path.join(ROOT, "sha256-virtual-asic", "tests")
+    if arch == "core":
+        cmd = [sys.executable, os.path.join(tests, "run_rtl_tests.py"), "--unroll", str(p)]
+    else:
+        cmd = [sys.executable, os.path.join(tests, "run_pipe_tests.py"), "--design", arch, "--stages", str(p)]
+    r = subprocess.run(cmd + ["--n", "50"], capture_output=True, text=True)
     return r.returncode == 0
 
 
