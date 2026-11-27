@@ -10,7 +10,11 @@ Son güncelleme: 2026-11-28 00:50 (Türkiye).
 
 
 ## Bulut sunucusu durumu
-Hetzner PNR sunucusu 177976416 SİLİNDİ (2026-11-27 20:28 UTC). Açık sunucu YOK. Kurucuya hatırlatıldı: Hetzner API token "savran-claude" ve GitHub deploy key "savran-pnr-deploy" silinmeli.
+AÇIK SUNUCU VAR: Hetzner 177997429 `savran-pnr-rps2` (cpx62, hel1, 204.168.156.236), 2026-11-27 21:52 UTC açıldı, EXP-0012 RPS=2 PNR.
+Sonuç dalı: `pnr-results-sha256d_miner_rps2`. Dal gelince VEYA en geç 2026-11-28 04:30 UTC'de sunucuyu SİL (betikte 6 saat sınırı var).
+Silme: `curl -X DELETE -H "Authorization: Bearer <token>" https://api.hetzner.cloud/v1/servers/177997429`.
+İş bitince kurucuya hatırlat: Hetzner token `savran-claude-2` ve GitHub deploy key `savran-pnr-deploy-2` silinsin.
+(Önceki: 177976416 EXP-0010 için açılıp 2026-11-27 20:28 UTC silindi.)
 
 ## 1. Kurucunun istekleri (değişmez)
 
