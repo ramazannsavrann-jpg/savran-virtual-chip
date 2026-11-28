@@ -4,7 +4,9 @@ import sys
 from collections import defaultdict
 
 net = open(sys.argv[1]).read()
+# Bus ports (`input [31:0] x;`, as OpenROAD writes them) pass through; split bit ports (`\\x[3]`, Yosys splitnets) are regrouped.
 decl = re.findall(r"^\s*(input|output)\s+(\\?[\w$]+(?:\[\d+\])?)\s*;", net, re.M)
+busdecl = re.findall(r"^\s*(input|output)\s+\[(\d+):0\]\s+([\w$]+)\s*;", net, re.M)
 buses: dict = defaultdict(lambda: [None, -1])
 conns = []
 for d, name in decl:
@@ -17,6 +19,9 @@ for d, name in decl:
     else:
         buses[name] = [d, -1]
         conns.append(f"    .{name}({name})")
+for d, hi, name in busdecl:
+    buses[name] = [d, int(hi)]
+    conns.append(f"    .{name}({name})")
 ports = []
 for b, (d, hi) in buses.items():
     ports.append(f"  {d} wire {'[' + str(hi) + ':0] ' if hi >= 0 else ''}{b}")
