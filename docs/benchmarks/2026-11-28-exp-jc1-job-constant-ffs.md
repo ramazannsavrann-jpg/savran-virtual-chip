@@ -86,3 +86,19 @@ python3 sha256-virtual-asic/tests/run_miner_jc_tests.py            # FUNCTIONAL,
 #          (as rps_sweep.sh does) and run synth/power/sta_power.tcl in openroad/orfs.
 ```
 Run one Yosys job at a time on a 7 GB machine (parallel full synth runs out of memory).
+
+## Update 2026-11-28 (later): fmax estimate — jc is SLOWER
+ABC `buffer` fails on the jc BLIF (also with `write_blif -noalias`, as suggested by ChatGPT); the failing step is
+`buffer` ("node 413430 has no fanout"), `strash` and `map` succeed. Comparison without `buffer`, same command for
+both (`read_blif; strash; map -D 5000; print_stats`), label **SYNTH:sky130 (ABC map, pre-buffer, no wires)**:
+
+| | sha256d_miner | sha256d_miner_jc |
+|---|---|---|
+| ABC mapped delay | 4,358.6 ps (36 levels) | 4,850.5 ps (38 levels) — **+11.3 %** |
+
+Logs: `eda/exp-jc1/abc_map_prebuffer_*.log`. Likely cause (hypothesis, not yet proven): `hk_fix` puts a 32-bit
+adder (G + K4 + W4 etc., from the job ports) in front of the round logic of stages 1–3, adding two logic levels
+to those stages' paths; in the baseline that sum was computed one stage earlier and registered.
+Consequence: at -1.32 % area and ~-10 % fmax, hashes/s/mm² would DROP ~9 % → **EXP-JC1 in its current form is
+REJECTED** (recorded in design memory). Follow-up EXP-JC1b: same change without the `hk_fix` override (keeps the
+96 hkw flip-flops, still removes 1,440), then repeat the same pre-buffer ABC comparison.

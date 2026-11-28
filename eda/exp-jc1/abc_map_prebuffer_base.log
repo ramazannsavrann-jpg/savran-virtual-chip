@@ -1,0 +1,1 @@
+base: yosys-abc 'read_lib; read_blif t2_base.blif (synth -flatten; dffunmap; opt_clean -purge; write_blif -gates); strash; map -D 5000; print_stats' -> delay =4358.62 ps lev=36 lat=78595 nd=290712

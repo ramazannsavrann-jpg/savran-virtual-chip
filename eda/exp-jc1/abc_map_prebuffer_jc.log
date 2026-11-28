@@ -1,0 +1,12 @@
+ABC command line: "read_lib -w /root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib; read_blif t4_jc.blif; strash; echo STEP_strash; map -D 5000; echo STEP_map; print_stats; buffer; echo STEP_buffer; topo; echo STEP_topo; stime".
+
+Parsing finished successfully.  Parsing time =     0.09 sec
+Library "sky130_fd_sc_hd__tt_025C_1v80" from "/root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.13 sec
+Memory =   19.81 MB. Time =     0.13 sec
+Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+STEP_strash 
+STEP_map 
+$paramod\sha256d_miner_jc\RPS?32'00000000000000000000000000000001: i/o =  643/   98  lat =77059  nd =288608  edge = 550701  area =1569806.79  delay =4850.46  lev = 38
+node 413430 has no fanout
+Error: The command has failed.
+rc=0
