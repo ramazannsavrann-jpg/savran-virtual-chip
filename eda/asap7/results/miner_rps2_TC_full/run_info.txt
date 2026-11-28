@@ -1,0 +1,6 @@
+start=2026-11-28T15:23:13Z
+end=2026-11-28T16:10:33Z
+16
+               total        used        free      shared  buff/cache   available
+Mem:              30           1          16           0          13          29
+miner_rps2 TC exit 0
