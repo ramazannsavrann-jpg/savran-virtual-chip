@@ -26,7 +26,9 @@ DESIGNS = {"core": (RTL, "sha256_core", "UNROLL"), "pipe": (RTL_PIPE, "sha256_pi
            "pipe_pc": (os.path.join(ROOT, "rtl", "sha256_pipe_pc.sv"), "sha256_pipe_pc", "STAGES"),
            "pipe_csa": (os.path.join(ROOT, "rtl", "sha256_pipe_csa.sv"), "sha256_pipe_csa", "STAGES"),
            "miner": (os.path.join(ROOT, "rtl", "sha256d_miner.sv"), "sha256d_miner", "RPS"),
-           "ha_wchain": (os.path.join(ROOT, "rtl", "ablation", "ha_wchain.sv"), "ha_wchain", "RPS")}
+           "ha_wchain": (os.path.join(ROOT, "rtl", "ablation", "ha_wchain.sv"), "ha_wchain", "RPS"),
+           "miner_ab": (os.path.join(ROOT, "rtl", "sha256d_miner.sv") + " " + os.path.join(ROOT, "rtl", "sha256d_miner_ab.sv"),
+                        "sha256d_miner_ab", "N")}
 CORNER = "tt_025C_1v80"
 LIB_URL = ("https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/master/"
            f"flow/platforms/sky130hd/lib/sky130_fd_sc_hd__{CORNER}.lib")
@@ -40,14 +42,16 @@ def ensure_lib() -> str:
     return LIB
 
 
-def synth(unroll: int, lib: str, target_ps: int, design: str = "core") -> dict:
+def synth(unroll: int, lib: str, target_ps: int, design: str = "core", extra: dict | None = None) -> dict:
     rtl, top, pname = DESIGNS[design]
+    extra = extra or {}
+    xset = "".join(f"chparam -set {k} {v} {top}\n" for k, v in extra.items())
     with tempfile.TemporaryDirectory() as work:
         script = os.path.join(work, "s.ys")
         with open(script, "w") as fh:
             fh.write(
                 f"read_verilog -sv {rtl}\n"
-                f"chparam -set {pname} {unroll} {top}\n"
+                f"chparam -set {pname} {unroll} {top}\n" + xset +
                 f"synth -top {top} -flatten\n"
                 f"dfflibmap -liberty {lib}\n"
                 f"abc -liberty {lib} -D {target_ps}\n"
@@ -63,7 +67,7 @@ def synth(unroll: int, lib: str, target_ps: int, design: str = "core") -> dict:
         with open(tscript, "w") as fh:
             fh.write(
                 f"read_verilog -sv {rtl}\n"
-                f"chparam -set {pname} {unroll} {top}\n"
+                f"chparam -set {pname} {unroll} {top}\n" + xset +
                 f"synth -top {top} -flatten\n"
                 "dffunmap\n"
                 "write_blif -gates t.blif\n"
@@ -75,6 +79,8 @@ def synth(unroll: int, lib: str, target_ps: int, design: str = "core") -> dict:
              f"read_lib -w {lib}; read_blif t.blif; strash; map -D {target_ps}; buffer; topo; stime"],
             cwd=work, capture_output=True, text=True, timeout=3000)
         clean = re.sub(r"\x1b\[[0-9;]*m", "", abc.stdout)
+        abc_rc = abc.returncode
+        abc_err = abc.stderr[-500:] if abc.returncode else ""
     area = float(re.findall(r"Chip area for module .*:\s+([\d.]+)\s*$", stat, re.M)[-1])
     cells = int(re.findall(r"Number of cells:\s+(\d+)", stat)[-1])
     ff_cells = sum(int(n) for n in re.findall(r"sky130_fd_sc_hd__df\w+\s+(\d+)", stat)) or \
@@ -83,11 +89,14 @@ def synth(unroll: int, lib: str, target_ps: int, design: str = "core") -> dict:
     delay_ps = delays[-1] if delays else None
     # measured in SIM: core = one load cycle + 64/UNROLL round cycles; pipe = 1 per cycle (throughput)
     cycles = 1 if design.startswith("pipe") else 64 // unroll + 1
+    miner = design.startswith("miner")  # miners: one nonce per clock per lane; core formula does not apply
     fmax_mhz = 1e6 / delay_ps if delay_ps else None
     hps = fmax_mhz * 1e6 / cycles if fmax_mhz else None  # compressions per second, one core
+    if miner:
+        cycles, hps = None, None
     return {
         "design": top,
-        "params": {pname: unroll},
+        "params": {pname: unroll, **extra},
         "pdk": "sky130_fd_sc_hd",
         "corner": CORNER,
         "cells": cells,
@@ -98,6 +107,9 @@ def synth(unroll: int, lib: str, target_ps: int, design: str = "core") -> dict:
         "cycles_per_compression_SIM": cycles,
         "compressions_per_s_est": hps,
         "compressions_per_s_per_mm2_est": hps / (area / 1e6) if hps else None,
+        "abc_timing_returncode": abc_rc,
+        "abc_timing_stderr_tail": abc_err,
+        "hashes_per_s_est": (fmax_mhz * 1e6 * (unroll if design == "miner_ab" else 1)) if miner and fmax_mhz else None,
         "label": "SYNTH:sky130",
     }
 
@@ -107,11 +119,14 @@ def main() -> int:
     ap.add_argument("--unroll", default="1,2,4,8,16")
     ap.add_argument("--target-ps", type=int, default=5000)
     ap.add_argument("--design", choices=list(DESIGNS), default="core")
+    ap.add_argument("--set", default="", help="extra top parameters, e.g. RPS=2 (comma separated)")
+    ap.add_argument("--tag", default="", help="suffix for the output JSON name")
     args = ap.parse_args()
+    extra = dict(kv.split("=") for kv in args.set.split(",") if kv)
     lib = ensure_lib()
-    results = [synth(int(u), lib, args.target_ps, args.design) for u in args.unroll.split(",")]
+    results = [synth(int(u), lib, args.target_ps, args.design, extra) for u in args.unroll.split(",")]
     os.makedirs(os.path.join(ROOT, "..", "runs"), exist_ok=True)
-    with open(os.path.join(ROOT, "..", "runs", f"synth_sky130_{args.design}.json"), "w") as fh:
+    with open(os.path.join(ROOT, "..", "runs", f"synth_sky130_{args.design}{args.tag}.json"), "w") as fh:
         json.dump(results, fh, indent=2)
     for r in results:
         print(f"{list(r['params'].items())[0]}  area={r['area_um2']:>10.0f} um2  "
