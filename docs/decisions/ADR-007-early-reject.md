@@ -56,3 +56,13 @@ it is a small optimization, not a breakthrough.
 - Formal property `valid_share -> !rejected` is deferred: the identity H7 = e60 + IV7 is proven in this ADR and
   checked bit-exact in simulation (golden model, >1,900 consecutive outputs incl. genesis and nonce wrap).
   A SymbiYosys proof is planned before any tape-out.
+
+## Amendment 2026-11-28 (EXP-ER1): formal proof done
+- SymbiYosys (ABC PDR, complete, no assumptions) with free state after round 60, free message window, free
+  h+K+W and free target: `valid_share -> !rejected` for target < 2^224, where the digest is formed with an
+  independent FIPS 180-4 reference for rounds 61..63; plus RTL `sha256_rounds_m` == reference (TIE),
+  h63 == e60 and H7 == e60 + IV7. Both covers reached over free inputs (not vacuous; filter not sufficient).
+  Six mutants (drop round 60, target < 2^225, f60, IV6, no feed-forward, wrong K62) fail on their property.
+- Link to the miners (v1, AB, JC): same `e60 + IV7` expression by inspection; state after round 60 by simulation.
+- Files: `formal/er1/` (`run.sh`, local only), report `docs/benchmarks/2026-11-28-exp-er1-early-reject-formal.md`.
+- Still open: nonce-precompute terms (W16, W17, w18, hkw3) equivalence; `sha256d_miner_da` not covered.
