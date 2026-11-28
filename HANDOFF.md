@@ -6,8 +6,11 @@
 
 Son güncelleme: 2026-11-28 19:30 (Türkiye).
 
-> **GitHub Actions dakikası DOLDU (2026-11-28 23:31, kurucu bildirdi).** Ay sıfırlanana kadar (1 Aralık) CI çalışmaz. PR birleştirmeden önce
-> testleri KENDİ çalışma alanında çalıştır (python testleri, `run_miner_tests.py`, verilator/iverilog) ve sonucu PR açıklamasına yaz; CI beklenmez.
+> **DEPO GEÇİCİ OLARAK AÇIK (public), 2026-11-28 23:35 (kurucu kararı).** Sebep: GitHub Actions dakikası doldu; açık depoda testler ücretsiz.
+> **1 ARALIK 2026'DA TEKRAR GİZLİ (private) YAPILACAK** — hangi hesap/sohbet olursa olsun kurucuya hatırlat:
+> ayar sayfası https://github.com/ramazannsavrann-jpg/savran-virtual-chip/settings → Danger Zone → Change visibility → Change to private.
+> Açık kaldığı sürece depoya token, anahtar, şifre ASLA yazılmaz.
+
 
 ---
 
