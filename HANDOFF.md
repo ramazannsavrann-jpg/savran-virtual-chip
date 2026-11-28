@@ -6,6 +6,9 @@
 
 Son güncelleme: 2026-11-28 19:30 (Türkiye).
 
+> **GitHub Actions dakikası DOLDU (2026-11-28 23:31, kurucu bildirdi).** Ay sıfırlanana kadar (1 Aralık) CI çalışmaz. PR birleştirmeden önce
+> testleri KENDİ çalışma alanında çalıştır (python testleri, `run_miner_tests.py`, verilator/iverilog) ve sonucu PR açıklamasına yaz; CI beklenmez.
+
 ---
 
 
