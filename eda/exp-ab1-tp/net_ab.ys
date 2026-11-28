@@ -1,0 +1,15 @@
+# EXP-AB1-TP: AsicBoost miner netlist, same steps as sha256-virtual-asic/synth/power/synth_netlist.ys (ABC -D 5000).
+# Usage (repo root): sed "s#LIBPATH#<lib>#g; s#NVAL#4#g" eda/exp-ab1-tp/net_ab.ys > /tmp/ab.ys; yosys -q -s /tmp/ab.ys
+read_verilog -sv sha256-virtual-asic/rtl/sha256d_miner.sv sha256-virtual-asic/rtl/sha256d_miner_ab.sv
+chparam -set N NVAL -set RPS 2 sha256d_miner_ab
+synth -top sha256d_miner_ab -flatten
+dfflibmap -liberty LIBPATH
+abc -liberty LIBPATH -D 5000
+opt_clean
+setundef -zero
+hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+splitnets -ports
+opt_clean
+rename -top sha256d_miner
+write_verilog -noattr -noexpr /tmp/ab1tp/net_ab_nNVAL.v
+tee -o eda/exp-ab1-tp/stat_ab_nNVAL.txt stat -liberty LIBPATH

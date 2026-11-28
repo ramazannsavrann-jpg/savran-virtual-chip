@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 17:05 (Türkiye).
+Son güncelleme: 2026-11-28 19:30 (Türkiye).
 
 ---
 
@@ -87,6 +87,7 @@ Doğru teknik yol (pozitif ve dürüst):
 | 2026-11-27 | Altyapı araştırması (`docs/research/2026-11-27-infrastructure-options.md`) | AWS F2 $1,98/saat, Tiny Tapeout tarihleri doğrulandı; XaxaMining testnet4 doğrulanamadı |
 | 2026-11-27 | EXP-0003 regtest uçtan uca madencilik (`remote-mining/`) | 5 share kabul, Bitcoin Core 5 bloğu zincire ekledi, coinbase bizim adrese ödedi |
 | 2026-11-27 | EXP-0002 C++ yazılım backend'i (`software-backend/`) | Scalar + SHA-NI FUNCTIONAL; 2 vCPU Xeon'da 15,96 MH/s (ölçüm) |
+| 2026-11-28 | EXP-AB1-TP AsicBoost izli güç | N=2 enerji/hash -%10,4 ölçüldü, N=4 ≈ -%15,6 türetildi (SYNTH:sky130) |
 | 2026-11-28 | EXP-DA1 tur yeniden zamanlama (US10755242) | FUNCTIONAL; RPS=2 DA=3 yoğunluk +%8,4 (gürültüyle +%2…+%8) ama izli enerji +%7,6 (SYNTH:sky130) → RED |
 | 2026-11-28 | EXP-AB1 adım 2: AsicBoost N-şerit çekirdek | FUNCTIONAL; RPS=2 N=4 +%16,4 yoğunluk (SYNTH:sky130), kabul |
 | 2026-11-28 | EXP-AB1 adım 1: W zinciri ablasyonu | Alan payı %22,1 / %18,6; N=4 tahmini +%19,9 / +%16,2 (SYNTH:sky130) |
@@ -147,6 +148,9 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
         SYNTH:sky130: RPS=2 N=4 hash başına alan 2,035→1,748 mm² (-%14,1), yoğunluk +%16,4 (eşit fmax), fmax düşmedi; N=2 +%10,5;
         RPS=1 N=4 +%20,2 (türetilmiş, fmax ölçülemedi). Ablasyon tahmini %0,3 içinde tuttu. KABUL (sentez düzeyinde).
         SIRADAKİ: RPS=2 N=4 (ya da 2 şeritlik dilim) için PNR + güç (bulut, kurucudan token gerekir). (EXP-DA1 yapıldı, aşağıda madde 2.)
+        EXP-AB1-TP İZLİ GÜÇ (2026-11-28, docs/benchmarks/2026-11-28-exp-ab1-tp-asicboost-traced-power.md, SYNTH:sky130): N=2 kapı seviyesi
+        572/572 doğru; hash başına enerji 3,74 → 3,35 nJ (-%10,4, ölçüldü); N=4 ≈ -%15,6 (-%15,1…-%16,2; N=1/N=2'den türetildi; N=4 simülasyonu 8 GB'a sığmadı).
+        Bu serideki kayıtlı deneyler arasında, sentezde (SYNTH:sky130) ve RPS=2'de iki eksende birden kazanç veren ilk varyant → AB1 PNR'nin önceliği arttı.
         NOT: N=4 sentezi 8 GB RAM'de takas (swap) ister: sudo fallocate -l 16G /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2; paralel çalıştırma.
      2. EXP-DA1 Intel tur yeniden zamanlama (patent US10755242): D ön-toplama, A'yı 1–2 saat geç hesapla. Kabul: ≥ +%5 alan başına, ≥ +%8 fmax.
         YAPILDI 2026-11-28 (docs/benchmarks/2026-11-28-exp-da1-round-retiming.md, denetim docs/audits/2026-11-28-EXP-DA1.md):
