@@ -17,3 +17,4 @@ Biçim: `kod | sohbet | durum | başlangıç | not`
 | EXP-DA1 Intel tur yeniden zamanlama (US10755242) | EXP-DA1 sohbeti | bitti (tutulmadı, sınırda) | 2026-11-28 | yalnız rtl/sha256d_miner_da.sv, eda/exp-da1/, test seçeneği --design da; diğer işlere dokunmaz |
 | EXP-DA1b izli güç (DA=0/1/3, RPS=2, SYNTH) | EXP-DA1 sohbeti | bitti (RED: enerji +%7,6/+%10,2) | 2026-11-28 | bulutsuz; ARGE-M2 akışını yalnız kullanır (eda/trace-power dosyalarını değiştirmez), çıktılar eda/exp-da1/trace/ |
 | EXP-AB1-TP AsicBoost izli güç (RPS=2 N=4, SYNTH) | EXP-DA1 sohbeti | devam | 2026-11-28 | bulutsuz; yalnız yeni klasör eda/exp-ab1-tp/; eda/trace-power ve AB1 PNR işine dokunmaz |
+| ARGE-M4 RPS=3/4 izli güç (SYNTH) | tartışma-masası sohbeti | devam | 2026-11-28 | bulutsuz; eda/trace-power/reproduce.sh ile, çıktı docs/benchmarks; enerji hedefi 7,5 nJ yolu |
