@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 12:50 (Türkiye).
+Son güncelleme: 2026-11-28 13:25 (Türkiye).
 
 ---
 
@@ -175,6 +175,17 @@ ASICMiner 130 nm silikon ≈ 7,58 nJ/hash @1,05 V; Michigan sınıf raporu (sent
 Bizim RPS=2 PNR ≈ 8,03 nJ/hash, 29,6 MH/s/mm²; RPS=1 PNR ≈ 11,0 nJ, 38,3 MH/s/mm². Eşdeğer değil (süreç/seviye/voltaj), iddia yok.
 Tam ölçülmüş açık sky130 SHA-256d madenci bulunamadı → yayınlanabilir referans fırsatı. Latch (Intel 3 faz): saat gücü ≈ -%50.
 DOĞRULAMA YAPILDI (aynı dosyanın sonu): ASICMiner 330 MH/s @1,05 V 2,5 W, saat başına 1 hash (doğru). Michigan = tur başına iteratif, 'GHash' tek sıkıştırma → Bitcoin hash başına ≈ 35,9 nJ, ≈ 5,9 MH/s/mm² (düzeltildi). Intel latch patenti: ardışık mantık kapasitansı -%50, verim -%33, perf/W +%33 (Perplexity'nin 'saat gücü -%50' özeti eksik). TICA %19,3 = uyarlamalı saat, latch kazancı DEĞİL. En adil aynı-PDK kıyas: CDragon sky130 çekirdeği ≈ 9,2 MH/s/mm², ≈ 39 nJ (türetilmiş) vs bizim RPS=1 38,3 M / 11 nJ (PNR:sky130).
+
+## 7d. Ar-Ge tartışma masası (2026-11-28, kurucu kuralı — her sohbet/hesap için)
+Takılınca ya da soru olunca, hangi sohbette olunursa olunsun, önce Ar-Ge tartışma masasına sor:
+ChatGPT (fikir) → Perplexity (canlı literatür, kaynaklı) → Gemini (denetçi/hakem), 6 tur.
+Nasıl: `ai-saasavran` reposu, `tartisma` dalı, `tartisma/konu.md` ilk satır `MOD: arge`, sonra soru + özet ölçümler.
+Push edince GitHub Actions çalışır (~3 dk); sonuç aynı dalda `tartisma/sonuc/`. Tartışma başına 0,15 $, günlük 0,50 $ tavan (kodda).
+Gizlilik: dış AI'lara RTL/SVIR/kod/ajan talimatı GÖNDERİLMEZ; yalnız özet ve ölçüm rakamları.
+Dış AI önerileri doğrulanmadan uygulanmaz (bölüm 4'teki gibi kaynak kontrolü; denetçi onayı).
+Masa #1 (2026-11-28, docs/research/2026-11-28-arge-masasi-1.md): SIRAYA EKLENDİ → (i) ölçüm sözleşmesi ADR'si, (ii) PNR gücünü
+varsayılan aktivite yerine simülasyon iziyle (VCD/SAIF) ölç — RPS=2 eşit sıkılık PNR'si bununla yapılsın, (iii) sonra RPS=3/4 PNR,
+AsicBoost N=4 PNR. Latch/US10755242 beklemede (kaynak/akış fizibilitesi önce).
 
 ## 8. Kurucunun açık soruları / bekleyen konular
 
