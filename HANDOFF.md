@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 13:25 (Türkiye).
+Son güncelleme: 2026-11-28 14:45 (Türkiye).
 
 ---
 
@@ -187,6 +187,11 @@ Dış AI önerileri doğrulanmadan uygulanmaz (bölüm 4'teki gibi kaynak kontro
 Masa #1 (2026-11-28, docs/research/2026-11-28-arge-masasi-1.md): SIRAYA EKLENDİ → (i) ölçüm sözleşmesi ADR'si, (ii) PNR gücünü
 varsayılan aktivite yerine simülasyon iziyle (VCD/SAIF) ölç — RPS=2 eşit sıkılık PNR'si bununla yapılsın, (iii) sonra RPS=3/4 PNR,
 AsicBoost N=4 PNR. Latch/US10755242 beklemede (kaynak/akış fizibilitesi önce).
+ARGE-M1 BİTTİ: docs/decisions/ADR-009-measurement-contract.md (hash, enerji = aynı saatte güç ÷ throughput, köşe 1,80 V, saat sıkılığı ±%5, aktivite kaynağı yazılır; birincil hedef enerji).
+ARGE-M2 BİTTİ (docs/benchmarks/2026-11-28-arge-m2-traced-power.md, SYNTH:sky130, denetlendi): kapı düzeyi nonce taraması (Icarus, eda/trace-power/reproduce.sh) →
+  netlistler de FUNCTIONAL (226/286 ardışık nonce, genesis bulundu). İzli güç: RPS=1 5,40 nJ, RPS=2 3,75 nJ (-%31); varsayılan 0,25 aktivite
+  gücü %19 / %36 DÜŞÜK tahmin ediyor (gerçek ortalama aktivite 0,43). Sonuç: EXP-0011'in RPS=3/4 sentez kazançları iyimser; glitch dahil değil.
+  SIRADAKİ (ARGE-M3): aynı izle PNR netlisti gücü, RPS=2'yi RPS=1 ile eşit saat sıkılığında yeniden PNR (bulut).
 
 ## 8. Kurucunun açık soruları / bekleyen konular
 
