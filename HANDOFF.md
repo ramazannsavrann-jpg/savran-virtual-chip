@@ -130,7 +130,13 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
          Denetçi: saat hedefleri eşit sıkı değil (RPS=1 %74, RPS=2 %82) → kesin kabul için RPS=2'yi ~9,0 ns hedefle yeniden PNR et.
          Sentez -%40 demişti; PNR -%27. Kombinasyonel güç artık en büyük pay (%43). SIRADAKİ: eşit sıkılıkta tekrar (≈$0,42), sonra EXP-AB1/JC1.
      0b. EXP-0011 RPS taraması (aşama başına 2/3/4 tur, FF azaltma) ana oturumda başlatıldı (2026-11-27 23:20). RPS=3/4 sonucu bu dosyada yoksa yeniden çalıştır: `bash sha256-virtual-asic/synth/power/rps_sweep.sh "3 4" 5000` (her RPS ~20 dk, 2 CPU) ve abc_rps*.log'dan fmax al; sonra RPS=2'yi ORFS PNR ile doğrula (sentez ~2× iyimser). Gece döngüsü buna DOKUNMASIN. RPS=2 ilk sonuç: FF 78.595→39.747, alan 2,79→2,03 mm², döngü başına enerji -%39 (SYNTH:sky130, act 0,25).
-     GECE DÖNGÜSÜNÜN İLK İŞİ: EXP-JC1 (madde 4, düşük emek) ya da EXP-AB1 ablasyonu (W zincirinin alan/güç payı).
+     GECE DÖNGÜSÜ 2026-11-28: EXP-JC1 yapıldı (rtl/sha256d_miner_jc.sv, docs/benchmarks/2026-11-28-exp-jc1-job-constant-ffs.md,
+       eda/exp-jc1/, denetim docs/audits/2026-11-28-EXP-JC1.md). FUNCTIONAL RPS 1–4; RPS=1: FF -%1,95, alan -%1,32 (SYNTH:sky130),
+       AMA ABC buffer'sız gecikme +%11,3 (4.850 vs 4.359 ps, SYNTH:sky130 ABC map) → mevcut hali RED (hash/s/mm² ≈ -%9).
+     GECE DÖNGÜSÜNÜN SIRADAKİ İŞİ (kısa, önce bu): EXP-JC1b = jc'den yalnız hk_fix override'ını kaldır (96 hkw FF'i geri gelir,
+       1.440 FF tasarrufu kalır; hipotez: yavaşlık port→32-bit toplayıcı→tur mantığı yolundan). Testler: run_miner_jc_tests.py.
+       Ölçüm: aynı buffer'sız ABC komutu (`strash; map -D 5000; print_stats`), base ile. Gecikme eşitse aday, değilse RED.
+       ABC `buffer` jc BLIF'inde "node has no fanout" hatası veriyor (-noalias da çözmedi). Sonra: EXP-AB1 ablasyonu.
      1. EXP-AB1 AsicBoost (arXiv:1604.00575, BIP 310): hash-1 W zinciri N versiyonla paylaşılır; hesap N=4 → %18,75. Önce ablasyon: W zincirinin alan payını ölç. Kabul: N=4'te ≥ +%10 hash/s/mm².
         ADIM 1 BİTTİ (2026-11-28, docs/benchmarks/2026-11-28-exp-ab1-wchain-ablation.md, SYNTH:sky130, denetlendi):
         W zinciri payı RPS=1 %22,1, RPS=2 %18,6 → tahmini N=4 kazancı +%19,9 / +%16,2 (hesaplanmış). Kabulü geçiyor (gerekli, yeterli değil).
@@ -143,7 +149,7 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
         NOT: N=4 sentezi 8 GB RAM'de takas (swap) ister: sudo fallocate -l 16G /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2; paralel çalıştırma.
      2. EXP-DA1 Intel tur yeniden zamanlama (patent US10755242): D ön-toplama, A'yı 1–2 saat geç hesapla. Kabul: ≥ +%5 alan başına, ≥ +%8 fmax.
      3. EXP-LAT1 latch tabanlı pipeline (Bonanza Mine ISSCC 2022; TICA 17 kalıpta ölçülü %19,3). Kabul: ≥ -%15 pJ/hash. Yüksek emek.
-     4. EXP-JC1 tur 3–5'te kalan iş-sabiti mantığı sil (384 FF sabit taşıyor). Düşük emek, kabul alan ≤ -%1.
+     4. EXP-JC1 denendi 2026-11-28: RED (gecikme +%11,3); JC1b (hk_fix'siz) bekliyor. Ca/Ce ön hesap kısmı yapılmadı.
      5. Mesaj çizelgesi toplamasını 3 tura yay (yalnız kritik yol oraya kayarsa).
      Not: sky130 standart kütüphanesi düşük voltajı (<1,28 V) modellemiyor; Intel tarzı düşük voltaj kazancı ölçülemez.
      Not: Bonanza Mine 137 GH/s / 258 motor < 1 hash/saat — makale okunmadan referans alma.
