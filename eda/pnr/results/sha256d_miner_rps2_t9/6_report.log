@@ -1,0 +1,80 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /work/run_miner/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /work/run_miner/results/sky130hd/sha256d_miner_rps2_t9/base/6_1_fill.odb
+read_sdc /work/run_miner/results/sky130hd/sha256d_miner_rps2_t9/base/6_1_fill.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+write_sdc -no_timestamp /work/run_miner/results/sky130hd/sha256d_miner_rps2_t9/base/6_final.sdc
+write_db /work/run_miner/results/sky130hd/sha256d_miner_rps2_t9/base/6_final.odb
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 5:03.23[h:]min:sec. CPU time: user 294.07 sys 16.21 (102%). Peak memory: 6989300KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation sha256d_miner (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 926325 rc segments
+[INFO RCX-0439] Coupling Cap extraction sha256d_miner ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 10% of 2109450 wires extracted
+[INFO RCX-0442] 21% of 2109450 wires extracted
+[INFO RCX-0442] 32% of 2109450 wires extracted
+[INFO RCX-0442] 54% of 2109450 wires extracted
+[INFO RCX-0442] 64% of 2109450 wires extracted
+[INFO RCX-0442] 74% of 2109450 wires extracted
+[INFO RCX-0442] 82% of 2109450 wires extracted
+[INFO RCX-0442] 100% of 2109450 wires extracted
+[INFO RCX-0045] Extract 273730 nets, 1200032 rsegs, 1200032 caps, 2539169 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0042] 200000 nets finished
+[INFO RCX-0443] 273730 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 8.96e-01 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 3.32e-05 V
+Worstcase IR drop: 3.67e-04 V
+Percentage drop  : 0.02 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 8.96e-01 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 3.60e-04 V
+Average voltage  : 3.28e-05 V
+Average IR drop  : 3.28e-05 V
+Worstcase IR drop: 3.60e-04 V
+Percentage drop  : 0.02 %
+######################################
+Cell type report:                        Count         Area
+  Fill cell                             445574   2417827.64
+  Tap cell                               69382     86810.76
+  Antenna cell                            7181     17969.73
+  Clock buffer                            5900    128180.44
+  Timing Repair Buffer                   50819    402882.65
+  Inverter                               10604     39871.99
+  Clock inverter                          1947     24150.66
+  Sequential cell                        39747    797561.17
+  Multi-Input combinational cell        135032   1299936.74
+  Total                                 766186   5215191.78
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 2797364 um^2 54% utilization.
+Elapsed time: 8:30.75[h:]min:sec. CPU time: user 562.45 sys 56.49 (121%). Peak memory: 6989300KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                           303      310     1.02     6825 N/A
