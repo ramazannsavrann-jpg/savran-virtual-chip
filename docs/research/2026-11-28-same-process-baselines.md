@@ -42,3 +42,48 @@ public baseline in itself.
   -99 % hold violations, -12 % clock power, up to -64 % clock buffers), https://dl.acm.org/doi/abs/10.1145/3505170.3506720
 - Our relevance (estimate, not measured): in our RPS=1 PNR, sequential 43 % + clock tree 28 % of power. Halving clock-tree
   power alone would be ≈ -14 % energy/hash; sky130 cannot model the ultra-low-voltage part of Intel's gain.
+
+---
+## Verification against primary sources (2026-11-28, Claude read the sources)
+Read in full or in the relevant sections: Taylor 2017 (IEEE Computer, PDF), Michigan EECS570 report (PDF), LDFranck README,
+CDragon123-code README, Intel patent US20180004242A1 (Google Patents text), TICA CICC 2022 (2-page PDF, par.nsf.gov).
+Not reachable from here: LDFranck MDPI article (HTTP 403), gmlewis/asic-reticulum (403), IEEE Xplore full texts
+(VLSI 2019, ISSCC 2022 — paywalled).
+
+### Confirmed / corrected
+1. **ASICMiner Block Erupter (130 nm silicon)** — CONFIRMED: "hashes at 330 MH/s at 1.05 V and 2.5 W, reaching 392 MH/s at
+   1.15 V. The ASIC performs one hash per cycle" (Taylor 2017, p. 63-64). So ≈ 330 MHz clock, one double-SHA-256 per clock
+   (same architecture class as our Miner Core). 2.5 W is the figure given for the USB stick product; die area not given.
+   7.58 nJ/hash = 2.5 W / 330 MH/s (derived). Other 130/110 nm data in the same article: Avalon 110 nm TSMC, one double
+   SHA-256 pipeline, die 4 × 4 mm (no per-chip hash rate stated there).
+2. **Michigan EECS570 — CORRECTION**: NOT an unrolled Bitcoin miner. "Pipeline" = one round per clock with a 3-stage
+   intra-round pipeline, 66 cycles × 3.10 ns = 204.6 ns per 512-bit block; 0.416 mm² per hash element; Synopsys DC,
+   IBM 130 nm lec25dscc25_TT, synthesis only (wire-load, no clock tree). Their "GHash/s" counts single 512-bit
+   compressions. Per Bitcoin hash (2 compressions with midstate, derived): ≈ 2.4 MH/s per element, ≈ 5.9 MH/s/mm²,
+   ≈ 35.9 nJ/hash (from 17.95 nJ per compression). Class report, not peer-reviewed.
+3. **LDFranck SHA-256 (sky130, OpenLANE GDSII)** — CONFIRMED area 104,585 µm², fmax 97.89 MHz; iterative general-purpose
+   core; cycles/block not in the README (article unreachable) → hash rate not derivable yet.
+4. **CDragon123-code SHA-256 (sky130A, OpenROAD, 10 signoff checks)** — CONFIRMED: 66.7 MHz, core area 56,437 µm²,
+   total power 20.3 mW, 64-round counter (one round per clock). Derived, assuming 64 cycles per block and 2 blocks per
+   Bitcoin hash: ≈ 0.52 MH/s, ≈ 9.2 MH/s/mm², ≈ 39 nJ/hash (power figure's activity assumption unknown).
+5. **Intel 3-phase latch patent US20180004242A1** (Suresh, Satpathy, Mathew; Google Patents status: Abandoned —
+   not a legal conclusion) — CORRECTION of the "50 % lower clock power" summary. The patent text says: latches in each
+   round are enabled once every 1.5 T, "reducing the throughput by about 33 %"; "switching capacitance in the sequential
+   logic decreases by about 50 % ... performance per watt, as a whole, improves about 33 %". Also: shift-register
+   flip-flop chains create up to 672 min-delay paths per round needing hold buffers; non-overlapping 3-phase latches
+   remove them. So: J/hash better, hash/s per area WORSE in that scheme (unless the cycle is shortened by time borrowing).
+6. **TICA (CICC 2022, Univ. / NSF-funded, 0.3 V)** — fully unrolled 64-stage SHA-256 datapath with 3-phase latches,
+   49,152 latches (= 64 × 768 bits, one latch stage per round). CORRECTION to HANDOFF: the measured 19.3 % energy saving
+   (17 dies) comes from timing-slack inference + adaptive clocking vs a baseline margined for 10 % VDD drop, NOT from
+   latches vs flip-flops.
+7. **Intel Bonanza Mine ISSCC 2022** — IEEE Xplore document number is 9731547 (search result), not 9757566 as Perplexity
+   gave. Full text not read.
+
+### Same-PDK comparison that is actually fair-ish (both sky130, both post-layout)
+| | Bitcoin hashes/s per mm² | nJ per Bitcoin hash | basis |
+|---|---|---|---|
+| CDragon123 sky130 SHA-256 core | ≈ 9.2 M (derived) | ≈ 39 (derived) | OpenROAD signoff, 66.7 MHz |
+| SAVRAN Miner Core RPS=1 | 38.3 M | ≈ 11.0 | PNR:sky130, 147.4 MHz |
+| SAVRAN Miner Core RPS=2 | 29.6 M | ≈ 8.0 | PNR:sky130, 82.2 MHz |
+Caveats: different architectures (general iterative core vs unrolled miner), unknown power-activity assumptions on their
+side, our runs have open DRC/timing issues (see PNR docs). Orientation only; no superiority claim.

@@ -174,7 +174,7 @@ Zamanlanmış görev "Savran gece Ar-Ge" (id trig_013q8QuZdQp8boirNtGLNupc): her
 ASICMiner 130 nm silikon ≈ 7,58 nJ/hash @1,05 V; Michigan sınıf raporu (sentez) 17,95 nJ/hash, ≈ 11,7 MH/s/mm².
 Bizim RPS=2 PNR ≈ 8,03 nJ/hash, 29,6 MH/s/mm²; RPS=1 PNR ≈ 11,0 nJ, 38,3 MH/s/mm². Eşdeğer değil (süreç/seviye/voltaj), iddia yok.
 Tam ölçülmüş açık sky130 SHA-256d madenci bulunamadı → yayınlanabilir referans fırsatı. Latch (Intel 3 faz): saat gücü ≈ -%50.
-SIRADAKİ (ana oturum veya gece): Taylor 2017 (ASICMiner) ve Michigan raporunu birincil kaynaktan oku, sayıları doğrula.
+DOĞRULAMA YAPILDI (aynı dosyanın sonu): ASICMiner 330 MH/s @1,05 V 2,5 W, saat başına 1 hash (doğru). Michigan = tur başına iteratif, 'GHash' tek sıkıştırma → Bitcoin hash başına ≈ 35,9 nJ, ≈ 5,9 MH/s/mm² (düzeltildi). Intel latch patenti: ardışık mantık kapasitansı -%50, verim -%33, perf/W +%33 (Perplexity'nin 'saat gücü -%50' özeti eksik). TICA %19,3 = uyarlamalı saat, latch kazancı DEĞİL. En adil aynı-PDK kıyas: CDragon sky130 çekirdeği ≈ 9,2 MH/s/mm², ≈ 39 nJ (türetilmiş) vs bizim RPS=1 38,3 M / 11 nJ (PNR:sky130).
 
 ## 8. Kurucunun açık soruları / bekleyen konular
 
