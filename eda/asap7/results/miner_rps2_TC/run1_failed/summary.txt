@@ -1,0 +1,3 @@
+/home/claude/asap7work/run1_failed/run_miner_rps2_TC/reports/asap7/sha256d_miner_rps2_asap7/base/4_cts_final.rpt:core_clock period_min = 2071.47 fmax = 482.75
+/home/claude/asap7work/run1_failed/run_miner_rps2_TC.log:[ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+/home/claude/asap7work/run1_failed/run_miner_rps2_TC.log:GRT-0116
