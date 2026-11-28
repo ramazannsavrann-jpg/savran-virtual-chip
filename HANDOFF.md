@@ -258,4 +258,9 @@ Denetim raporları `docs/audits/`, deney sonuçları `docs/benchmarks/`, kararla
   496,7 MHz, 0,0354 mm², 0,224 nJ/hash (≈224 J/TH, yalnız çekirdek), sky130'a göre ×457 yoğunluk, ÷35 enerji (aynı aşamada).
 - TAM PNR BİTTİ (ASAP7-1b, Hetzner cpx62 47 dk, 0 DRC/0 anten): 498,96 MHz, 0,0354 mm², 0,220 nJ/hash (≈220 J/TH, PNR:asap7 TC).
   Ayrıntılı kablolama ≈19,7 GiB RAM istiyor → GitHub Actions (7,5 GB'de öldü, ASAP7-2) değil Hetzner cpx62 kullan.
-- SIRADAKİ: RPS=1 ve AsicBoost N=4 asap7'de (hipotez: FF/iş azaltan fikirler 7 nm'de değerini korur).
+- ASAP7-3 (2026-11-29, kota yüzünden DURDURULDU): dal `asap7-3` (birleştirilmedi). Bitenler (PNR:asap7 TC, 0 DRC, rapor/denetim YOK):
+  RPS=1 845 MHz, 0,0519 mm², 0,273 W @1200 ps (0,328 nJ/hash); RPS=2 util20 502 MHz, 0,0359 mm², 0,113 W @2000 ps (0,226 nJ/hash).
+  RPS=1'de sıkışıklık 741 I/O pininin bir kenara yığılmasındandı: `PLACE_PINS_ARGS = -min_distance 10 -min_distance_in_tracks` çözdü.
+  SIRADAKİ: AsicBoost N=4 asap7 PNR'ı yeniden (eda/asap7/miner_ab_n4, Hetzner cpx62 + 64 GB swap; hesap kotası tek 16 çekirdek, CCX yok),
+  sonra docs/benchmarks/2026-11-28-asap7-rps1-ab.md + independent-auditor + PR. Sunucu yok (hepsi silindi).
+- (eski) SIRADAKİ: RPS=1 ve AsicBoost N=4 asap7'de (hipotez: FF/iş azaltan fikirler 7 nm'de değerini korur).
