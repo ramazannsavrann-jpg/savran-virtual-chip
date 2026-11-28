@@ -1,9 +1,21 @@
 name: CI
 
+# Dakika tasarrufu (kurucu kurali, 2026-11-28):
+# - push'ta yalniz hafif python testleri calisir (~1 dk).
+# - pull_request tetikleyicisi kaldirildi: dal push'u zaten test ediliyor (cift calisma olmasin).
+# - Yalniz dokuman/kayit degisirse CI calismaz.
+# - rtl isi otomatik calismaz; yalniz elle (workflow_dispatch) tetiklenir.
+#   Agir isler (sentez, PNR, ASAP7, STA, guc, buyuk taramalar) Hetzner'de calisir. Bkz. CLAUDE.md.
 on:
   push:
-  pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
   workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   python:
@@ -17,6 +29,7 @@ jobs:
       - run: python -m pytest -q sha256-virtual-asic/tests svir software-backend remote-mining
 
   rtl:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
