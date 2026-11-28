@@ -25,7 +25,8 @@ RTL_PIPE = os.path.join(ROOT, "rtl", "sha256_pipe.sv")
 DESIGNS = {"core": (RTL, "sha256_core", "UNROLL"), "pipe": (RTL_PIPE, "sha256_pipe", "STAGES"),
            "pipe_pc": (os.path.join(ROOT, "rtl", "sha256_pipe_pc.sv"), "sha256_pipe_pc", "STAGES"),
            "pipe_csa": (os.path.join(ROOT, "rtl", "sha256_pipe_csa.sv"), "sha256_pipe_csa", "STAGES"),
-           "miner": (os.path.join(ROOT, "rtl", "sha256d_miner.sv"), "sha256d_miner", "RPS")}
+           "miner": (os.path.join(ROOT, "rtl", "sha256d_miner.sv"), "sha256d_miner", "RPS"),
+           "ha_wchain": (os.path.join(ROOT, "rtl", "ablation", "ha_wchain.sv"), "ha_wchain", "RPS")}
 CORNER = "tt_025C_1v80"
 LIB_URL = ("https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/master/"
            f"flow/platforms/sky130hd/lib/sky130_fd_sc_hd__{CORNER}.lib")
@@ -76,6 +77,8 @@ def synth(unroll: int, lib: str, target_ps: int, design: str = "core") -> dict:
         clean = re.sub(r"\x1b\[[0-9;]*m", "", abc.stdout)
     area = float(re.findall(r"Chip area for module .*:\s+([\d.]+)\s*$", stat, re.M)[-1])
     cells = int(re.findall(r"Number of cells:\s+(\d+)", stat)[-1])
+    ff_cells = sum(int(n) for n in re.findall(r"sky130_fd_sc_hd__df\w+\s+(\d+)", stat)) or \
+        sum(int(n) for n in re.findall(r"^\s+(\d+)\s+\S+\s+.*sky130_fd_sc_hd__df\w+\s*$", stat, re.M))
     delays = [float(d) for d in re.findall(r"Delay =\s*([\d.]+)\s*ps", clean)]
     delay_ps = delays[-1] if delays else None
     # measured in SIM: core = one load cycle + 64/UNROLL round cycles; pipe = 1 per cycle (throughput)
@@ -88,6 +91,7 @@ def synth(unroll: int, lib: str, target_ps: int, design: str = "core") -> dict:
         "pdk": "sky130_fd_sc_hd",
         "corner": CORNER,
         "cells": cells,
+        "ff_cells": ff_cells,
         "area_um2": area,
         "logic_delay_ps": delay_ps,
         "fmax_est_mhz": fmax_mhz,
@@ -102,7 +106,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--unroll", default="1,2,4,8,16")
     ap.add_argument("--target-ps", type=int, default=5000)
-    ap.add_argument("--design", choices=["core", "pipe", "pipe_pc", "pipe_csa", "miner"], default="core")
+    ap.add_argument("--design", choices=list(DESIGNS), default="core")
     args = ap.parse_args()
     lib = ensure_lib()
     results = [synth(int(u), lib, args.target_ps, args.design) for u in args.unroll.split(",")]
