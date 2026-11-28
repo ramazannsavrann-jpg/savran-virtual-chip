@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 02:50 (Türkiye).
+Son güncelleme: 2026-11-28 10:40 (Türkiye).
 
 ---
 
@@ -87,6 +87,7 @@ Doğru teknik yol (pozitif ve dürüst):
 | 2026-11-27 | Altyapı araştırması (`docs/research/2026-11-27-infrastructure-options.md`) | AWS F2 $1,98/saat, Tiny Tapeout tarihleri doğrulandı; XaxaMining testnet4 doğrulanamadı |
 | 2026-11-27 | EXP-0003 regtest uçtan uca madencilik (`remote-mining/`) | 5 share kabul, Bitcoin Core 5 bloğu zincire ekledi, coinbase bizim adrese ödedi |
 | 2026-11-27 | EXP-0002 C++ yazılım backend'i (`software-backend/`) | Scalar + SHA-NI FUNCTIONAL; 2 vCPU Xeon'da 15,96 MH/s (ölçüm) |
+| 2026-11-28 | EXP-AB1 adım 1: W zinciri ablasyonu | Alan payı %22,1 / %18,6; N=4 tahmini +%19,9 / +%16,2 (SYNTH:sky130) |
 | 2026-11-28 | EXP-0012 RPS=2 PNR (Hetzner hel1, 1 s 28 dk) | Hash başına enerji -%27, yoğunluk -%23 (PNR:sky130), kabul geçici |
 | 2026-11-28 | RPS=4 simülasyon testi + EXP-0012 RPS=2 PNR planı | RPS=4 FUNCTIONAL; plan + config hazır |
 | 2026-11-27 | EXP-0001 sky130 sentezi | En iyi alan verimi UNROLL=2: ~40 M sıkıştırma/s/mm² (SYNTH:sky130); pipeline'sız açma verimi düşürüyor |
@@ -130,6 +131,10 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
      0b. EXP-0011 RPS taraması (aşama başına 2/3/4 tur, FF azaltma) ana oturumda başlatıldı (2026-11-27 23:20). RPS=3/4 sonucu bu dosyada yoksa yeniden çalıştır: `bash sha256-virtual-asic/synth/power/rps_sweep.sh "3 4" 5000` (her RPS ~20 dk, 2 CPU) ve abc_rps*.log'dan fmax al; sonra RPS=2'yi ORFS PNR ile doğrula (sentez ~2× iyimser). Gece döngüsü buna DOKUNMASIN. RPS=2 ilk sonuç: FF 78.595→39.747, alan 2,79→2,03 mm², döngü başına enerji -%39 (SYNTH:sky130, act 0,25).
      GECE DÖNGÜSÜNÜN İLK İŞİ: EXP-JC1 (madde 4, düşük emek) ya da EXP-AB1 ablasyonu (W zincirinin alan/güç payı).
      1. EXP-AB1 AsicBoost (arXiv:1604.00575, BIP 310): hash-1 W zinciri N versiyonla paylaşılır; hesap N=4 → %18,75. Önce ablasyon: W zincirinin alan payını ölç. Kabul: N=4'te ≥ +%10 hash/s/mm².
+        ADIM 1 BİTTİ (2026-11-28, docs/benchmarks/2026-11-28-exp-ab1-wchain-ablation.md, SYNTH:sky130, denetlendi):
+        W zinciri payı RPS=1 %22,1, RPS=2 %18,6 → tahmini N=4 kazancı +%19,9 / +%16,2 (hesaplanmış). Kabulü geçiyor (gerekli, yeterli değil).
+        SIRADAKİ = ADIM 2: rtl/sha256d_miner_ab.sv #(N,RPS): tek paylaşılan hash-1 W zinciri (rtl/ablation/ha_wchain.sv mantığı), N durum şeridi,
+        N hash-2; tüm şeritler için altın model testi; sentez N=1 (= miner olmalı), N=2, N=4.
      2. EXP-DA1 Intel tur yeniden zamanlama (patent US10755242): D ön-toplama, A'yı 1–2 saat geç hesapla. Kabul: ≥ +%5 alan başına, ≥ +%8 fmax.
      3. EXP-LAT1 latch tabanlı pipeline (Bonanza Mine ISSCC 2022; TICA 17 kalıpta ölçülü %19,3). Kabul: ≥ -%15 pJ/hash. Yüksek emek.
      4. EXP-JC1 tur 3–5'te kalan iş-sabiti mantığı sil (384 FF sabit taşıyor). Düşük emek, kabul alan ≤ -%1.
