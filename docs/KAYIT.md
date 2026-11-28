@@ -13,5 +13,6 @@ Biçim: `kod | sohbet | durum | başlangıç | not`
 | ARGE-M2 izli güç akışı (VCD) SYNTH | tartışma-masası sohbeti | bitti | 2026-11-28 | docs/benchmarks/2026-11-28-arge-m2-traced-power.md |
 | ARGE-M3 izli güç PNR (RPS=2 eşit sıkılık) | tartışma-masası sohbeti | devam (sunucu 178068619) | 2026-11-28 | config eda/pnr/miner_rps2_t9 (9,0 ns); cloud_pnr.sh artık 6_final.v/.spef saklıyor; Hetzner token bu sohbette verilmeli |
 | ASAP7-1 7 nm sanal düğüm akışı | asap7 sohbeti | tamam (madenci: global route; ayrıntılı route 8 GB bellekte kaldı → Hetzner) | 2026-11-28 | yalnız yeni klasör eda/asap7/ + docs; sky130 dosyalarına ve sıradaki işlere dokunmaz |
+| ASAP7-2 madenci ayrıntılı kablolama (GitHub Actions 16 GB) | asap7 sohbeti | devam | 2026-11-28 | yalnız .github/workflows/asap7-pnr.yml + eda/asap7/; dal asap7-route; Hetzner kullanmaz |
 | EXP-DA1 Intel tur yeniden zamanlama (US10755242) | EXP-DA1 sohbeti | bitti (tutulmadı, sınırda) | 2026-11-28 | yalnız rtl/sha256d_miner_da.sv, eda/exp-da1/, test seçeneği --design da; diğer işlere dokunmaz |
 | EXP-DA1b izli güç (DA=0/1/3, RPS=2, SYNTH) | EXP-DA1 sohbeti | devam | 2026-11-28 | bulutsuz; ARGE-M2 akışını yalnız kullanır (eda/trace-power dosyalarını değiştirmez), çıktılar eda/exp-da1/trace/ |
