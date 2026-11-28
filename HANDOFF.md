@@ -10,10 +10,8 @@ Son güncelleme: 2026-11-28 17:05 (Türkiye).
 
 
 ## Bulut sunucusu durumu
-AÇIK SUNUCU VAR: Hetzner 178068619 `savran-pnr-rps2-t9` (cpx62, hel1, 0,2083 $/saat), 2026-11-28 12:04 UTC açıldı, ARGE-M3
-(RPS=2 eşit sıkılık PNR, 9,0 ns, config eda/pnr/miner_rps2_t9). Sonuç dalı: `pnr-results-sha256d_miner_rps2_t9` (6_final.v/.spef .gz dahil).
-Sonuç gelince ya da en geç 2026-11-28 18:10 UTC'de SUNUCUYU API İLE SİL. Token yalnız tartışma-masası sohbetinde (/tmp/hz_token).
-Sonra kurucuya hatırlat: Hetzner token `savran-claude-4` ve GitHub deploy key `savran-pnr-deploy-4` silinsin.
+Açık sunucu yok. Son: 178068619 (ARGE-M3) 2026-11-28 14:09 UTC'de API ile silindi (1 sa 24 dk, ≈0,30 $).
+Kurucuya hatırlatıldı: Hetzner token `savran-claude-4` ve GitHub deploy key `savran-pnr-deploy-4` silinsin.
 
 ## 1. Kurucunun istekleri (değişmez)
 
@@ -207,7 +205,10 @@ ARGE-M1 BİTTİ: docs/decisions/ADR-009-measurement-contract.md (hash, enerji = 
 ARGE-M2 BİTTİ (docs/benchmarks/2026-11-28-arge-m2-traced-power.md, SYNTH:sky130, denetlendi): kapı düzeyi nonce taraması (Icarus, eda/trace-power/reproduce.sh) →
   netlistler de FUNCTIONAL (226/286 ardışık nonce, genesis bulundu). İzli güç: RPS=1 5,40 nJ, RPS=2 3,75 nJ (-%31); varsayılan 0,25 aktivite
   gücü %19 / %36 DÜŞÜK tahmin ediyor (gerçek ortalama aktivite 0,43). Sonuç: EXP-0011'in RPS=3/4 sentez kazançları iyimser; glitch dahil değil.
-  SIRADAKİ (ARGE-M3): aynı izle PNR netlisti gücü, RPS=2'yi RPS=1 ile eşit saat sıkılığında yeniden PNR (bulut).
+ARGE-M3 BİTTİ (docs/benchmarks/2026-11-28-arge-m3-rps2-equal-tightness-pnr.md, PNR:sky130, denetlendi): RPS=2 eşit sıkılıkta (9 ns):
+  79,7 MHz, 2,80 mm², akış raporu 8,06 nJ / izli 7,94 nJ per hash (EN İYİ ENERJİ), RPS=1'e göre -%27 enerji (akış yöntemi), -%26 yoğunluk.
+  PNR netlisti de kapı düzeyinde FUNCTIONAL (286 nonce). RPS=2 için akışın varsayılan aktivitesi izliye yakın (-%1,6).
+  Bulut PNR artık 6_final.v/.spef/.sdc'yi sonuç dalına koyuyor → her PNR sonrası izli güç yapılabilir.
 
 ## 8. Kurucunun açık soruları / bekleyen konular
 
