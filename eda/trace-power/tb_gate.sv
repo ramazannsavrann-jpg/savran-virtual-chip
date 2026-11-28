@@ -12,7 +12,8 @@ module tb_gate;
     logic [607:0] job [1];
     int fd;
     miner_w dut (.*);
-    always #2.5 clk = ~clk;   // 5 ns clock (power is reported at the 5 ns SDC clock)
+    parameter real HALF = 2.5;  // half clock period in ns; must match the SDC clock used by trace_power.tcl
+    always #(HALF) clk = ~clk;
     initial begin
         $readmemh("job.hex", job);
         {mid, st3, w2, w16, w17} = job[0];
