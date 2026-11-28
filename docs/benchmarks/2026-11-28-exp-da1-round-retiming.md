@@ -99,13 +99,46 @@ FUNCTIONAL. Against the pre-set rule:
   → **not met** (DA=3 marginally).
 - PNR slice fmax ≥ +8 %: **measured: no** (needs PNR).
 
-Status: **not kept (candidate, not counted as kept)**. Recorded in design memory as a near-miss: big slice gain, small full-chip gain,
+Status: **not kept (candidate, not counted as kept)** — superseded by the EXP-DA1b traced-power update below: **REJECTED**. Recorded in design memory as a near-miss: big slice gain, small full-chip gain,
 energy slightly over the limit. Best variant: DA=3 (flat sums; not pre-registered), not the patent's pre-addition, at RPS=2.
 Next options (in order): (1) area/energy-reducing variant (shared `Σ1 + Ch` carry-save, DA=3 at RPS=1 vs DA=1),
 (2) find the real full-chip limit with buffered STA / PNR (junction path is unconfirmed; STA points to the round e-path), (3) PNR of DA=3 vs DA=0 only together with trace-based power (ARGE-M2).
 Novelty: none claimed (technique from Intel US10755242 and standard adder-tree flattening).
 
-Audit: `docs/audits/2026-11-28-EXP-DA1.md` (round 1: changes required; round 2: approved with changes; the fixes are listed in the audit file).
+## EXP-DA1b update (2026-11-28, later): traced power — energy criterion clearly NOT met
+Origin: the vectorless power above charges every net the same activity (ADR-009 now requires traced activity for headline
+energy). Flow: ARGE-M2 (`eda/trace-power/`, used unchanged) on the same three RPS=2 netlists (`eda/exp-da1/sta/net_da{0,1,3}.ys`),
+driver `eda/exp-da1/trace/run_trace.sh`. Gate-level Icarus simulation, genesis-header nonce scan from 2083236693, fill 200,
+VCD window 150 cycles, OpenSTA `read_vcd` with the pinned ORFS image. Zero-delay simulation: **glitches not included**.
+Label **SYNTH:sky130** (no wires, ideal clock, no clock tree), power at the 5 ns clock = energy per hash (1 hash/cycle, II=1).
+
+Gate-level netlist check: DA=0, DA=1, DA=3 each 286 consecutive nonces, nonce + H7 vs golden: 0 wrong, `found` set only for the
+genesis nonce (**FUNCTIONAL at gate level** on this window). All pins annotated (0 unannotated) in all three runs.
+
+| SYNTH:sky130, traced | DA=0 | DA=1 | DA=3 |
+|---|---|---|---|
+| Total power @5 ns | 0.748 W | 0.824 W | 0.805 W |
+| Energy per hash | 3.74 nJ | 4.12 nJ (**+10.2 %**) | 4.03 nJ (**+7.6 %**) |
+| Sequential / combinational | 0.457 / 0.290 W | 0.463 / 0.362 W | 0.461 / 0.344 W |
+| Combinational change | — | +24.8 % | +18.6 % |
+| Mean signal activity (VCD) | 0.425 | 0.427 | 0.427 |
+
+DA=0 here (0.748 W) agrees with ARGE-M2's `sha256d_miner` RPS=2 run (0.750 W, same flow, separate synthesis).
+Logs: `eda/exp-da1/trace/` (gate_sim_*, sta_trace_*, activity_*). Traced power is higher than vectorless 0.25 for all three
+(×1.36 / ×1.40 / ×1.39), and the DA penalty grows (vectorless +5.6 / +7.5 % → traced +7.6 / +10.2 %). This is consistent with
+the extra adder logic toggling near the datapath mean (~0.43) rather than at 0.25 (inferred from the whole-design mean, which is
+the same for all three; the new cells were not measured on their own). Glitch power (not included) grows with logic depth
+and adder count, so the real penalty is unlikely to be smaller (hypothesis, measured: no).
+
+**Updated verdict:** energy/cycle ≤ +5 % is **not met** for either variant (+7.6 % / +10.2 % traced). Combined with the borderline
+density gain, **EXP-DA1 is REJECTED** for RPS=2 in its current form (DA=1 and DA=3). Energy per hash is the project's primary
+J/TH axis. (Judgement, not a result: whether the +8 % density / +7.6 % energy point is Pareto-dominated by another measured
+design was not checked under the same traced flow.) The window is one workload sample (150 cycles of the genesis job), the same
+for all variants and for ARGE-M2.
+What would revive it: an arithmetic form that keeps the shorter path without the extra adder tree (e.g. shared `Σ1 + Ch`
+carry-save, or applying it only where the round path is critical), measured with traced power from the start.
+
+Audit: `docs/audits/2026-11-28-EXP-DA1.md` (EXP-DA1b section: see the audit's round 3; earlier: round 1: changes required; round 2: approved with changes; the fixes are listed in the audit file).
 
 ## Reproduce
 ```
@@ -116,6 +149,8 @@ yosys -q -s eda/exp-da1/sta/net_da3.ys                                          
 docker run --rm -v $PWD:/w -w /w -e NET=eda/exp-da1/sta/net_da3.v openroad/orfs:latest \
   /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit sha256-virtual-asic/synth/power/sta_power.tcl   # power
 #   same with eda/exp-da1/sta/sta_cp.tcl for path locations
+bash eda/exp-da1/trace/run_trace.sh <netlist dir> "3 0 1"   # EXP-DA1b traced power; netlists from eda/exp-da1/sta/net_da{0,1,3}.ys
+#   (not committed; this run used /tmp/da1_netlists)
 # ABC path printout: yosys (synth -flatten; dffunmap; write_blif -gates t.blif), then
 #   yosys-abc -c "read_lib -w <lib>; read_blif t.blif; strash; map -D 5000; buffer; topo; stime -p"
 ```
