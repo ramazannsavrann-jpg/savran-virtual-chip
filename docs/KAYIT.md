@@ -19,3 +19,4 @@ Biçim: `kod | sohbet | durum | başlangıç | not`
 | EXP-AB1-TP AsicBoost izli güç (RPS=2 N=4, SYNTH) | EXP-DA1 sohbeti | devam | 2026-11-28 | bulutsuz; yalnız yeni klasör eda/exp-ab1-tp/; eda/trace-power ve AB1 PNR işine dokunmaz |
 | ARGE-M4 RPS=3/4 izli güç (SYNTH) | tartışma-masası sohbeti | devam | 2026-11-28 | bulutsuz; eda/trace-power/reproduce.sh ile, çıktı docs/benchmarks; enerji hedefi 7,5 nJ yolu |
 | ASAP7-1b madenci ayrıntılı kablolama (asap7 TC) | asap7 sohbeti | tamam (Hetzner cpx62, 47 dk, sunucu silindi; route tepe bellek ≈19,7 GiB) | 2026-11-28 | docs/benchmarks/2026-11-28-asap7-miner-rps2.md, eda/asap7/results/miner_rps2_TC_full/ |
+| ASAP7-3 asap7 tam PNR: RPS=1 ve AsicBoost RPS=2 N=4 | asap7 sohbeti | devam | 2026-11-28 | yalnız eda/asap7/miner_rps1, eda/asap7/miner_ab_n4 + docs; Hetzner ccx43 + ccx53 (kendi sunucuları, iş bitince silinir); sky130 EXP-AB1 PNR işine dokunmaz |
