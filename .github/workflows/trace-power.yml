@@ -1,0 +1,45 @@
+# ARGE-M2/M4: traced gate-level power (eda/trace-power/reproduce.sh) on GitHub runners, so long runs survive
+# without a live Claude session. Runs on push to branch trace-power-run (RPS list in eda/trace-power/ci_rps.json) or manually.
+# Results (logs, stat, gate-sim check) are pushed to branch trace-power-results-rps<R>.
+name: trace-power
+on:
+  push:
+    branches: [trace-power-run]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      rps: ${{ steps.r.outputs.rps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "rps=$(cat eda/trace-power/ci_rps.json)" >> $GITHUB_OUTPUT
+  trace:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        rps: ${{ fromJSON(needs.setup.outputs.rps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo apt-get update -q && sudo apt-get install -y -q yosys iverilog
+          yosys -V; iverilog -V | head -1; nproc; free -g
+      - name: Reproduce (synth + gate sim + traced STA)
+        run: bash eda/trace-power/reproduce.sh ${{ matrix.rps }} 2>&1 | grep -v "unsupported expression" | tee run.log
+      - name: Push results
+        if: always()
+        run: |
+          R=${{ matrix.rps }}
+          mkdir -p res && cp run.log eda/trace-power/logs/*rps$R* eda/trace-power/out/stat_rps$R.txt res/ 2>/dev/null || true
+          git config user.name "trace-power CI"; git config user.email "ci@savran.local"
+          git checkout --orphan trace-power-results-rps$R
+          git rm -rq --cached . ; mkdir -p keep && mv res keep/
+          git add keep && git commit -qm "trace-power results RPS=$R [skip ci]" && git push -f origin trace-power-results-rps$R
