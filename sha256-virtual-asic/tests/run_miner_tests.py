@@ -52,14 +52,26 @@ def simulate(header: bytes, start: int, cycles: int, workdir: str, binary: str):
     return rows
 
 
-RPS_ARGS: list = []  # set from --rps
+RPS_ARGS: list = []  # set from --rps (and --da)
+DESIGN = {"rtl": RTL, "mod": None}  # --design da: same tests on rtl/sha256d_miner_da.sv (EXP-DA1)
+
+
+def tb_file(work: str, path: str) -> str:
+    """Return the testbench path; for --design da, a copy that instantiates sha256d_miner_da."""
+    if DESIGN["mod"] is None:
+        return path
+    out = os.path.join(work, "da_" + os.path.basename(path))
+    src = open(path).read().replace("sha256d_miner #(.RPS(RPS))", f"{DESIGN['mod']} #(.RPS(RPS), .DA(DA))")
+    src = src.replace("parameter int RPS = 1;", "parameter int RPS = 1;\n    parameter int DA = 1;")
+    open(out, "w").write(src)
+    return out
 
 
 def proto_test(work: str) -> bool:
     """Audit F1: job change while run = 0 and run toggle restart at nonce_start, all outputs vs golden."""
-    tb = os.path.join(HERE, "tb_sha256d_miner_proto.sv")
+    tb = tb_file(work, os.path.join(HERE, "tb_sha256d_miner_proto.sv"))
     subprocess.run(["verilator", "--binary", "-Wno-fatal", "--top-module", "tb_sha256d_miner_proto",
-                    *RPS_ARGS, "-o", "simp", RTL, tb], cwd=work, check=True, capture_output=True)
+                    *RPS_ARGS, "-o", "simp", DESIGN["rtl"], tb], cwd=work, check=True, capture_output=True)
     rng = random.Random(9)
     headers = [bytes(rng.getrandbits(8) for _ in range(80)) for _ in range(2)]
     starts = [1000, 50000]
@@ -85,10 +97,20 @@ def proto_test(work: str) -> bool:
 def main() -> int:
     if "--rps" in sys.argv:
         RPS_ARGS.append(f"-GRPS={int(sys.argv[sys.argv.index('--rps') + 1])}")
+    if "--design" in sys.argv:
+        assert sys.argv[sys.argv.index("--design") + 1] == "da", "--design supports only: da"
+    else:
+        assert "--da" not in sys.argv, "--da needs --design da"
+    if "--design" in sys.argv:
+        DESIGN["rtl"] = os.path.join(ROOT, "rtl", "sha256d_miner_da.sv")
+        DESIGN["mod"] = "sha256d_miner_da"
+        da = int(sys.argv[sys.argv.index("--da") + 1]) if "--da" in sys.argv else 1
+        RPS_ARGS.append(f"-GDA={da}")
+        print(f"design: sha256d_miner_da DA={da}")
     work = tempfile.mkdtemp(prefix="miner_")
     try:
         subprocess.run(["verilator", "--binary", "-Wno-fatal", "--top-module", "tb_sha256d_miner",
-                        "-GCYCLES=400", *RPS_ARGS, "-o", "sim", RTL, TB], cwd=work, check=True, capture_output=True)
+                        "-GCYCLES=400", *RPS_ARGS, "-o", "sim", DESIGN["rtl"], tb_file(work, TB)], cwd=work, check=True, capture_output=True)
         binary = os.path.join(work, "obj_dir", "sim")
         rng = random.Random(5)
         bad = checked = 0

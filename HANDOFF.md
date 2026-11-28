@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 13:25 (Türkiye).
+Son güncelleme: 2026-11-28 15:10 (Türkiye).
 
 ---
 
@@ -87,6 +87,7 @@ Doğru teknik yol (pozitif ve dürüst):
 | 2026-11-27 | Altyapı araştırması (`docs/research/2026-11-27-infrastructure-options.md`) | AWS F2 $1,98/saat, Tiny Tapeout tarihleri doğrulandı; XaxaMining testnet4 doğrulanamadı |
 | 2026-11-27 | EXP-0003 regtest uçtan uca madencilik (`remote-mining/`) | 5 share kabul, Bitcoin Core 5 bloğu zincire ekledi, coinbase bizim adrese ödedi |
 | 2026-11-27 | EXP-0002 C++ yazılım backend'i (`software-backend/`) | Scalar + SHA-NI FUNCTIONAL; 2 vCPU Xeon'da 15,96 MH/s (ölçüm) |
+| 2026-11-28 | EXP-DA1 tur yeniden zamanlama (US10755242) | FUNCTIONAL; RPS=2 DA=3 yoğunluk +%8,4 (gürültüyle +%2…+%8) ama enerji +%5,6 (SYNTH:sky130) → tutulmadı (sınırda) |
 | 2026-11-28 | EXP-AB1 adım 2: AsicBoost N-şerit çekirdek | FUNCTIONAL; RPS=2 N=4 +%16,4 yoğunluk (SYNTH:sky130), kabul |
 | 2026-11-28 | EXP-AB1 adım 1: W zinciri ablasyonu | Alan payı %22,1 / %18,6; N=4 tahmini +%19,9 / +%16,2 (SYNTH:sky130) |
 | 2026-11-28 | EXP-0012 RPS=2 PNR (Hetzner hel1, 1 s 28 dk) | Hash başına enerji -%27, yoğunluk -%23 (PNR:sky130), kabul geçici |
@@ -145,10 +146,22 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
         ADIM 2 BİTTİ (docs/benchmarks/2026-11-28-exp-ab1-asicboost-miner.md, denetlendi): rtl/sha256d_miner_ab.sv FUNCTIONAL (N=1/2/4, RPS=1/2, CI).
         SYNTH:sky130: RPS=2 N=4 hash başına alan 2,035→1,748 mm² (-%14,1), yoğunluk +%16,4 (eşit fmax), fmax düşmedi; N=2 +%10,5;
         RPS=1 N=4 +%20,2 (türetilmiş, fmax ölçülemedi). Ablasyon tahmini %0,3 içinde tuttu. KABUL (sentez düzeyinde).
-        SIRADAKİ: RPS=2 N=4 (ya da 2 şeritlik dilim) için PNR + güç (bulut, kurucudan token gerekir); ya da bulutsuz EXP-DA1.
+        SIRADAKİ: RPS=2 N=4 (ya da 2 şeritlik dilim) için PNR + güç (bulut, kurucudan token gerekir). (EXP-DA1 yapıldı, aşağıda madde 2.)
         NOT: N=4 sentezi 8 GB RAM'de takas (swap) ister: sudo fallocate -l 16G /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2; paralel çalıştırma.
      2. EXP-DA1 Intel tur yeniden zamanlama (patent US10755242): D ön-toplama, A'yı 1–2 saat geç hesapla. Kabul: ≥ +%5 alan başına, ≥ +%8 fmax.
+        YAPILDI 2026-11-28 (docs/benchmarks/2026-11-28-exp-da1-round-retiming.md, denetim docs/audits/2026-11-28-EXP-DA1.md):
+        rtl/sha256d_miner_da.sv #(RPS,DA) FUNCTIONAL (DA=0 taban, 1 = D ön-toplama + düz toplam, 3 = yalnız düz toplam; CI).
+        Dilim RPS=2: gecikme -%24 / -%22, alan×gecikme -%16 / -%14. Tam madenci RPS=2 (SYNTH:sky130, aynı koşu): DA=3 fmax +%19,6,
+        alan +%10,4, yoğunluk +%8,4 (ABC gürültüsüyle +%2…+%8), enerji/döngü +%5,6; DA=1 yoğunluk +%5,8, enerji +%7,5.
+        SONUÇ: TUTULMADI (sınırda; enerji eşiği aşıldı, PNR yok). RPS=2'de kazancın çoğu T1'i paylaşmamaktan (DA=3), ön-toplamadan değil.
+        "Ertelenmiş A" uygulanmadı (patent mekanizması doğrulanamadı, Ar-Ge masası #2). Sonraki seçenekler: Σ1+Ch'yi carry-save paylaşan
+        daha az alanlı varyant; tam çipteki gerçek sınırı tamponlu STA / PNR ile bul (birleşim yolu doğrulanmadı, STA tur e-yolunu gösteriyor); PNR yalnız izli güçle (ARGE-M2) birlikte.
      3. EXP-LAT1 latch tabanlı pipeline (Bonanza Mine ISSCC 2022; TICA 17 kalıpta ölçülü %19,3). Kabul: ≥ -%15 pJ/hash. Yüksek emek.
+        LATCH KARAR NOTU (2026-11-28, kurucu isteği): Intel patenti US20180004242A1 latch'leri 1,5T'de bir açıyor → verim (throughput) -%33,
+        ardışık kapasitans -%50, perf/W yalnız +%33 (= hash başına enerji en iyi ihtimalle ≈ -%25, FF ağırlıklı Intel tasarımında).
+        Bizde RPS=2'den sonra PNR'de kombinasyonel güç en büyük pay (%43), FF+saat payı küçüldü → latch kazancı daha az beklenir.
+        Bu yüzden LAT1 kabulü İKİ ölçütle: pJ/hash ≥ -%15 VE hash/s/mm² kaybı aynı enerji kazancını veren RPS/AsicBoost seçeneğinden
+        kötü olmamalı; verim kaybı (-%33) mm² başına hızdan düşülerek raporlanır. Önce ölçüm sözleşmesi + izli güç (ARGE-M1/M2), sonra LAT1.
      4. EXP-JC1 denendi 2026-11-28: RED (gecikme +%11,3); JC1b (hk_fix'siz) bekliyor. Ca/Ce ön hesap kısmı yapılmadı.
      5. Mesaj çizelgesi toplamasını 3 tura yay (yalnız kritik yol oraya kayarsa).
      Not: sky130 standart kütüphanesi düşük voltajı (<1,28 V) modellemiyor; Intel tarzı düşük voltaj kazancı ölçülemez.

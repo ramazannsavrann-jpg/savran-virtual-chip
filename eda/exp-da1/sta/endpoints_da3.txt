@@ -1,0 +1,18 @@
+# EXP-DA1: endpoint cell -> net names, DA=3 RPS=2 unbuffered netlist (net_da3.v, not committed, ~45 MB).
+# Location only; delays are not fmax. Source: sta_cp_da3.log + grep of net_da3.v.
+startpoint of worst path: _413565_  D=\ha[3].r.ne[12]  Q=\ha[3].st_q[108]
+_413328_  arrival=22.12 ns  D=\ha[4].r.ne[31]  Q=\ha[4].st_q[127]
+_413327_  arrival=22.06 ns  D=\ha[4].r.ne[30]  Q=\ha[4].st_q[126]
+_413326_  arrival=21.84 ns  D=\ha[4].r.ne[29]  Q=\ha[4].st_q[125]
+_400912_  arrival=21.75 ns  D=\ha[19].r.ne[31]  Q=\ha[19].st_q[127]
+_413325_  arrival=21.66 ns  D=\ha[4].r.ne[28]  Q=\ha[4].st_q[124]
+_400911_  arrival=21.42 ns  D=\ha[19].r.ne[30]  Q=\ha[19].st_q[126]
+_413324_  arrival=21.47 ns  D=\ha[4].r.ne[27]  Q=\ha[4].st_q[123]
+_413323_  arrival=21.29 ns  D=\ha[4].r.ne[26]  Q=\ha[4].st_q[122]
+_413584_  arrival=21.11 ns  D=\ha[3].r.ne[31]  Q=\ha[3].st_q[127]
+_413322_  arrival=21.10 ns  D=\ha[4].r.ne[25]  Q=\ha[4].st_q[121]
+_414096_  arrival=21.01 ns  D=\ha[1].r.ne[31]  Q=\ha[1].st_q[127]
+_400910_  arrival=21.00 ns  D=\ha[19].r.ne[29]  Q=\ha[19].st_q[125]
+_409424_  arrival=20.96 ns  D=\ha[27].r.ne[31]  Q=\ha[27].st_q[127]
+_413321_  arrival=20.91 ns  D=\ha[4].r.ne[24]  Q=\ha[4].st_q[120]
+_403568_  arrival=20.89 ns  D=\hb[24].r.ne[31]  Q=\hb[24].st_q[127]
