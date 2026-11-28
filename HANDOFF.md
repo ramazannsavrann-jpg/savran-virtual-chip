@@ -4,14 +4,16 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 14:45 (Türkiye).
+Son güncelleme: 2026-11-28 15:06 (Türkiye).
 
 ---
 
 
 ## Bulut sunucusu durumu
-Açık sunucu YOK. EXP-0012 sunucusu 177997429 2026-11-27 23:40 UTC silindi (önceki 177976416, 20:28 UTC silindi).
-Kurucuya hatırlatıldı: Hetzner token `savran-claude-2` ve GitHub deploy key `savran-pnr-deploy-2` silinsin.
+AÇIK SUNUCU VAR: Hetzner 178068619 `savran-pnr-rps2-t9` (cpx62, hel1, 0,2083 $/saat), 2026-11-28 12:04 UTC açıldı, ARGE-M3
+(RPS=2 eşit sıkılık PNR, 9,0 ns, config eda/pnr/miner_rps2_t9). Sonuç dalı: `pnr-results-sha256d_miner_rps2_t9` (6_final.v/.spef .gz dahil).
+Sonuç gelince ya da en geç 2026-11-28 18:10 UTC'de SUNUCUYU API İLE SİL. Token yalnız tartışma-masası sohbetinde (/tmp/hz_token).
+Sonra kurucuya hatırlat: Hetzner token `savran-claude-4` ve GitHub deploy key `savran-pnr-deploy-4` silinsin.
 
 ## 1. Kurucunun istekleri (değişmez)
 
