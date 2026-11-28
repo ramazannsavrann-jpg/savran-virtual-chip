@@ -1,0 +1,42 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+RESULT_ACT 0.1
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.41e-01   1.15e-02   3.35e-07   3.52e-01  82.7%
+Combinational          3.67e-02   3.69e-02   5.06e-07   7.36e-02  17.3%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.78e-01   4.85e-02   8.40e-07   4.26e-01 100.0%
+                          88.6%      11.4%       0.0%
+RESULT_ACT 0.25
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.67e-01   2.87e-02   3.35e-07   3.96e-01  68.3%
+Combinational          9.18e-02   9.24e-02   5.06e-07   1.84e-01  31.7%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  4.59e-01   1.21e-01   8.40e-07   5.80e-01 100.0%
+                          79.1%      20.9%       0.0%
+RESULT_ACT 0.5
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             4.11e-01   5.75e-02   3.35e-07   4.68e-01  56.0%
+Combinational          1.84e-01   1.85e-01   5.06e-07   3.68e-01  44.0%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  5.94e-01   2.42e-01   8.40e-07   8.36e-01 100.0%
+                          71.0%      29.0%       0.0%

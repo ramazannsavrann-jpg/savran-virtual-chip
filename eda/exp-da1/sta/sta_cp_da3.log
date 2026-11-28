@@ -1,0 +1,141 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+=== worst endpoints (all)
+max_delay/setup group clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+_413328_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   22.12  -17.24 (VIOLATED)
+_413327_/D (sky130_fd_sc_hd__dfxtp_1)    4.93   22.06  -17.12 (VIOLATED)
+_413326_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.84  -16.91 (VIOLATED)
+_400912_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.75  -16.87 (VIOLATED)
+_413325_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.66  -16.72 (VIOLATED)
+_400911_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.42  -16.55 (VIOLATED)
+_413324_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.47  -16.54 (VIOLATED)
+_413323_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.29  -16.35 (VIOLATED)
+_413584_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.11  -16.22 (VIOLATED)
+_413322_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.10  -16.16 (VIOLATED)
+_414096_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.01  -16.12 (VIOLATED)
+_400910_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.00  -16.12 (VIOLATED)
+_409424_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   20.96  -16.08 (VIOLATED)
+_413321_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   20.91  -16.04 (VIOLATED)
+_403568_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   20.89  -16.01 (VIOLATED)
+
+=== worst endpoints (reg->reg)
+max_delay/setup group clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+_413328_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   22.12  -17.24 (VIOLATED)
+_413327_/D (sky130_fd_sc_hd__dfxtp_1)    4.93   22.06  -17.12 (VIOLATED)
+_413326_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.84  -16.91 (VIOLATED)
+_400912_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.75  -16.87 (VIOLATED)
+_413325_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.66  -16.72 (VIOLATED)
+_400911_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.42  -16.55 (VIOLATED)
+_413324_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.47  -16.54 (VIOLATED)
+_413323_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.29  -16.35 (VIOLATED)
+_413584_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.11  -16.22 (VIOLATED)
+_413322_/D (sky130_fd_sc_hd__dfxtp_1)    4.94   21.10  -16.16 (VIOLATED)
+_414096_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.01  -16.12 (VIOLATED)
+_400910_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   21.00  -16.12 (VIOLATED)
+_409424_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   20.96  -16.08 (VIOLATED)
+_413321_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   20.91  -16.04 (VIOLATED)
+_403568_/D (sky130_fd_sc_hd__dfxtp_1)    4.88   20.89  -16.01 (VIOLATED)
+
+=== worst path detail
+Startpoint: _413565_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _413328_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout   Delay    Time   Description
+---------------------------------------------------------------
+          0.00    0.00   clock clk (rise edge)
+          0.00    0.00   clock network delay (ideal)
+          0.00    0.00 ^ _413565_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     6    0.40    0.40 ^ _413565_/Q (sky130_fd_sc_hd__dfxtp_1)
+     4    0.52    0.92 v _201987_/X (sky130_fd_sc_hd__xor3_1)
+     2    0.40    1.32 v _201995_/X (sky130_fd_sc_hd__maj3_1)
+     1    0.19    1.51 ^ _201999_/Y (sky130_fd_sc_hd__xnor2_1)
+     2    0.11    1.63 v _202001_/Y (sky130_fd_sc_hd__xnor2_1)
+     2    0.39    2.01 v _202004_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    2.40 v _202017_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    2.79 v _202031_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    3.17 v _202046_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    3.56 v _202061_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    3.95 v _202076_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    4.34 v _202091_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    4.72 v _202106_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    5.11 v _202121_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    5.50 v _202136_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    5.89 v _202151_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    6.27 v _202166_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    6.66 v _202181_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    7.05 v _202196_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    7.43 v _202211_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    7.82 v _202226_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    8.21 v _202241_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    8.60 v _202256_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    8.98 v _202271_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    9.37 v _202286_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39    9.76 v _202301_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   10.15 v _202316_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   10.53 v _202331_/X (sky130_fd_sc_hd__maj3_1)
+     3    0.40   10.94 v _202346_/X (sky130_fd_sc_hd__maj3_1)
+     3    0.41   11.34 v _202361_/X (sky130_fd_sc_hd__maj3_1)
+     3    0.41   11.75 v _202376_/X (sky130_fd_sc_hd__maj3_1)
+     3    0.41   12.16 v _202391_/X (sky130_fd_sc_hd__maj3_1)
+     3    0.41   12.56 v _202406_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   12.95 v _202421_/X (sky130_fd_sc_hd__maj3_1)
+     4    0.47   13.42 ^ _274672_/X (sky130_fd_sc_hd__xnor3_1)
+     3    0.26   13.69 ^ _274673_/X (sky130_fd_sc_hd__xor2_1)
+     2    0.39   14.08 v _274677_/X (sky130_fd_sc_hd__xnor3_1)
+     2    0.39   14.47 v _274680_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   14.85 v _274696_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   15.24 v _274713_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   15.63 v _274730_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   16.02 v _274748_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   16.40 v _274763_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   16.79 v _274781_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   17.18 v _274797_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   17.56 v _274812_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   17.95 v _274829_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   18.34 v _274844_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   18.73 v _274863_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   19.11 v _274880_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   19.50 v _274897_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   19.89 v _274915_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.39   20.28 v _274930_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.38   20.66 v _274947_/X (sky130_fd_sc_hd__maj3_1)
+     2    0.08   20.74 ^ _274962_/Y (sky130_fd_sc_hd__nand2_1)
+     3    0.08   20.82 v _274979_/Y (sky130_fd_sc_hd__a21oi_1)
+     3    0.19   21.02 v _274996_/X (sky130_fd_sc_hd__o21a_1)
+     3    0.19   21.20 v _275013_/X (sky130_fd_sc_hd__o21a_1)
+     3    0.19   21.39 v _275034_/X (sky130_fd_sc_hd__o21a_1)
+     3    0.19   21.57 v _275052_/X (sky130_fd_sc_hd__o21a_1)
+     3    0.18   21.76 v _275071_/X (sky130_fd_sc_hd__o21a_1)
+     2    0.17   21.92 ^ _275090_/Y (sky130_fd_sc_hd__o21ai_0)
+     1    0.09   22.01 v _275093_/Y (sky130_fd_sc_hd__nand2_1)
+     1    0.12   22.12 v _275105_/Y (sky130_fd_sc_hd__xnor2_1)
+          0.00   22.12 v _413328_/D (sky130_fd_sc_hd__dfxtp_1)
+                 22.12   data arrival time
+
+          5.00    5.00   clock clk (rise edge)
+          0.00    5.00   clock network delay (ideal)
+          0.00    5.00   clock reconvergence pessimism
+                  5.00 ^ _413328_/CLK (sky130_fd_sc_hd__dfxtp_1)
+         -0.12    4.88   library setup time
+                  4.88   data required time
+---------------------------------------------------------------
+                  4.88   data required time
+                -22.12   data arrival time
+---------------------------------------------------------------
+                -17.24   slack (VIOLATED)
+
+

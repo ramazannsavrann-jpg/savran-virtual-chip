@@ -10,3 +10,4 @@ runs/
 *.key
 secrets/
 software-backend/cpp/sha256d_engine
+eda/exp-da1/sta/*.v

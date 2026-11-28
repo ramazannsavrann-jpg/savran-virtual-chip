@@ -31,6 +31,10 @@ jobs:
       - run: python3 sha256-virtual-asic/tests/run_miner_jc_tests.py
       - run: python3 sha256-virtual-asic/tests/run_miner_ab_tests.py --n 4 --rps 1
       - run: python3 sha256-virtual-asic/tests/run_miner_ab_tests.py --n 2 --rps 2
+      - run: verilator --lint-only -Wno-fatal --top-module sha256d_miner_da sha256-virtual-asic/rtl/sha256d_miner_da.sv
+      - run: python3 sha256-virtual-asic/tests/run_miner_tests.py --design da --da 0 --rps 2
+      - run: for r in 1 2 3; do python3 sha256-virtual-asic/tests/run_miner_tests.py --design da --da 1 --rps $r; done
+      - run: python3 sha256-virtual-asic/tests/run_miner_tests.py --design da --da 3 --rps 2
       - run: sudo apt-get install -y iverilog
       - run: for r in 1 2 3 4; do python3 sha256-virtual-asic/tests/run_wchain_tests.py --rps $r; done
       - run: sudo apt-get install -y yosys
