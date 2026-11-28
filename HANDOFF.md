@@ -213,6 +213,9 @@ ARGE-M3 BİTTİ (docs/benchmarks/2026-11-28-arge-m3-rps2-equal-tightness-pnr.md,
   79,7 MHz, 2,80 mm², akış raporu 8,06 nJ / izli 7,94 nJ per hash (EN İYİ ENERJİ), RPS=1'e göre -%27 enerji (akış yöntemi), -%26 yoğunluk.
   PNR netlisti de kapı düzeyinde FUNCTIONAL (286 nonce). RPS=2 için akışın varsayılan aktivitesi izliye yakın (-%1,6).
   Bulut PNR artık 6_final.v/.spef/.sdc'yi sonuç dalına koyuyor → her PNR sonrası izli güç yapılabilir.
+ARGE-M4 BİTTİ (docs/benchmarks/2026-11-28-arge-m4-rps34-traced-power.md, SYNTH:sky130, denetlendi): izli enerji RPS=3 3,07 nJ, RPS=4 2,73 nJ
+  (RPS=1'e göre -%43 / -%50; EXP-0011'in -%53/-%60'ı iyimser). Getiri azalıyor (3→4 -%11). trace-power GitHub iş akışı kaldırıldı (hesaplama kuralı).
+  SIRADAKİ: ARGE-M5 = RPS=4 eşit sıkılık PNR (eda/pnr/miner_rps4_t18, 18 ns) + izli güç, Hetzner boşalınca (deploy key savran-pnr-deploy-5 eklendi).
 
 ## 8. Kurucunun açık soruları / bekleyen konular
 
