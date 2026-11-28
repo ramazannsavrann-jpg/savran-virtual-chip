@@ -1,0 +1,1 @@
+GATE_SIM da1_rps2: outputs=286 ok=286 bad=0 genesis_nonce_seen=True found_flag_errors=0 compile=163s run=745s vcd=662MB

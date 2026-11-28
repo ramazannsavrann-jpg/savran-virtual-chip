@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 15:10 (Türkiye).
+Son güncelleme: 2026-11-28 17:05 (Türkiye).
 
 ---
 
@@ -89,7 +89,7 @@ Doğru teknik yol (pozitif ve dürüst):
 | 2026-11-27 | Altyapı araştırması (`docs/research/2026-11-27-infrastructure-options.md`) | AWS F2 $1,98/saat, Tiny Tapeout tarihleri doğrulandı; XaxaMining testnet4 doğrulanamadı |
 | 2026-11-27 | EXP-0003 regtest uçtan uca madencilik (`remote-mining/`) | 5 share kabul, Bitcoin Core 5 bloğu zincire ekledi, coinbase bizim adrese ödedi |
 | 2026-11-27 | EXP-0002 C++ yazılım backend'i (`software-backend/`) | Scalar + SHA-NI FUNCTIONAL; 2 vCPU Xeon'da 15,96 MH/s (ölçüm) |
-| 2026-11-28 | EXP-DA1 tur yeniden zamanlama (US10755242) | FUNCTIONAL; RPS=2 DA=3 yoğunluk +%8,4 (gürültüyle +%2…+%8) ama enerji +%5,6 (SYNTH:sky130) → tutulmadı (sınırda) |
+| 2026-11-28 | EXP-DA1 tur yeniden zamanlama (US10755242) | FUNCTIONAL; RPS=2 DA=3 yoğunluk +%8,4 (gürültüyle +%2…+%8) ama izli enerji +%7,6 (SYNTH:sky130) → RED |
 | 2026-11-28 | EXP-AB1 adım 2: AsicBoost N-şerit çekirdek | FUNCTIONAL; RPS=2 N=4 +%16,4 yoğunluk (SYNTH:sky130), kabul |
 | 2026-11-28 | EXP-AB1 adım 1: W zinciri ablasyonu | Alan payı %22,1 / %18,6; N=4 tahmini +%19,9 / +%16,2 (SYNTH:sky130) |
 | 2026-11-28 | EXP-0012 RPS=2 PNR (Hetzner hel1, 1 s 28 dk) | Hash başına enerji -%27, yoğunluk -%23 (PNR:sky130), kabul geçici |
@@ -155,7 +155,8 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
         rtl/sha256d_miner_da.sv #(RPS,DA) FUNCTIONAL (DA=0 taban, 1 = D ön-toplama + düz toplam, 3 = yalnız düz toplam; CI).
         Dilim RPS=2: gecikme -%24 / -%22, alan×gecikme -%16 / -%14. Tam madenci RPS=2 (SYNTH:sky130, aynı koşu): DA=3 fmax +%19,6,
         alan +%10,4, yoğunluk +%8,4 (ABC gürültüsüyle +%2…+%8), enerji/döngü +%5,6; DA=1 yoğunluk +%5,8, enerji +%7,5.
-        SONUÇ: TUTULMADI (sınırda; enerji eşiği aşıldı, PNR yok). RPS=2'de kazancın çoğu T1'i paylaşmamaktan (DA=3), ön-toplamadan değil.
+        SONUÇ: TUTULMADI. EXP-DA1b İZLİ GÜÇ (aynı akış ARGE-M2, SYNTH:sky130, kapı seviyesi 286/286 nonce doğru): enerji/hash DA=3 +%7,6,
+        DA=1 +%10,2 (vektörsüz +%5,6/+%7,5 göstermişti) → RED. Canlandırmak için ek toplayıcı ağacı olmadan kısa yol gerekir. RPS=2'de kazancın çoğu T1'i paylaşmamaktan (DA=3), ön-toplamadan değil.
         "Ertelenmiş A" uygulanmadı (patent mekanizması doğrulanamadı, Ar-Ge masası #2). Sonraki seçenekler: Σ1+Ch'yi carry-save paylaşan
         daha az alanlı varyant; tam çipteki gerçek sınırı tamponlu STA / PNR ile bul (birleşim yolu doğrulanmadı, STA tur e-yolunu gösteriyor); PNR yalnız izli güçle (ARGE-M2) birlikte.
      3. EXP-LAT1 latch tabanlı pipeline (Bonanza Mine ISSCC 2022; TICA 17 kalıpta ölçülü %19,3). Kabul: ≥ -%15 pJ/hash. Yüksek emek.
