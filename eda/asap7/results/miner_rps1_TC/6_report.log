@@ -1,0 +1,93 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+source /OpenROAD-flow-scripts/flow/platforms/asap7/liberty_suppressions.tcl
+read_liberty /work/run_miner_rps1_TC/objects/binary_libs/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120@4181747-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_rps1_TC/objects/binary_libs/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122@69356-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_rps1_TC/objects/binary_libs/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120@3765433-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_rps1_TC/objects/binary_libs/asap7/asap7sc7p5t_SEQ_RVT_TT_nldm_220123@1512690-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_rps1_TC/objects/binary_libs/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120@446864-1795469364-fbb2a041.blib
+read_db /work/run_miner_rps1_TC/results/asap7/sha256d_miner_rps1_asap7/base/6_1_fill.odb
+read_sdc /work/run_miner_rps1_TC/results/asap7/sha256d_miner_rps1_asap7/base/6_1_fill.sdc
+source /OpenROAD-flow-scripts/flow/platforms/asap7/setRC.tcl
+write_sdc -no_timestamp /work/run_miner_rps1_TC/results/asap7/sha256d_miner_rps1_asap7/base/6_final.sdc
+write_db /work/run_miner_rps1_TC/results/asap7/sha256d_miner_rps1_asap7/base/6_final.odb
+Deleted 0 routing obstructions
+Elapsed time: 10:00.37[h:]min:sec. CPU time: user 552.86 sys 55.26 (101%). Peak memory: 25484652KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/asap7/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation sha256d_miner (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 2382206 rc segments
+[INFO RCX-0439] Coupling Cap extraction sha256d_miner ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 6% of 2375153 wires extracted
+[INFO RCX-0442] 15% of 2375153 wires extracted
+[INFO RCX-0442] 21% of 2375153 wires extracted
+[INFO RCX-0442] 27% of 2375153 wires extracted
+[INFO RCX-0442] 34% of 2375153 wires extracted
+[INFO RCX-0442] 39% of 2375153 wires extracted
+[INFO RCX-0442] 46% of 2375153 wires extracted
+[INFO RCX-0442] 55% of 2375153 wires extracted
+[INFO RCX-0442] 63% of 2375153 wires extracted
+[INFO RCX-0442] 68% of 2375153 wires extracted
+[INFO RCX-0442] 73% of 2375153 wires extracted
+[INFO RCX-0442] 77% of 2375153 wires extracted
+[INFO RCX-0442] 85% of 2375153 wires extracted
+[INFO RCX-0442] 92% of 2375153 wires extracted
+[INFO RCX-0442] 98% of 2375153 wires extracted
+[INFO RCX-0442] 100% of 2375153 wires extracted
+[INFO RCX-0045] Extract 393971 nets, 2776155 rsegs, 2776155 caps, 3033906 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0042] 200000 nets finished
+[INFO RCX-0042] 300000 nets finished
+[INFO RCX-0443] 393971 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 2.73e-01 W
+Supply voltage   : 7.00e-01 V
+Worstcase voltage: 6.98e-01 V
+Average voltage  : 7.00e-01 V
+Average IR drop  : 2.44e-04 V
+Worstcase IR drop: 2.21e-03 V
+Percentage drop  : 0.32 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 2.73e-01 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 2.09e-03 V
+Average voltage  : 2.44e-04 V
+Average IR drop  : 2.44e-04 V
+Worstcase IR drop: 2.09e-03 V
+Percentage drop  : 0.30 %
+######################################
+Cell type report:                         Count        Area
+  Fill cell                              938522   181985.52
+  Tap cell                                20615      601.13
+  Tie cell                                    6        0.26
+  Clock buffer                             7076     2562.39
+  Timing Repair Buffer                    25055     1847.30
+  Inverter                               108166     4731.22
+  Clock inverter                           1410      234.84
+  Sequential cell                         78595    22918.30
+  Multi-Input combinational cell         144577    19037.31
+  Total                                 1324022   233918.28
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 51933 um^2 22% utilization.
+Elapsed time: 20:35.21[h:]min:sec. CPU time: user 1290.93 sys 124.77 (114%). Peak memory: 25484652KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                           600      608     1.01    24887 N/A
