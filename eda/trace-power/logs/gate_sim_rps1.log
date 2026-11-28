@@ -1,0 +1,3 @@
+GATE_SIM rps1: outputs=226 ok=226 bad=0 genesis_nonce_seen=True compile=466s run=348s vcd=611MB
+exit 0
+CHECK rps1 outputs 226 h7_ok 226 h7_bad 0 found_flag_errors 0
