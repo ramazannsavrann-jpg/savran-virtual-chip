@@ -1,0 +1,147 @@
+stub cells: []
+GATE_SIM rps4: outputs=316 ok=316 bad=0 genesis_nonce_seen=True found_flag_errors=0 compile=24s run=1023s vcd=530MB
+Unable to find image 'openroad/orfs@sha256:b7be8a1b7be792eface91b4df4a737bee93ec15136a77a03ed0bdf1416905510' locally
+docker.io/openroad/orfs@sha256:b7be8a1b7be792eface91b4df4a737bee93ec15136a77a03ed0bdf1416905510: Pulling from openroad/orfs
+517b871c26ea: Pulling fs layer
+c528550f3132: Pulling fs layer
+96aae9022e0e: Pulling fs layer
+5f4f1d68814e: Pulling fs layer
+48af2f2e4c86: Pulling fs layer
+fccaf0cacecf: Pulling fs layer
+15de8c8c3d5e: Pulling fs layer
+776fe2b23c32: Pulling fs layer
+947f038c10fe: Pulling fs layer
+bacb729f1a8e: Pulling fs layer
+795fda0f98d1: Pulling fs layer
+935139054583: Pulling fs layer
+de9b312243d3: Pulling fs layer
+8551306a659f: Pulling fs layer
+d386dd878c7e: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+17f547431235: Pulling fs layer
+a1b20c1a6bb4: Pulling fs layer
+ef3c56f8be21: Pulling fs layer
+0a8419c001c5: Pulling fs layer
+76d4fee4299b: Pulling fs layer
+ffb843638283: Pulling fs layer
+495137f781e1: Pulling fs layer
+3f94dfac2eb1: Pulling fs layer
+711c759aef93: Pulling fs layer
+94f357c961b9: Pulling fs layer
+2fb442c3b67f: Pulling fs layer
+4f4fb700ef54: Already exists
+776fe2b23c32: Download complete
+bacb729f1a8e: Download complete
+711c759aef93: Download complete
+ef3c56f8be21: Download complete
+c528550f3132: Download complete
+0a8419c001c5: Download complete
+15de8c8c3d5e: Download complete
+3f94dfac2eb1: Download complete
+96aae9022e0e: Download complete
+17f547431235: Download complete
+5f4f1d68814e: Download complete
+48af2f2e4c86: Download complete
+ffb843638283: Download complete
+495137f781e1: Download complete
+de9b312243d3: Download complete
+a1b20c1a6bb4: Download complete
+fccaf0cacecf: Download complete
+795fda0f98d1: Download complete
+947f038c10fe: Download complete
+8551306a659f: Download complete
+cda07b45693a: Download complete
+44136fa355b3: Already exists
+94f357c961b9: Download complete
+517b871c26ea: Download complete
+76d4fee4299b: Download complete
+2fb442c3b67f: Download complete
+517b871c26ea: Pull complete
+96aae9022e0e: Pull complete
+5f4f1d68814e: Pull complete
+0a8419c001c5: Pull complete
+ffb843638283: Pull complete
+fccaf0cacecf: Pull complete
+776fe2b23c32: Pull complete
+bacb729f1a8e: Pull complete
+495137f781e1: Pull complete
+d386dd878c7e: Download complete
+935139054583: Download complete
+935139054583: Pull complete
+4f4fb700ef54: Pull complete
+711c759aef93: Pull complete
+48af2f2e4c86: Pull complete
+a1b20c1a6bb4: Pull complete
+8551306a659f: Pull complete
+15de8c8c3d5e: Pull complete
+de9b312243d3: Pull complete
+795fda0f98d1: Pull complete
+947f038c10fe: Pull complete
+17f547431235: Pull complete
+d386dd878c7e: Pull complete
+ef3c56f8be21: Pull complete
+3f94dfac2eb1: Pull complete
+94f357c961b9: Pull complete
+76d4fee4299b: Pull complete
+c528550f3132: Pull complete
+2fb442c3b67f: Pull complete
+Digest: sha256:b7be8a1b7be792eface91b4df4a737bee93ec15136a77a03ed0bdf1416905510
+Status: Downloaded newer image for openroad/orfs@sha256:b7be8a1b7be792eface91b4df4a737bee93ec15136a77a03ed0bdf1416905510
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+Annotated 600295 pin activities.
+RESULT_TRACED
+vcd         600295
+unannotated     0
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             2.08e-01   3.36e-02   1.71e-07   2.41e-01  44.3%
+Combinational          1.47e-01   1.57e-01   4.40e-07   3.04e-01  55.7%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.55e-01   1.90e-01   6.11e-07   5.45e-01 100.0%
+                          65.1%      34.9%       0.0%
+RESULT_VECTORLESS_GLOBAL 0.1
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.74e-01   7.12e-03   1.72e-07   1.82e-01  73.6%
+Combinational          3.14e-02   3.37e-02   4.29e-07   6.51e-02  26.4%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.06e-01   4.08e-02   6.00e-07   2.47e-01 100.0%
+                          83.5%      16.5%       0.0%
+RESULT_VECTORLESS_GLOBAL 0.25
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.88e-01   1.78e-02   1.72e-07   2.06e-01  55.8%
+Combinational          7.85e-02   8.42e-02   4.29e-07   1.63e-01  44.2%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.66e-01   1.02e-01   6.00e-07   3.68e-01 100.0%
+                          72.3%      27.7%       0.0%
+RESULT_VECTORLESS_GLOBAL 0.5
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             2.10e-01   3.56e-02   1.72e-07   2.46e-01  43.0%
+Combinational          1.57e-01   1.68e-01   4.29e-07   3.25e-01  57.0%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.67e-01   2.04e-01   6.00e-07   5.71e-01 100.0%
+                          64.3%      35.7%       0.0%
+signals=848752 cycles=150 mean_activity=0.428 median=0.460 share_zero=0.029 share_ge_0.4=0.693
