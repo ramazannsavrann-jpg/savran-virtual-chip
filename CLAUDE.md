@@ -44,7 +44,19 @@ same workload, same correctness conditions, reproducible scripts. Unmeasured = "
 - `sha256-virtual-asic/` golden model, RTL, tests for the first experiment
 - `docs/` decisions, research, audits
 - `.claude/agents`, `.claude/skills` agent team and skills
-- `.github/workflows` CI (every workflow has `push` and `workflow_dispatch` triggers)
+- `.github/workflows` CI (every workflow has `push` and `workflow_dispatch` triggers; heavy jobs never run on push, see Compute rules)
+
+## Compute rules (founder rule, 2026-11-28, every chat/account)
+GitHub Actions minutes are limited (2,000/month, private repo). So:
+- **GitHub Actions:** only the light `python` tests run on push. Never add heavy steps to CI.
+  The `rtl` job runs only by manual `workflow_dispatch`, and only when truly needed.
+- **Claude's own workspace (free):** light RTL work — verilator lint, RTL/pipe/miner tests,
+  iverilog tests, small Yosys runs. Run these locally before pushing.
+- **Hetzner (heavy work):** sky130/ASAP7 synthesis sweeps, OpenROAD place-and-route, STA,
+  traced power, large design-space sweeps, anything needing lots of RAM/CPU or long runtime.
+  Before opening a server: check which servers are running and ask the founder first.
+  Delete the server when the job is done.
+- Do not create new workflows that run heavy jobs on GitHub.
 
 ## Owner
 The founder works from an Android phone. Claude runs the work, merges PRs itself, and
