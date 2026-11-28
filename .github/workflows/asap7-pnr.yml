@@ -1,0 +1,44 @@
+# ASAP7-2: full OpenROAD PNR of an asap7 design on a GitHub-hosted runner (16 GB RAM, 4 CPU).
+# Runs on push to branch asap7-route only (so normal pushes do not start a multi-hour job), or manually.
+name: asap7-pnr
+on:
+  push:
+    branches: [asap7-route]
+  workflow_dispatch:
+    inputs:
+      designs:
+        description: "space-separated eda/asap7 configs"
+        default: "miner_rps2"
+jobs:
+  pnr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /; free -g; nproc
+      - name: Run ORFS (asap7, TC corner)
+        run: |
+          mkdir -p $HOME/work
+          IMG=openroad/orfs@sha256:b7be8a1b7be792eface91b4df4a737bee93ec15136a77a03ed0bdf1416905510
+          docker pull -q $IMG
+          D="${{ github.event.inputs.designs }}"; [ -z "$D" ] && D="$(cat eda/asap7/ci_designs.txt)"
+          docker run --rm -e CORNER=TC -v $PWD:/work/repo:ro -v $HOME/work:/work $IMG bash /work/repo/eda/asap7/run.sh $D
+          cat $HOME/work/status.txt
+      - name: Collect reports
+        if: always()
+        run: |
+          mkdir -p out
+          cp $HOME/work/status.txt $HOME/work/*.log out/ 2>/dev/null || true
+          for r in $HOME/work/run_*; do [ -d "$r" ] || continue; n=$(basename $r); mkdir -p out/$n
+            cp -r $r/reports/asap7/*/base/* out/$n/ 2>/dev/null || true
+            cp $r/logs/asap7/*/base/6_report.log $r/logs/asap7/*/base/5_2_route.log out/$n/ 2>/dev/null || true
+            for f in 6_final.v 6_final.spef 6_final.sdc; do ls $r/results/asap7/*/base/$f >/dev/null 2>&1 && gzip -c $r/results/asap7/*/base/$f > out/$n/$f.gz; done
+          done
+          du -sh out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asap7-pnr-reports
+          path: out
+          retention-days: 30
