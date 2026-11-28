@@ -1,0 +1,27 @@
+[tasks]
+prove
+cover
+mut
+
+[options]
+prove: mode prove
+prove: depth 1
+cover: mode cover
+cover: depth 1
+mut: mode prove
+mut: depth 1
+mut: vcd off
+
+[engines]
+prove: abc pdr
+cover: smtbmc z3
+mut: abc pdr
+
+[script]
+read -formal sha256d_miner.sv
+read -formal er1_tail.sv
+prep -top er1_tail
+
+[files]
+../../sha256-virtual-asic/rtl/sha256d_miner.sv
+er1_tail.sv

@@ -67,13 +67,14 @@ Doğru teknik yol (pozitif ve dürüst):
 - Midstate ile nonce başına 2 sıkıştırma. İlk 3 round (W0–W2) önceden hesaplanır → **61 round** yeniden hesaplanır.
   W16 ve W17 de nonce'tan bağımsızdır (mesaj kelimesi tasarrufu; round sayısını 59'a düşürmez).
 - Erken eleme: yalnız hedef < 2^224 iken; `e60 + 0x5BE0CD19 != 0` ise reddet; geçenler tam 256-bit `hash <= target` kontrolünden geçer.
-  Yalnız son 3 round atlanır (~%2). Durum: referans modelde kanıtlı ve testli; RTL + formal kanıt bekliyor. (ADR-007)
+  Yalnız son 3 round atlanır (3/128 ≈ %2,3, analitik). Durum: RTL'de var (v1/AB/JC), FORMAL KANITLANDI 2026-11-28 (EXP-ER1, formal/er1/run.sh, yerel; araçlar: yosys 0.33 + sby yosys-0.33 etiketi + z3). Açık: nonce ön hesap terimleri (W16, W17, w18, hkw3) eşdeğerliği; miner_da kapsam dışı. (ADR-007)
 - "1,86" sabiti DOĞRULANDI: Courtois/Grajek/Naik arXiv:1310.7935 (özet: maliyet en fazla 1,86 olarak tahmin edilen bir sabite bağlı). Agentic Architect / HORIZON / EvolVE DOĞRULANDI (2026-11-28, Perplexity + Claude arama, arXiv sayfaları): arXiv:2604.25083 (Kypriotis/Blasberg/Moiras/Skarlatos, mimari DSE ajanı), arXiv:2606.28279 (HORIZON, NVIDIA: Yu/Deng/Pinckney/Khailany, RTL'yi git worktree'de evrimleştiren ajan), arXiv:2601.18067 (EvolVE, Hsin ve ark., LLM Verilog evrimsel arama; MCTS doğruluk, Idea-Guided Refinement optimizasyon için güçlü). Bizim motor için öncül çalışma; 'ilk' iddiası yapılmaz. Kaynak listesi: docs/research/2026-11-27-prior-art-and-pnr-infra.md
 
 ## 5. Yapılanlar
 
 | Tarih | İş | Sonuç |
 | --- | --- | --- |
+| 2026-11-28 | EXP-ER1 erken eleme formal kanıtı (ADR-007) | SymbiYosys: valid_share → !rejected, tüm girdiler, FIPS referanslı; 6 mutant yakalandı; denetçi ONAYLADI. RTL zaten vardı, değişmedi |
 | 2026-11-27 | Araştırma raporu (Claude Docs: "SAVRAN VIRTUAL CHIP — Ar-Ge Araştırma Raporu ve Mimari Plan") | https://claude.ai/artifact/4rXcqXUg44qFCwhGrp11dY |
 | 2026-11-27 | Özel repo `ramazannsavrann-jpg/savran-virtual-chip`, CI (push + workflow_dispatch) | CI yeşil |
 | 2026-11-27 | SHA-256/SHA-256d referans modeli (`sha256-virtual-asic/golden/`) | Genesis blok hash'i doğru; 9 test |
