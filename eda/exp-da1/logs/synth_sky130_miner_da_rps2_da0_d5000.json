@@ -1,0 +1,23 @@
+[
+  {
+    "design": "sha256d_miner_da",
+    "params": {
+      "DA": 0,
+      "RPS": "2"
+    },
+    "pdk": "sky130_fd_sc_hd",
+    "corner": "tt_025C_1v80",
+    "cells": 197179,
+    "ff_cells": 39747,
+    "area_um2": 2022513.500801,
+    "logic_delay_ps": 8501.77,
+    "fmax_est_mhz": 117.62256565397558,
+    "cycles_per_compression_SIM": null,
+    "compressions_per_s_est": null,
+    "compressions_per_s_per_mm2_est": null,
+    "abc_timing_returncode": 0,
+    "abc_timing_stderr_tail": "",
+    "hashes_per_s_est": 117622565.65397559,
+    "label": "SYNTH:sky130"
+  }
+]

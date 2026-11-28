@@ -28,7 +28,8 @@ DESIGNS = {"core": (RTL, "sha256_core", "UNROLL"), "pipe": (RTL_PIPE, "sha256_pi
            "miner": (os.path.join(ROOT, "rtl", "sha256d_miner.sv"), "sha256d_miner", "RPS"),
            "ha_wchain": (os.path.join(ROOT, "rtl", "ablation", "ha_wchain.sv"), "ha_wchain", "RPS"),
            "miner_ab": (os.path.join(ROOT, "rtl", "sha256d_miner.sv") + " " + os.path.join(ROOT, "rtl", "sha256d_miner_ab.sv"),
-                        "sha256d_miner_ab", "N")}
+                        "sha256d_miner_ab", "N"),
+           "miner_da": (os.path.join(ROOT, "rtl", "sha256d_miner_da.sv"), "sha256d_miner_da", "DA")}
 CORNER = "tt_025C_1v80"
 LIB_URL = ("https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/master/"
            f"flow/platforms/sky130hd/lib/sky130_fd_sc_hd__{CORNER}.lib")
@@ -88,7 +89,7 @@ def synth(unroll: int, lib: str, target_ps: int, design: str = "core", extra: di
     delays = [float(d) for d in re.findall(r"Delay =\s*([\d.]+)\s*ps", clean)]
     delay_ps = delays[-1] if delays else None
     # measured in SIM: core = one load cycle + 64/UNROLL round cycles; pipe = 1 per cycle (throughput)
-    cycles = 1 if design.startswith("pipe") else 64 // unroll + 1
+    cycles = 1 if design.startswith("pipe") else (64 // unroll + 1 if unroll else 1)
     miner = design.startswith("miner")  # miners: one nonce per clock per lane; core formula does not apply
     fmax_mhz = 1e6 / delay_ps if delay_ps else None
     hps = fmax_mhz * 1e6 / cycles if fmax_mhz else None  # compressions per second, one core

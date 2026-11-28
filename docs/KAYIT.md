@@ -13,4 +13,4 @@ Biçim: `kod | sohbet | durum | başlangıç | not`
 | ARGE-M2 izli güç akışı (VCD) SYNTH | tartışma-masası sohbeti | bitti | 2026-11-28 | docs/benchmarks/2026-11-28-arge-m2-traced-power.md |
 | ARGE-M3 izli güç PNR (RPS=2 eşit sıkılık) | tartışma-masası sohbeti | sırada | 2026-11-28 | bulut; EXP-AB1 PNR ile aynı sunucuda yapılabilir |
 | ASAP7-1 7 nm sanal düğüm akışı | asap7 sohbeti | devam | 2026-11-28 | yalnız yeni klasör eda/asap7/ + docs; sky130 dosyalarına ve sıradaki işlere dokunmaz |
-| EXP-DA1 Intel tur yeniden zamanlama (US10755242) | EXP-DA1 sohbeti | devam | 2026-11-28 | yalnız rtl/sha256d_miner_da.sv, eda/exp-da1/, test seçeneği --design da; diğer işlere dokunmaz |
+| EXP-DA1 Intel tur yeniden zamanlama (US10755242) | EXP-DA1 sohbeti | bitti (tutulmadı, sınırda) | 2026-11-28 | yalnız rtl/sha256d_miner_da.sv, eda/exp-da1/, test seçeneği --design da; diğer işlere dokunmaz |

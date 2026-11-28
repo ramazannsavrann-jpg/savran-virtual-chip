@@ -1,0 +1,13 @@
+read_verilog -sv sha256-virtual-asic/rtl/sha256d_miner_da.sv
+chparam -set DA 1 -set RPS 2 sha256d_miner_da
+synth -top sha256d_miner_da -flatten
+dfflibmap -liberty /root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib -D 5000
+opt_clean
+setundef -zero
+hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+splitnets -ports
+opt_clean
+rename -top sha256d_miner
+write_verilog -noattr -noexpr eda/exp-da1/sta/net_da1.v
+tee -o eda/exp-da1/sta/stat_da1.txt stat -liberty /root/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib
