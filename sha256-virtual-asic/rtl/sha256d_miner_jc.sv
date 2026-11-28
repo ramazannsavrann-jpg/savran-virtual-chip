@@ -16,6 +16,8 @@
 //           h flip-flops are already dead in sha256d_miner at every boundary except the last one)
 //   hkw  :  (= h_{n} + K[3+n] + W[3+n], computed in sha256_rounds_m from g before the shift)
 //           n=1: G + K4 + 0x80000000 | n=2: F + K5 + 0 | n=3: E + K6 + 0 | n=0 depends on W3 (nonce): kept
+//           Parameter HKFIX=0 (EXP-JC1b) disables this override and keeps the 96 hkw FFs (no port adder in front
+//           of the round logic); expected FF savings at RPS=1 are then 1,440 instead of 1,536.
 //   W    :  window holds W[3+n]..W[18+n] (W[3+n] at [511:480]); W16 sits at bits [95+32n:64+32n] while n<=13,
 //           W17 at [63+32n:32+32n] while n<=14 (W16 at the top word for n=13 is still read by that round's
 //           wnew = W[t-16] + ..., so it is overridden too). W19..W21 depend on W3/W18 (nonce). W4..W15 are literals already.
@@ -24,7 +26,8 @@
 `default_nettype none
 
 module sha256d_miner_jc #(
-    parameter integer RPS = 1  // rounds per pipeline stage (EXP-0011)
+    parameter integer RPS   = 1, // rounds per pipeline stage (EXP-0011)
+    parameter integer HKFIX = 1  // 1 = EXP-JC1 (hkw override for n=1..3), 0 = EXP-JC1b (registered hkw kept)
 ) (
     input  wire         clk,
     input  wire         rst_n,
@@ -122,7 +125,8 @@ module sha256d_miner_jc #(
             always @(posedge clk) begin st_q <= nst; w_q <= nw; hk_q <= nhk; end
             assign ast[s + 1] = st_fix(st_q, st3, NB);
             assign aw[s + 1]  = w_fix(w_q, w16, w17, NB);
-            assign ahk[s + 1] = hk_fix(hk_q, st3[127:32], NB);
+            // HKFIX is a constant: the unused branch is removed at elaboration (HKFIX=0 keeps hk_q, i.e. the hkw FFs).
+            assign ahk[s + 1] = (HKFIX != 0) ? hk_fix(hk_q, st3[127:32], NB) : hk_q;
         end
     endgenerate
 

@@ -41,7 +41,7 @@ jobs:
       - run: python3 sha256-virtual-asic/tests/run_miner_tests.py
       - run: python3 sha256-virtual-asic/tests/run_miner_tests.py --rps 2
       - run: python3 sha256-virtual-asic/tests/run_miner_tests.py --rps 4
-      - run: python3 sha256-virtual-asic/tests/run_miner_jc_tests.py
+      - run: python3 sha256-virtual-asic/tests/run_miner_jc_tests.py --hkfix 0,1
       - run: python3 sha256-virtual-asic/tests/run_miner_ab_tests.py --n 4 --rps 1
       - run: python3 sha256-virtual-asic/tests/run_miner_ab_tests.py --n 2 --rps 2
       - run: verilator --lint-only -Wno-fatal --top-module sha256d_miner_da sha256-virtual-asic/rtl/sha256d_miner_da.sv

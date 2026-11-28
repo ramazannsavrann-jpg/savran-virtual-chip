@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 19:30 (Türkiye).
+Son güncelleme: 2026-11-29 04:00 (Türkiye, gece Ar-Ge döngüsü).
 
 > **DEPO GEÇİCİ OLARAK AÇIK (public), 2026-11-28 23:35 (kurucu kararı).** Sebep: GitHub Actions dakikası doldu; açık depoda testler ücretsiz.
 > **1 ARALIK 2026'DA TEKRAR GİZLİ (private) YAPILACAK** — hangi hesap/sohbet olursa olsun kurucuya hatırlat:
@@ -142,10 +142,14 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
      GECE DÖNGÜSÜ 2026-11-28: EXP-JC1 yapıldı (rtl/sha256d_miner_jc.sv, docs/benchmarks/2026-11-28-exp-jc1-job-constant-ffs.md,
        eda/exp-jc1/, denetim docs/audits/2026-11-28-EXP-JC1.md). FUNCTIONAL RPS 1–4; RPS=1: FF -%1,95, alan -%1,32 (SYNTH:sky130),
        AMA ABC buffer'sız gecikme +%11,3 (4.850 vs 4.359 ps, SYNTH:sky130 ABC map) → mevcut hali RED (hash/s/mm² ≈ -%9).
-     GECE DÖNGÜSÜNÜN SIRADAKİ İŞİ (kısa, önce bu): EXP-JC1b = jc'den yalnız hk_fix override'ını kaldır (96 hkw FF'i geri gelir,
-       1.440 FF tasarrufu kalır; hipotez: yavaşlık port→32-bit toplayıcı→tur mantığı yolundan). Testler: run_miner_jc_tests.py.
-       Ölçüm: aynı buffer'sız ABC komutu (`strash; map -D 5000; print_stats`), base ile. Gecikme eşitse aday, değilse RED.
-       ABC `buffer` jc BLIF'inde "node has no fanout" hatası veriyor (-noalias da çözmedi). Sonra: EXP-AB1 ablasyonu.
+     GECE DÖNGÜSÜ 2026-11-29: EXP-JC1b yapıldı (HKFIX=0 parametresi rtl/sha256d_miner_jc.sv, docs/benchmarks/2026-11-29-exp-jc1b-no-hkfix.md,
+       eda/exp-jc1b/, denetim docs/audits/2026-11-29-EXP-JC1b.md). FUNCTIONAL (8/8, HKFIX 0/1 × RPS 1–4). SYNTH:sky130 ön-buffer ABC:
+       gecikme base ile BİREBİR eşit (4.358,62 ps; hipotez doğrulandı: JC1 yavaşlığı yalnız hk_fix'ten), FF -1.440 (-%1,83), alan -%1,02,
+       hash/s/mm² +%1,03 (türetilmiş). Denetçi: marj ABC gürültüsünden küçük → ADAY (tutulmadı). Tutmak için: tamponlu zamanlama (PNR:sky130)
+       + SymbiYosys eşdeğerlik. Küçük kazanç; büyük kaldıraçlar RPS / AsicBoost / latch.
+     GECE DÖNGÜSÜNÜN SIRADAKİ İŞİ: EXP-LAT1 HAZIRLIK (bulutsuz): madde 3'teki iki ölçütlü kabul sözleşmesini yaz ve 4 aşamalı dilimde
+       (eda/pnr dilim config'leri gibi) latch tabanlı pipeline RTL'i + altın model testi; sky130 sentez + ARGE-M2 izli güçle dilim kıyası
+       (enerji/hash ve hash/s/mm², etiket SYNTH:sky130). Alternatif kısa iş (LAT1 bir gecede sığmazsa): JC1b için SymbiYosys eşdeğerlik ispatı.
      1. EXP-AB1 AsicBoost (arXiv:1604.00575, BIP 310): hash-1 W zinciri N versiyonla paylaşılır; hesap N=4 → %18,75. Önce ablasyon: W zincirinin alan payını ölç. Kabul: N=4'te ≥ +%10 hash/s/mm².
         ADIM 1 BİTTİ (2026-11-28, docs/benchmarks/2026-11-28-exp-ab1-wchain-ablation.md, SYNTH:sky130, denetlendi):
         W zinciri payı RPS=1 %22,1, RPS=2 %18,6 → tahmini N=4 kazancı +%19,9 / +%16,2 (hesaplanmış). Kabulü geçiyor (gerekli, yeterli değil).
@@ -174,7 +178,7 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
         Bizde RPS=2'den sonra PNR'de kombinasyonel güç en büyük pay (%43), FF+saat payı küçüldü → latch kazancı daha az beklenir.
         Bu yüzden LAT1 kabulü İKİ ölçütle: pJ/hash ≥ -%15 VE hash/s/mm² kaybı aynı enerji kazancını veren RPS/AsicBoost seçeneğinden
         kötü olmamalı; verim kaybı (-%33) mm² başına hızdan düşülerek raporlanır. Önce ölçüm sözleşmesi + izli güç (ARGE-M1/M2), sonra LAT1.
-     4. EXP-JC1 denendi 2026-11-28: RED (gecikme +%11,3); JC1b (hk_fix'siz) bekliyor. Ca/Ce ön hesap kısmı yapılmadı.
+     4. EXP-JC1 denendi 2026-11-28: RED (gecikme +%11,3); JC1b 2026-11-29: gecikme eşit, alan -%1,02 → ADAY (tamponlu zamanlama + formal bekliyor). Ca/Ce ön hesap kısmı yapılmadı.
      5. Mesaj çizelgesi toplamasını 3 tura yay (yalnız kritik yol oraya kayarsa).
      Not: sky130 standart kütüphanesi düşük voltajı (<1,28 V) modellemiyor; Intel tarzı düşük voltaj kazancı ölçülemez.
      Not: Bonanza Mine 137 GH/s / 258 motor < 1 hash/saat — makale okunmadan referans alma.
