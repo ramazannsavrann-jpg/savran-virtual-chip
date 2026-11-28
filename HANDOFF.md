@@ -183,6 +183,7 @@ Nasıl: `ai-saasavran` reposu, `tartisma` dalı, `tartisma/konu.md` ilk satır `
 Push edince GitHub Actions çalışır (~3 dk); sonuç aynı dalda `tartisma/sonuc/`. Tartışma başına 0,15 $, günlük 0,50 $ tavan (kodda).
 Gizlilik: dış AI'lara RTL/SVIR/kod/ajan talimatı GÖNDERİLMEZ; yalnız özet ve ölçüm rakamları.
 Dış AI önerileri doğrulanmadan uygulanmaz (bölüm 4'teki gibi kaynak kontrolü; denetçi onayı).
+İŞ KAYDI: işe başlamadan docs/KAYIT.md satırı yaz (çakışma önleme).
 Masa #1 (2026-11-28, docs/research/2026-11-28-arge-masasi-1.md): SIRAYA EKLENDİ → (i) ölçüm sözleşmesi ADR'si, (ii) PNR gücünü
 varsayılan aktivite yerine simülasyon iziyle (VCD/SAIF) ölç — RPS=2 eşit sıkılık PNR'si bununla yapılsın, (iii) sonra RPS=3/4 PNR,
 AsicBoost N=4 PNR. Latch/US10755242 beklemede (kaynak/akış fizibilitesi önce).

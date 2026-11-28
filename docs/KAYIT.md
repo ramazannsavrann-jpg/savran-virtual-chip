@@ -1,0 +1,13 @@
+# İş kaydı (çakışma önleme)
+
+Birden fazla sohbet/hesap ve gece döngüsü aynı repoda çalışıyor. Bir işe başlamadan ÖNCE buraya tek satır yaz,
+bitince durumunu güncelle. Satırı "devam" olan bir işi başka sohbet almaz. (Kurucu kuralı, 2026-11-28.)
+
+Biçim: `kod | sohbet | durum | başlangıç | not`
+
+| Kod | Sohbet | Durum | Başlangıç | Not |
+|---|---|---|---|---|
+| EXP-JC1b | gece döngüsü / ana çip sohbeti | sırada | 2026-11-28 | HANDOFF 7. bölüm |
+| EXP-AB1 PNR | ana çip sohbeti | sırada | 2026-11-28 | RPS=2 N=4 PNR + güç |
+| ARGE-M1 ölçüm sözleşmesi (ADR-009) | tartışma-masası sohbeti | devam | 2026-11-28 | Ar-Ge masası #1 kararı |
+| ARGE-M2 izli güç akışı (VCD/SAIF) | tartışma-masası sohbeti | devam | 2026-11-28 | varsayılan aktivite yerine gerçek nonce taraması izi; önce SYNTH netlist, sonra PNR |
