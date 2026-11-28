@@ -12,3 +12,4 @@ Biçim: `kod | sohbet | durum | başlangıç | not`
 | ARGE-M1 ölçüm sözleşmesi (ADR-009) | tartışma-masası sohbeti | devam | 2026-11-28 | Ar-Ge masası #1 kararı |
 | ARGE-M2 izli güç akışı (VCD/SAIF) | tartışma-masası sohbeti | devam | 2026-11-28 | varsayılan aktivite yerine gerçek nonce taraması izi; önce SYNTH netlist, sonra PNR |
 | ASAP7-1 7 nm sanal düğüm akışı | asap7 sohbeti | devam | 2026-11-28 | yalnız yeni klasör eda/asap7/ + docs; sky130 dosyalarına ve sıradaki işlere dokunmaz |
+| EXP-DA1 Intel tur yeniden zamanlama (US10755242) | EXP-DA1 sohbeti | devam | 2026-11-28 | yalnız rtl/sha256d_miner_da.sv, eda/exp-da1/, test seçeneği --design da; diğer işlere dokunmaz |
