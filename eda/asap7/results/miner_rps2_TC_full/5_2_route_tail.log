@@ -1,0 +1,40 @@
+Total wire length on LAYER M7 = 13572 um.
+Total wire length on LAYER M8 = 0 um.
+Total wire length on LAYER M9 = 0 um.
+Total wire length on LAYER Pad = 0 um.
+Total number of vias = 2338337.
+Up-via summary (total 2338337):
+
+------------------
+ Active          0
+     M1     749074
+     M2    1364492
+     M3     184076
+     M4      23501
+     M5       9645
+     M6       7549
+     M7          0
+     M8          0
+     M9          0
+------------------
+       2338337
+
+
+[INFO DRT-0267] cpu time = 02:44:59, elapsed time = 00:13:38, memory = 15217.30 (MB), peak = 20123.20 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 950.26s
+Took 951 seconds: detailed_route -output_drc /work/run_miner_rps2_TC/reports/asap7/sha256d_miner_rps2_asap7/base/5_route_drc.rpt -output_maze /work/run_miner_rps2_TC/results/asap7/sha256d_miner_rps2_asap7/base/maze.log -droute_end_iter 64 -verbose 1 -drc_report_iter_step 5
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Design area 35409 um^2 27% utilization.
+write_sdc -no_timestamp /work/run_miner_rps2_TC/results/asap7/sha256d_miner_rps2_asap7/base/5_2_route.sdc
+write_db /work/run_miner_rps2_TC/results/asap7/sha256d_miner_rps2_asap7/base/5_2_route.odb
+Elapsed time: 16:32.38[h:]min:sec. CPU time: user 11702.99 sys 73.51 (1186%). Peak memory: 20606152KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_2_route              .odb        992    11776    11.87    20123 da33e05977
+5_2_route              .sdc                                       8d4f3d8d2f

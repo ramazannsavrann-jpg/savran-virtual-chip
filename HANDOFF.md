@@ -242,4 +242,6 @@ Denetim raporları `docs/audits/`, deney sonuçları `docs/benchmarks/`, kararla
 - Dilimler (PNR:asap7 TC, denetlendi): `docs/benchmarks/2026-11-28-asap7-slices.md`. pc turunun kazancı 7 nm'de sıfırdan ayırt edilemiyor (+%1,5).
 - Madenci RPS=2 (PNR:asap7 TC, global route sonrası, denetlendi): `docs/benchmarks/2026-11-28-asap7-miner-rps2.md`.
   496,7 MHz, 0,0354 mm², 0,224 nJ/hash (≈224 J/TH, yalnız çekirdek), sky130'a göre ×457 yoğunluk, ÷35 enerji (aynı aşamada).
-- SIRADAKİ: madenci ayrıntılı kablolama Hetzner'de (aynı config); sonra RPS=1 ve AsicBoost N=4 asap7'de (hipotez: FF/iş azaltan fikirler 7 nm'de değerini korur).
+- TAM PNR BİTTİ (ASAP7-1b, Hetzner cpx62 47 dk, 0 DRC/0 anten): 498,96 MHz, 0,0354 mm², 0,220 nJ/hash (≈220 J/TH, PNR:asap7 TC).
+  Ayrıntılı kablolama ≈19,7 GiB RAM istiyor → GitHub Actions (7,5 GB'de öldü, ASAP7-2) değil Hetzner cpx62 kullan.
+- SIRADAKİ: RPS=1 ve AsicBoost N=4 asap7'de (hipotez: FF/iş azaltan fikirler 7 nm'de değerini korur).
