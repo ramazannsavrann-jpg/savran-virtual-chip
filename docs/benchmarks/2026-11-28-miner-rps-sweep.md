@@ -1,5 +1,8 @@
 # EXP-0011 — Miner Core rounds-per-stage (RPS) sweep: flip-flops vs energy vs density
 
+> **Superseded energy figures (2026-11-28):** the vectorless-0.25 energy savings below (-40 / -53 / -60 %) are optimistic.
+> Traced activity gives -31 / -43 / -50 % (ARGE-M2, ARGE-M4: `2026-11-28-arge-m2-traced-power.md`, `2026-11-28-arge-m4-rps34-traced-power.md`).
+
 Label: **SYNTH:sky130** (sky130_fd_sc_hd tt_025C_1v80, Yosys 0.33 + ABC `-D 5000`; power: OpenSTA vectorless,
 no wires, ideal clock). Correctness: RPS=1,2,3,4 **FUNCTIONAL** (`tests/run_miner_tests.py --rps N`: random jobs,
 genesis nonce, start=winning nonce, II=1 + wrap, job protocol). RPS=4 simulated 2026-11-28: 1,830 outputs, 0 mismatches,

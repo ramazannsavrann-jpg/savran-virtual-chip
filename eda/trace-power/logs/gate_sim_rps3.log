@@ -1,0 +1,2 @@
+GATE_SIM rps3: outputs=306 ok=306 bad=0 genesis_nonce_seen=True found_flag_errors=0 compile=23s run=722s vcd=537MB
+signals=903154 cycles=150 mean_activity=0.427 median=0.460 share_zero=0.038 share_ge_0.4=0.700
