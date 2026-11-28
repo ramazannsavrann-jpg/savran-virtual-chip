@@ -23,3 +23,10 @@ slice-PNR and not directly comparable until the iterative core gets its own PNR 
 ChatGPT: 8–16 vCPU / 32 GB suggested (Hetzner CX53 16 vCPU/32 GB ~EUR 0.047/h). Perplexity: 16 vCPU / 64 GB for
 placement, 32 vCPU / 128 GB for full flow. Prices NOT verified by Claude; check before any purchase.
 This 2-vCPU container: 4-stage slice PNR ~15 min; 16-stage slice > 1 h.
+
+## Update 2026-11-28 — AI hardware-design agents verified (prior art for the Discovery Engine)
+Found via Perplexity, titles and IDs re-checked by Claude web search on arxiv.org:
+- Agentic Architect: An Agentic AI Framework for Architecture Design Exploration and Optimization — Kypriotis, Blasberg, Moiras, Skarlatos. https://arxiv.org/abs/2604.25083 (LLM code evolution + cycle-accurate simulation + cost models; CPU microarchitecture DSE).
+- HORIZON — "Agentic Hardware Design as Repository-Level Code Evolution" — Yu, Deng, Pinckney, Khailany (NVIDIA). https://arxiv.org/abs/2606.28279 (evolves RTL, testbenches and verification files in a git worktree with an executable acceptance gate).
+- EvolVE: Evolutionary Search for LLM-based Verilog Generation and Optimization — Hsin, Deng, Hsieh, Huang, Hung. https://arxiv.org/abs/2601.18067 (MCTS best for functional correctness, Idea-Guided Refinement best for optimisation).
+Consequence: SAVRAN's agent loop (propose → RTL → independent verification → synth/PNR → design memory) has close prior art. No "first" claim; possible differentiation only through measured results on a fixed workload (SHA-256d, same PDK). Papers not yet read in full.
