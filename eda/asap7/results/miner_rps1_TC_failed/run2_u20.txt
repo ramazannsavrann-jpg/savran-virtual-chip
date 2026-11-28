@@ -1,0 +1,5 @@
+/home/claude/r1b/run_miner_rps1_TC/reports/asap7/sha256d_miner_rps1_asap7/base/4_cts_final.rpt:core_clock period_min = 1205.24 fmax = 829.71
+/home/claude/r1b/run_miner_rps1_TC.log:[ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+/home/claude/r1b/run_miner_rps1_TC.log:GRT-0116
+[INFO PPL-0001] Number of available slots 20176
+[INFO PPL-0002] Number of I/O             741
