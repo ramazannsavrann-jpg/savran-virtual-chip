@@ -46,7 +46,7 @@ def main() -> int:
     # Physical-only cells in a PNR netlist (tap, fill) have no liberty function: give them empty modules.
     import re
     defined = set(re.findall(r"^module (\S+?)\(", open(os.path.join(HERE, "out", "cells_sim.v")).read(), re.M))
-    used = set(re.findall(r"^\s*(sky130_fd_sc_hd__\w+)\s", open(a.net).read(), re.M))
+    used = set(re.findall(r"^\s*(sky130_\w+)\s", open(a.net).read(), re.M))
     stubs = os.path.join(work, "stubs.v")
     with open(stubs, "w") as fh:
         for c in sorted(used - defined):

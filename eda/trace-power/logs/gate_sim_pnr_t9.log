@@ -1,0 +1,3 @@
+stub cells: []
+GATE_SIM pnr_t9: outputs=286 ok=286 bad=0 genesis_nonce_seen=True found_flag_errors=0 compile=30s run=841s vcd=618MB
+exit 0
