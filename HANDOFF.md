@@ -234,3 +234,11 @@ Denetim raporları `docs/audits/`, deney sonuçları `docs/benchmarks/`, kararla
 - sky130: `python3 sha256-virtual-asic/synth/run_synth_sky130.py --unroll 1,2,4,8,16` (kütüphane otomatik iner; ABC'de `upsize/dnsize` bellek tüketip öldürülüyor, `buffer` yeterli)
 - Yosys 0.33 unpacked localparam dizilerini okumaz; RTL'de `case` fonksiyonu kullan.
 - cocotb 2.x, Verilator ≥ 5.036 ister; bu yüzden vektör dosyası + `verilator --binary` akışı kullanılıyor.
+- asap7 (7 nm, öngörücü, üretilemez): `docker run --rm -e CORNER=TC -v <repo>:/work/repo:ro -v <iş>:/work openroad/orfs:latest bash /work/repo/eda/asap7/run.sh slice_pc slice_base miner_rps2`
+  (CORNER=TC adil kıyas; ORFS varsayılanı BC=FF). Madenci ayrıntılı kablolama ≥16 GB RAM ister (8 GB'de OOM).
+
+## 11. ASAP7-1 (2026-11-28, asap7 sohbeti) — 7 nm sanal düğüm
+- Dilimler (PNR:asap7 TC, denetlendi): `docs/benchmarks/2026-11-28-asap7-slices.md`. pc turunun kazancı 7 nm'de sıfırdan ayırt edilemiyor (+%1,5).
+- Madenci RPS=2 (PNR:asap7 TC, global route sonrası, denetlendi): `docs/benchmarks/2026-11-28-asap7-miner-rps2.md`.
+  496,7 MHz, 0,0354 mm², 0,224 nJ/hash (≈224 J/TH, yalnız çekirdek), sky130'a göre ×457 yoğunluk, ÷35 enerji (aynı aşamada).
+- SIRADAKİ: madenci ayrıntılı kablolama Hetzner'de (aynı config); sonra RPS=1 ve AsicBoost N=4 asap7'de (hipotez: FF/iş azaltan fikirler 7 nm'de değerini korur).
