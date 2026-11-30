@@ -4,11 +4,13 @@
 #   __CONFIG__   config directory under eda/pnr/
 #   __SWAP_GB__  swap file size (0 = none)
 #   __TIMEOUT__  flow timeout in seconds (keeps the server under the 4 h per-server limit)
+#   __TRACE__    clock period in ns for traced power on the final netlist (ARGE-M3 method), 0 = skip
 # No credential of any kind is on the server: the repo is public, so it is cloned over HTTPS, and results are
 # served read-only over HTTP (port 80, /pub only) for Claude to download and commit. Claude deletes the server via
 # the API. The server never mines; it only runs OpenROAD-flow-scripts.
 set -x
 exec > /root/pnr_bootstrap.log 2>&1
+export HOME=/root
 mkdir -p /work/pub
 ( cd /work/pub && python3 -m http.server 80 ) &
 if [ __SWAP_GB__ -gt 0 ]; then
@@ -47,6 +49,24 @@ for f in 6_final.v 6_final.sdc 6_final.spef; do [ -f $R/$f ] && gzip -c $R/$f > 
 tail -200 /work/run.log > $D/flow_tail.log
 { echo "start=$START"; echo "end=$(date -u +%FT%TZ)"; echo "exit=$RC"; nproc;
   echo "max_used_plus_swap_MB=$(sort -n /work/mem.txt | tail -1)"; free -m; } > $D/run_info.txt
+# Traced power on the placed design (ARGE-M3 method): zero-delay gate-level nonce scan of 6_final.v (Icarus) checked
+# against the golden model, then OpenSTA with the flow SDC, propagated clock and extracted SPEF.
+if [ "__TRACE__" != "0" ] && [ -f $R/6_final.v ] && [ -f $R/6_final.spef ]; then
+  apt-get install -y -q iverilog yosys
+  cd /work/repo
+  python3 -c "import sys; sys.path.insert(0,'sha256-virtual-asic/synth'); import run_synth_sky130 as r; r.ensure_lib()"
+  LIB=$HOME/.cache/savran/sky130_fd_sc_hd__tt_025C_1v80.lib
+  mkdir -p eda/trace-power/out
+  yosys -q -p "read_liberty -ignore_miss_func -ignore_miss_dir $LIB; proc; opt_clean; write_verilog -noattr eda/trace-power/out/cells_sim.v"
+  TAG=pnr___CONFIG__
+  python3 eda/trace-power/run_trace_power.py --net $R/6_final.v --tag $TAG --period-ns __TRACE__ > $D/gate_sim_$TAG.log 2>&1
+  echo "gate_sim_exit=$?" >> $D/gate_sim_$TAG.log
+  docker run --rm -v /work:/work -w /work/repo -e NET=$R/6_final.v -e SDC=$R/6_final.sdc -e SPEF=$R/6_final.spef \
+    -e VCD=eda/trace-power/out/sim_$TAG/trace.vcd -e SCOPE=tb_gate/dut/u $IMG \
+    /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit eda/trace-power/trace_power.tcl > $D/sta_trace_$TAG.log 2>&1
+  python3 eda/trace-power/vcd_activity.py eda/trace-power/out/sim_$TAG/trace.vcd > $D/activity_$TAG.log 2>&1
+  echo "trace_end=$(date -u +%FT%TZ)" >> $D/run_info.txt
+fi
 find $D -size +150M -delete
 tar -C /work/res -czf /work/pub/results.tar.gz __CONFIG__
 echo "exit=$RC" > /work/pub/DONE
