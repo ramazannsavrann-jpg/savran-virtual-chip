@@ -4,7 +4,13 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-28 17:05 (Türkiye).
+Son güncelleme: 2026-11-29 04:00 (Türkiye, gece Ar-Ge döngüsü).
+
+> **DEPO GEÇİCİ OLARAK AÇIK (public), 2026-11-28 23:35 (kurucu kararı).** Sebep: GitHub Actions dakikası doldu; açık depoda testler ücretsiz.
+> **1 ARALIK 2026'DA TEKRAR GİZLİ (private) YAPILACAK** — hangi hesap/sohbet olursa olsun kurucuya hatırlat:
+> ayar sayfası https://github.com/ramazannsavrann-jpg/savran-virtual-chip/settings → Danger Zone → Change visibility → Change to private.
+> Açık kaldığı sürece depoya token, anahtar, şifre ASLA yazılmaz.
+
 
 ---
 
@@ -67,13 +73,14 @@ Doğru teknik yol (pozitif ve dürüst):
 - Midstate ile nonce başına 2 sıkıştırma. İlk 3 round (W0–W2) önceden hesaplanır → **61 round** yeniden hesaplanır.
   W16 ve W17 de nonce'tan bağımsızdır (mesaj kelimesi tasarrufu; round sayısını 59'a düşürmez).
 - Erken eleme: yalnız hedef < 2^224 iken; `e60 + 0x5BE0CD19 != 0` ise reddet; geçenler tam 256-bit `hash <= target` kontrolünden geçer.
-  Yalnız son 3 round atlanır (~%2). Durum: referans modelde kanıtlı ve testli; RTL + formal kanıt bekliyor. (ADR-007)
+  Yalnız son 3 round atlanır (3/128 ≈ %2,3, analitik). Durum: RTL'de var (v1/AB/JC), FORMAL KANITLANDI 2026-11-28 (EXP-ER1, formal/er1/run.sh, yerel; araçlar: yosys 0.33 + sby yosys-0.33 etiketi + z3). Açık: nonce ön hesap terimleri (W16, W17, w18, hkw3) eşdeğerliği; miner_da kapsam dışı. (ADR-007)
 - "1,86" sabiti DOĞRULANDI: Courtois/Grajek/Naik arXiv:1310.7935 (özet: maliyet en fazla 1,86 olarak tahmin edilen bir sabite bağlı). Agentic Architect / HORIZON / EvolVE DOĞRULANDI (2026-11-28, Perplexity + Claude arama, arXiv sayfaları): arXiv:2604.25083 (Kypriotis/Blasberg/Moiras/Skarlatos, mimari DSE ajanı), arXiv:2606.28279 (HORIZON, NVIDIA: Yu/Deng/Pinckney/Khailany, RTL'yi git worktree'de evrimleştiren ajan), arXiv:2601.18067 (EvolVE, Hsin ve ark., LLM Verilog evrimsel arama; MCTS doğruluk, Idea-Guided Refinement optimizasyon için güçlü). Bizim motor için öncül çalışma; 'ilk' iddiası yapılmaz. Kaynak listesi: docs/research/2026-11-27-prior-art-and-pnr-infra.md
 
 ## 5. Yapılanlar
 
 | Tarih | İş | Sonuç |
 | --- | --- | --- |
+| 2026-11-28 | EXP-ER1 erken eleme formal kanıtı (ADR-007) | SymbiYosys: valid_share → !rejected, tüm girdiler, FIPS referanslı; 6 mutant yakalandı; denetçi ONAYLADI. RTL zaten vardı, değişmedi |
 | 2026-11-27 | Araştırma raporu (Claude Docs: "SAVRAN VIRTUAL CHIP — Ar-Ge Araştırma Raporu ve Mimari Plan") | https://claude.ai/artifact/4rXcqXUg44qFCwhGrp11dY |
 | 2026-11-27 | Özel repo `ramazannsavrann-jpg/savran-virtual-chip`, CI (push + workflow_dispatch) | CI yeşil |
 | 2026-11-27 | SHA-256/SHA-256d referans modeli (`sha256-virtual-asic/golden/`) | Genesis blok hash'i doğru; 9 test |
@@ -87,6 +94,7 @@ Doğru teknik yol (pozitif ve dürüst):
 | 2026-11-27 | Altyapı araştırması (`docs/research/2026-11-27-infrastructure-options.md`) | AWS F2 $1,98/saat, Tiny Tapeout tarihleri doğrulandı; XaxaMining testnet4 doğrulanamadı |
 | 2026-11-27 | EXP-0003 regtest uçtan uca madencilik (`remote-mining/`) | 5 share kabul, Bitcoin Core 5 bloğu zincire ekledi, coinbase bizim adrese ödedi |
 | 2026-11-27 | EXP-0002 C++ yazılım backend'i (`software-backend/`) | Scalar + SHA-NI FUNCTIONAL; 2 vCPU Xeon'da 15,96 MH/s (ölçüm) |
+| 2026-11-28 | EXP-AB1-TP AsicBoost izli güç | N=2 enerji/hash -%10,4 ölçüldü, N=4 ≈ -%15,6 türetildi (SYNTH:sky130) |
 | 2026-11-28 | EXP-DA1 tur yeniden zamanlama (US10755242) | FUNCTIONAL; RPS=2 DA=3 yoğunluk +%8,4 (gürültüyle +%2…+%8) ama izli enerji +%7,6 (SYNTH:sky130) → RED |
 | 2026-11-28 | EXP-AB1 adım 2: AsicBoost N-şerit çekirdek | FUNCTIONAL; RPS=2 N=4 +%16,4 yoğunluk (SYNTH:sky130), kabul |
 | 2026-11-28 | EXP-AB1 adım 1: W zinciri ablasyonu | Alan payı %22,1 / %18,6; N=4 tahmini +%19,9 / +%16,2 (SYNTH:sky130) |
@@ -134,10 +142,14 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
      GECE DÖNGÜSÜ 2026-11-28: EXP-JC1 yapıldı (rtl/sha256d_miner_jc.sv, docs/benchmarks/2026-11-28-exp-jc1-job-constant-ffs.md,
        eda/exp-jc1/, denetim docs/audits/2026-11-28-EXP-JC1.md). FUNCTIONAL RPS 1–4; RPS=1: FF -%1,95, alan -%1,32 (SYNTH:sky130),
        AMA ABC buffer'sız gecikme +%11,3 (4.850 vs 4.359 ps, SYNTH:sky130 ABC map) → mevcut hali RED (hash/s/mm² ≈ -%9).
-     GECE DÖNGÜSÜNÜN SIRADAKİ İŞİ (kısa, önce bu): EXP-JC1b = jc'den yalnız hk_fix override'ını kaldır (96 hkw FF'i geri gelir,
-       1.440 FF tasarrufu kalır; hipotez: yavaşlık port→32-bit toplayıcı→tur mantığı yolundan). Testler: run_miner_jc_tests.py.
-       Ölçüm: aynı buffer'sız ABC komutu (`strash; map -D 5000; print_stats`), base ile. Gecikme eşitse aday, değilse RED.
-       ABC `buffer` jc BLIF'inde "node has no fanout" hatası veriyor (-noalias da çözmedi). Sonra: EXP-AB1 ablasyonu.
+     GECE DÖNGÜSÜ 2026-11-29: EXP-JC1b yapıldı (HKFIX=0 parametresi rtl/sha256d_miner_jc.sv, docs/benchmarks/2026-11-29-exp-jc1b-no-hkfix.md,
+       eda/exp-jc1b/, denetim docs/audits/2026-11-29-EXP-JC1b.md). FUNCTIONAL (8/8, HKFIX 0/1 × RPS 1–4). SYNTH:sky130 ön-buffer ABC:
+       gecikme base ile BİREBİR eşit (4.358,62 ps; hipotez doğrulandı: JC1 yavaşlığı yalnız hk_fix'ten), FF -1.440 (-%1,83), alan -%1,02,
+       hash/s/mm² +%1,03 (türetilmiş). Denetçi: marj ABC gürültüsünden küçük → ADAY (tutulmadı). Tutmak için: tamponlu zamanlama (PNR:sky130)
+       + SymbiYosys eşdeğerlik. Küçük kazanç; büyük kaldıraçlar RPS / AsicBoost / latch.
+     GECE DÖNGÜSÜNÜN SIRADAKİ İŞİ: EXP-LAT1 HAZIRLIK (bulutsuz): madde 3'teki iki ölçütlü kabul sözleşmesini yaz ve 4 aşamalı dilimde
+       (eda/pnr dilim config'leri gibi) latch tabanlı pipeline RTL'i + altın model testi; sky130 sentez + ARGE-M2 izli güçle dilim kıyası
+       (enerji/hash ve hash/s/mm², etiket SYNTH:sky130). Alternatif kısa iş (LAT1 bir gecede sığmazsa): JC1b için SymbiYosys eşdeğerlik ispatı.
      1. EXP-AB1 AsicBoost (arXiv:1604.00575, BIP 310): hash-1 W zinciri N versiyonla paylaşılır; hesap N=4 → %18,75. Önce ablasyon: W zincirinin alan payını ölç. Kabul: N=4'te ≥ +%10 hash/s/mm².
         ADIM 1 BİTTİ (2026-11-28, docs/benchmarks/2026-11-28-exp-ab1-wchain-ablation.md, SYNTH:sky130, denetlendi):
         W zinciri payı RPS=1 %22,1, RPS=2 %18,6 → tahmini N=4 kazancı +%19,9 / +%16,2 (hesaplanmış). Kabulü geçiyor (gerekli, yeterli değil).
@@ -147,6 +159,9 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
         SYNTH:sky130: RPS=2 N=4 hash başına alan 2,035→1,748 mm² (-%14,1), yoğunluk +%16,4 (eşit fmax), fmax düşmedi; N=2 +%10,5;
         RPS=1 N=4 +%20,2 (türetilmiş, fmax ölçülemedi). Ablasyon tahmini %0,3 içinde tuttu. KABUL (sentez düzeyinde).
         SIRADAKİ: RPS=2 N=4 (ya da 2 şeritlik dilim) için PNR + güç (bulut, kurucudan token gerekir). (EXP-DA1 yapıldı, aşağıda madde 2.)
+        EXP-AB1-TP İZLİ GÜÇ (2026-11-28, docs/benchmarks/2026-11-28-exp-ab1-tp-asicboost-traced-power.md, SYNTH:sky130): N=2 kapı seviyesi
+        572/572 doğru; hash başına enerji 3,74 → 3,35 nJ (-%10,4, ölçüldü); N=4 ≈ -%15,6 (-%15,1…-%16,2; N=1/N=2'den türetildi; N=4 simülasyonu 8 GB'a sığmadı).
+        Bu serideki kayıtlı deneyler arasında, sentezde (SYNTH:sky130) ve RPS=2'de iki eksende birden kazanç veren ilk varyant → AB1 PNR'nin önceliği arttı.
         NOT: N=4 sentezi 8 GB RAM'de takas (swap) ister: sudo fallocate -l 16G /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2; paralel çalıştırma.
      2. EXP-DA1 Intel tur yeniden zamanlama (patent US10755242): D ön-toplama, A'yı 1–2 saat geç hesapla. Kabul: ≥ +%5 alan başına, ≥ +%8 fmax.
         YAPILDI 2026-11-28 (docs/benchmarks/2026-11-28-exp-da1-round-retiming.md, denetim docs/audits/2026-11-28-EXP-DA1.md):
@@ -163,7 +178,7 @@ native-miner-development, hardware-benchmarking, hardware-security-audit.
         Bizde RPS=2'den sonra PNR'de kombinasyonel güç en büyük pay (%43), FF+saat payı küçüldü → latch kazancı daha az beklenir.
         Bu yüzden LAT1 kabulü İKİ ölçütle: pJ/hash ≥ -%15 VE hash/s/mm² kaybı aynı enerji kazancını veren RPS/AsicBoost seçeneğinden
         kötü olmamalı; verim kaybı (-%33) mm² başına hızdan düşülerek raporlanır. Önce ölçüm sözleşmesi + izli güç (ARGE-M1/M2), sonra LAT1.
-     4. EXP-JC1 denendi 2026-11-28: RED (gecikme +%11,3); JC1b (hk_fix'siz) bekliyor. Ca/Ce ön hesap kısmı yapılmadı.
+     4. EXP-JC1 denendi 2026-11-28: RED (gecikme +%11,3); JC1b 2026-11-29: gecikme eşit, alan -%1,02 → ADAY (tamponlu zamanlama + formal bekliyor). Ca/Ce ön hesap kısmı yapılmadı.
      5. Mesaj çizelgesi toplamasını 3 tura yay (yalnız kritik yol oraya kayarsa).
      Not: sky130 standart kütüphanesi düşük voltajı (<1,28 V) modellemiyor; Intel tarzı düşük voltaj kazancı ölçülemez.
      Not: Bonanza Mine 137 GH/s / 258 motor < 1 hash/saat — makale okunmadan referans alma.
@@ -209,6 +224,9 @@ ARGE-M3 BİTTİ (docs/benchmarks/2026-11-28-arge-m3-rps2-equal-tightness-pnr.md,
   79,7 MHz, 2,80 mm², akış raporu 8,06 nJ / izli 7,94 nJ per hash (EN İYİ ENERJİ), RPS=1'e göre -%27 enerji (akış yöntemi), -%26 yoğunluk.
   PNR netlisti de kapı düzeyinde FUNCTIONAL (286 nonce). RPS=2 için akışın varsayılan aktivitesi izliye yakın (-%1,6).
   Bulut PNR artık 6_final.v/.spef/.sdc'yi sonuç dalına koyuyor → her PNR sonrası izli güç yapılabilir.
+ARGE-M4 BİTTİ (docs/benchmarks/2026-11-28-arge-m4-rps34-traced-power.md, SYNTH:sky130, denetlendi): izli enerji RPS=3 3,07 nJ, RPS=4 2,73 nJ
+  (RPS=1'e göre -%43 / -%50; EXP-0011'in -%53/-%60'ı iyimser). Getiri azalıyor (3→4 -%11). trace-power GitHub iş akışı kaldırıldı (hesaplama kuralı).
+  SIRADAKİ: ARGE-M5 = RPS=4 eşit sıkılık PNR (eda/pnr/miner_rps4_t18, 18 ns) + izli güç, Hetzner boşalınca (deploy key savran-pnr-deploy-5 eklendi).
 
 ## 8. Kurucunun açık soruları / bekleyen konular
 
@@ -244,4 +262,9 @@ Denetim raporları `docs/audits/`, deney sonuçları `docs/benchmarks/`, kararla
   496,7 MHz, 0,0354 mm², 0,224 nJ/hash (≈224 J/TH, yalnız çekirdek), sky130'a göre ×457 yoğunluk, ÷35 enerji (aynı aşamada).
 - TAM PNR BİTTİ (ASAP7-1b, Hetzner cpx62 47 dk, 0 DRC/0 anten): 498,96 MHz, 0,0354 mm², 0,220 nJ/hash (≈220 J/TH, PNR:asap7 TC).
   Ayrıntılı kablolama ≈19,7 GiB RAM istiyor → GitHub Actions (7,5 GB'de öldü, ASAP7-2) değil Hetzner cpx62 kullan.
-- SIRADAKİ: RPS=1 ve AsicBoost N=4 asap7'de (hipotez: FF/iş azaltan fikirler 7 nm'de değerini korur).
+- ASAP7-3 (2026-11-29, kota yüzünden DURDURULDU): dal `asap7-3` (birleştirilmedi). Bitenler (PNR:asap7 TC, 0 DRC, rapor/denetim YOK):
+  RPS=1 845 MHz, 0,0519 mm², 0,273 W @1200 ps (0,328 nJ/hash); RPS=2 util20 502 MHz, 0,0359 mm², 0,113 W @2000 ps (0,226 nJ/hash).
+  RPS=1'de sıkışıklık 741 I/O pininin bir kenara yığılmasındandı: `PLACE_PINS_ARGS = -min_distance 10 -min_distance_in_tracks` çözdü.
+  SIRADAKİ: AsicBoost N=4 asap7 PNR'ı yeniden (eda/asap7/miner_ab_n4, Hetzner cpx62 + 64 GB swap; hesap kotası tek 16 çekirdek, CCX yok),
+  sonra docs/benchmarks/2026-11-28-asap7-rps1-ab.md + independent-auditor + PR. Sunucu yok (hepsi silindi).
+- (eski) SIRADAKİ: RPS=1 ve AsicBoost N=4 asap7'de (hipotez: FF/iş azaltan fikirler 7 nm'de değerini korur).

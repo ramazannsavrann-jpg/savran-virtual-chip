@@ -1,4 +1,5 @@
-// EXP-JC1 testbench: sha256d_miner_jc (DUT) and sha256d_miner (reference) side by side, identical stimulus.
+// EXP-JC1 / EXP-JC1b testbench: sha256d_miner_jc (DUT, variant selected by parameter HKFIX) and sha256d_miner
+// (reference) side by side, identical stimulus.
 // Written from the port contract and the JOB PROTOCOL only (independent of the jc implementation).
 //
 // sched.hex holds NSEG segments, one per line, 736 bits each:
@@ -18,6 +19,7 @@
 module tb_sha256d_miner_jc;
     parameter int RPS = 1;
     parameter int MAXSEG = 64;
+    parameter int HKFIX = 1;   // DUT variant: 1 = EXP-JC1 (default), 0 = EXP-JC1b; reference is unaffected
 
     logic clk = 0, rst_n = 0, run = 0;
     logic [31:0] nonce_start, w2, w16, w17;
@@ -26,7 +28,7 @@ module tb_sha256d_miner_jc;
     logic d_found, d_valid, r_found, r_valid;
     logic [31:0] d_fnonce, d_h7, d_nonce, r_fnonce, r_h7, r_nonce;
 
-    sha256d_miner_jc #(.RPS(RPS)) dut (
+    sha256d_miner_jc #(.RPS(RPS), .HKFIX(HKFIX)) dut (
         .clk(clk), .rst_n(rst_n), .run(run), .nonce_start(nonce_start), .mid(mid), .st3(st3),
         .w2(w2), .w16(w16), .w17(w17), .found(d_found), .found_nonce(d_fnonce), .h7_out(d_h7),
         .nonce_out(d_nonce), .out_valid(d_valid));

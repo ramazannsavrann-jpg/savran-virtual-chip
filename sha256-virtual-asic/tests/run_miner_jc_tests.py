@@ -22,7 +22,10 @@ to, found == (golden H7 == 0) with found_nonce == nonce. Every test also runs sh
 testbench with identical stimulus and requires identical out_valid and found on every cycle, and identical
 h7_out/nonce_out/found_nonce on every cycle where the reference out_valid = 1.
 
-Usage: run_miner_jc_tests.py [--rps 1,2,3,4] [--jc-rtl PATH] [--keep]
+EXP-JC1b: sha256d_miner_jc has a parameter HKFIX (1 = EXP-JC1, default; 0 = EXP-JC1b variant). --hkfix selects
+the variant(s); every check above is applied unchanged to every (HKFIX, RPS) combination.
+
+Usage: run_miner_jc_tests.py [--rps 1,2,3,4] [--hkfix 1 | 0,1] [--jc-rtl PATH] [--keep]
 """
 
 from __future__ import annotations
@@ -241,20 +244,21 @@ def build_tests(rps: int):
     return tests
 
 
-def build(rps: int, jc_rtl: str, work: str) -> str:
+def build(rps: int, jc_rtl: str, work: str, hkfix: int = 1) -> str:
     cmd = ["verilator", "--binary", "-Wno-fatal", "--top-module", "tb_sha256d_miner_jc", f"-GRPS={rps}",
+           f"-GHKFIX={hkfix}",
            "-MAKEFLAGS", "OPT_FAST=-O1 OPT_SLOW=-O0 OPT_GLOBAL=-O0", "-o", "sim", RTL_REF, jc_rtl, TB]
     p = subprocess.run(cmd, cwd=work, capture_output=True, text=True)
     if p.returncode != 0:
-        raise RuntimeError(f"verilator build failed for RPS={rps}:\n{p.stdout[-3000:]}\n{p.stderr[-3000:]}")
+        raise RuntimeError(f"verilator build failed for HKFIX={hkfix} RPS={rps}:\n{p.stdout[-3000:]}\n{p.stderr[-3000:]}")
     return os.path.join(work, "obj_dir", "sim")
 
 
-def run_rps(rps: int, jc_rtl: str, keep: bool):
-    work = tempfile.mkdtemp(prefix=f"miner_jc_rps{rps}_")
+def run_rps(rps: int, jc_rtl: str, keep: bool, hkfix: int = 1):
+    work = tempfile.mkdtemp(prefix=f"miner_jc_hk{hkfix}_rps{rps}_")
     results = []
     try:
-        binary = build(rps, jc_rtl, work)
+        binary = build(rps, jc_rtl, work, hkfix)
         for name, segs, extra in build_tests(rps):
             rows, diff, summ = simulate(binary, work, segs)
             results.append((name, *check(name, rps, segs, rows, diff, summ, extra)))
@@ -262,15 +266,16 @@ def run_rps(rps: int, jc_rtl: str, keep: bool):
         results.append(("build/run", False, 0, 0, [str(exc)]))
     finally:
         if keep:
-            print(f"RPS={rps}: work dir kept at {work}")
+            print(f"HKFIX={hkfix} RPS={rps}: work dir kept at {work}")
         else:
             shutil.rmtree(work, ignore_errors=True)
-    return rps, results
+    return hkfix, rps, results
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rps", default="1,2,3,4")
+    ap.add_argument("--hkfix", default="1", help="DUT HKFIX value(s), comma list, e.g. 0,1 (default 1)")
     ap.add_argument("--jc-rtl", default=RTL_JC)
     ap.add_argument("--keep", action="store_true")
     ap.add_argument("--jobs", type=int, default=max(1, min(4, os.cpu_count() or 1)))
@@ -279,13 +284,15 @@ def main(argv=None) -> int:
         print(f"missing DUT RTL: {args.jc_rtl}")
         return 2
     rps_list = [int(x) for x in args.rps.split(",")]
+    hk_list = [int(x) for x in args.hkfix.split(",")]
+    combos = [(h, r) for h in hk_list for r in rps_list]
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        out = list(ex.map(lambda r: run_rps(r, args.jc_rtl, args.keep), rps_list))
+        out = list(ex.map(lambda hr: run_rps(hr[1], args.jc_rtl, args.keep, hr[0]), combos))
     all_ok = True
-    for rps, results in out:
+    for hkfix, rps, results in out:
         rps_ok = all(r[1] for r in results)
         all_ok &= rps_ok
-        print(f"RPS={rps} (LAT={lat(rps)}): {'PASS' if rps_ok else 'FAIL'} [SIM]")
+        print(f"HKFIX={hkfix} RPS={rps} (LAT={lat(rps)}): {'PASS' if rps_ok else 'FAIL'} [SIM]")
         for name, ok, n, compared, fails in results:
             print(f"  {name:10s} {'ok  ' if ok else 'FAIL'} outputs vs golden: {n}, cycles compared vs sha256d_miner: "
                   f"{compared}")

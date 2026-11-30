@@ -1,0 +1,2 @@
+GATE_SIM ab_n2: nonces=286 lane_outputs=572 ok=572 bad=0 gaps=0 genesis_lane0_seen=True found_flag_errors=0 compile=534s run=1300s vcd=1142MB
+rc=0
