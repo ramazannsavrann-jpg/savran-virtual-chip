@@ -6,10 +6,8 @@
 
 Son güncelleme: 2026-11-29 04:00 (Türkiye, gece Ar-Ge döngüsü).
 
-> **DEPO GEÇİCİ OLARAK AÇIK (public), 2026-11-28 23:35 (kurucu kararı).** Sebep: GitHub Actions dakikası doldu; açık depoda testler ücretsiz.
-> **1 ARALIK 2026'DA TEKRAR GİZLİ (private) YAPILACAK** — hangi hesap/sohbet olursa olsun kurucuya hatırlat:
-> ayar sayfası https://github.com/ramazannsavrann-jpg/savran-virtual-chip/settings → Danger Zone → Change visibility → Change to private.
-> Açık kaldığı sürece depoya token, anahtar, şifre ASLA yazılmaz.
+> **DEPO AÇIK (public) KALACAK — kurucu kararı 2026-12-01.** (2026-11-28'de Actions dakikası için açılmıştı; "1 Aralık'ta gizli yap" notu bu kararla İPTAL.)
+> Açık depo olduğu için hiçbir anahtar, token ya da şifre dosyaya, commit'e veya loga ASLA yazılmaz (Hetzner token yalnız ortam değişkeni `HCLOUD_TOKEN`; deploy key'in gizli yarısı yalnız sunucuya gider, iş bitince GitHub'dan silinir).
 
 
 ---
