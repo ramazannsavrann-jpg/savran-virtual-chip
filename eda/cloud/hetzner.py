@@ -2,12 +2,12 @@
 """One-shot Hetzner PNR server helper (no secrets in the repo).
 
 The Hetzner token is read only from the HCLOUD_TOKEN environment variable and never printed.
-The deploy key's private half is read from a local file outside the repo and goes only into the
-server's cloud-init user_data.
+Templates put no credential on the server (public repo cloned over HTTPS, results served over HTTP).
+--key-file is only for old templates with __DEPLOY_KEY__ (file must live outside the repo).
 
   hetzner.py list
   hetzner.py create --name N --type cpx62 --location hel1 --template eda/asap7/cloud_asap7.sh \
-      --key-file /path/outside/repo/id_ed25519 --set REF=asap7-3 --set CONFIG=miner_ab_n4 ...
+      --set REF=asap7-3 --set CONFIG=miner_ab_n4 ...
   hetzner.py delete --id 123   (waits until the API no longer lists the server)
 
 Rules (founder): one server at a time, at most 4 h per server, never mining.
@@ -53,7 +53,8 @@ def cmd_create(a):
     if servers():
         sys.exit("refusing: a server already exists (one server at a time)")
     ud = open(a.template).read()
-    ud = ud.replace("__DEPLOY_KEY__", open(a.key_file).read().strip())
+    if "__DEPLOY_KEY__" in ud:
+        ud = ud.replace("__DEPLOY_KEY__", open(a.key_file).read().strip())
     for kv in a.set:
         k, v = kv.split("=", 1)
         ud = ud.replace(f"__{k}__", v)
@@ -64,7 +65,7 @@ def cmd_create(a):
                                   "image": "ubuntu-24.04", "user_data": ud, "start_after_create": True,
                                   "labels": {"project": "savran", "job": a.name}})
     s = r["server"]
-    print("created", s["id"], s["name"], s["status"], s["created"])
+    print("created", s["id"], s["name"], s["status"], s["created"], s["public_net"]["ipv4"]["ip"])
 
 
 def cmd_delete(a):
@@ -86,7 +87,7 @@ def main():
     c.add_argument("--type", default="cpx62")
     c.add_argument("--location", default="hel1")
     c.add_argument("--template", required=True)
-    c.add_argument("--key-file", required=True)
+    c.add_argument("--key-file")
     c.add_argument("--set", action="append", default=[])
     c.set_defaults(f=cmd_create)
     d = sp.add_parser("delete")
