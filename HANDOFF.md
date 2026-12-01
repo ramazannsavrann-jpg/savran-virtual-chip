@@ -18,7 +18,8 @@ Son güncelleme: 2026-12-01 09:30 UTC (Hetzner sohbeti: ARGE-M5 ve ASAP7-3 bitti
 ## Bulut sunucusu durumu
 **Kurucu kuralı (2026-12-01, her sohbet/hesap):** sunucu iş bitmeden ve sonuçlar indirilmeden kapatılmaz; süre sınırı YOK.
 Aynı anda en fazla 3 sunucu (`hetzner.py` MAX_SERVERS = 3). Sunucu yalnız (a) iş bitti ve sonuçlar repoda, ya da (b) iş kesin
-hata verdi ve yeniden denemenin anlamı yok ise silinir; silme API'den doğrulanır. Toplam harcama günlük ≤ 10 €. Madencilik yasak.
+hata verdi ve yeniden denemenin anlamı yok ise silinir; silme API'den doğrulanır. Toplam harcama günlük ≤ 20 € (kurucu,
+2026-12-01: 10 €'dan 20 €'ya yükseltildi, "iş kalmasın"). Madencilik yasak.
 Sunucu açılınca, kapanınca ve iş bitince kurucuya kısa Türkçe durum yazılır.
 Hesap kotası (2026-12-01): paylaşımlı çekirdek toplamı 16 (bir cpx62 hepsini kullanır); ayrılmış çekirdek sınırı tek ccx33'e
 (8 çekirdek) izin veriyor, ccx43 reddedildi. Fiyatlar (hel1, KDV dahil, saat): cpx62 0,2083 €, ccx33 0,2219 €, cx53 0,0561 €.
