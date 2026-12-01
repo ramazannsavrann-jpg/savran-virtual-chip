@@ -3,7 +3,10 @@
 The SkyWater repository (google/skywater-pdk-libs-sky130_fd_sc_hd) stores each corner as JSON: timing/<lib>__common.lib.json
 (units, table templates), timing/<lib>__<corner>.lib.json (operating point) and cells/<type>/<cell>__<corner>.lib.json.
 ORFS ships only tt_025C_1v80 as .lib. This converter writes our own .lib for any corner; it is validated by converting
-tt_025C_1v80 and comparing STA timing/power against the ORFS tt .lib on the same netlist (see README.md).
+tt_025C_1v80 and comparing STA timing/power against the ORFS tt .lib on the same netlist
+(docs/benchmarks/2026-12-01-vdd1-voltage-sweep.md). Known differences: the statetable `table` attribute and
+`default_fanout_load` are written in another form than the ORFS file; they only affect clock-gate cells that the
+measured netlists do not use.
 Usage: python3 eda/vdd/json2lib.py <skywater-libs-checkout> <corner> <out.lib>
 """
 import glob
