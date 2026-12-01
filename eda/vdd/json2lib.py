@@ -63,7 +63,9 @@ def emit(key, val, out, ind):
 
 def group(head, arg, body, out, ind):
     p = "  " * ind
-    out.append(f'{p}{head}({arg}) {{' if not arg or arg.isidentifier() else f'{p}{head}("{arg}") {{')
+    # multi-argument groups (e.g. "ff,IQ,IQ_N" -> ff("IQ","IQ_N"), latch, statetable) keep each argument separate
+    args = ", ".join(a if a.isidentifier() else f'"{a}"' for a in arg.split(",")) if arg else ""
+    out.append(f"{p}{head}({args}) {{")
     simple = [(k, v) for k, v in body.items() if not isinstance(v, (dict, list)) or k.split(",")[0] in TABLE | {"comp_attribute", "define"}]
     nested = [(k, v) for k, v in body.items() if (k, v) not in simple]
     for k, v in simple + nested:
