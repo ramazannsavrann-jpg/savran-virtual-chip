@@ -1,4 +1,5 @@
-# ASAP7-3: SAVRAN Miner Core at RPS=1 (same RTL as EXP-0010), asap7, same settings as eda/asap7/miner_rps2 (util 25, density 0.45).
+# ASAP7-3: SAVRAN Miner Core at RPS=1 (same RTL as EXP-0010), asap7, first meant to match eda/asap7/miner_rps2 (util 25,
+# density 0.45); final run uses util 20 / density 0.35 (see below).
 export DESIGN_NAME = sha256d_miner
 export DESIGN_NICKNAME = sha256d_miner_rps1_asap7
 export PLATFORM    = asap7
