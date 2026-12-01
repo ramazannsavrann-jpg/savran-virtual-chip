@@ -4,18 +4,33 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-11-29 04:00 (Türkiye, gece Ar-Ge döngüsü).
+Son güncelleme: 2026-12-01 09:30 UTC (Hetzner sohbeti: ARGE-M5 ve ASAP7-3 bitti, ARGE-M6 sunucuda).
 
 > **DEPO AÇIK (public) KALACAK — kurucu kararı 2026-12-01.** (2026-11-28'de Actions dakikası için açılmıştı; "1 Aralık'ta gizli yap" notu bu kararla İPTAL.)
-> Açık depo olduğu için hiçbir anahtar, token ya da şifre dosyaya, commit'e veya loga ASLA yazılmaz (Hetzner token yalnız ortam değişkeni `HCLOUD_TOKEN`; deploy key'in gizli yarısı yalnız sunucuya gider, iş bitince GitHub'dan silinir).
+> Açık depo olduğu için hiçbir anahtar, token ya da şifre dosyaya, commit'e veya loga ASLA yazılmaz (Hetzner token yalnız ortam değişkeni `HCLOUD_TOKEN`). Deploy key YÖNTEMİ BIRAKILDI (2026-12-01): sunucuya hiçbir kimlik bilgisi
+> gitmez; açık repo HTTPS ile klonlanır, sonuçlar sunucudan HTTP (port 80, `/pub`) ile indirilip Claude tarafından commit'lenir.
+> `eda/cloud/hetzner.py`, kimlik bilgisi taşıyan (`__DEPLOY_KEY__`) şablonları reddeder.
 
 
 ---
 
 
 ## Bulut sunucusu durumu
-Açık sunucu yok. Son: 178068619 (ARGE-M3) 2026-11-28 14:09 UTC'de API ile silindi (1 sa 24 dk, ≈0,30 $).
-Kurucuya hatırlatıldı: Hetzner token `savran-claude-4` ve GitHub deploy key `savran-pnr-deploy-4` silinsin.
+**Kurucu kuralı (2026-12-01, her sohbet/hesap):** sunucu iş bitmeden ve sonuçlar indirilmeden kapatılmaz; süre sınırı YOK.
+Aynı anda en fazla 3 sunucu (`hetzner.py` MAX_SERVERS = 3). Sunucu yalnız (a) iş bitti ve sonuçlar repoda, ya da (b) iş kesin
+hata verdi ve yeniden denemenin anlamı yok ise silinir; silme API'den doğrulanır. Toplam harcama günlük ≤ 10 €. Madencilik yasak.
+Sunucu açılınca, kapanınca ve iş bitince kurucuya kısa Türkçe durum yazılır.
+Hesap kotası (2026-12-01): paylaşımlı çekirdek toplamı 16 (bir cpx62 hepsini kullanır); ayrılmış çekirdek sınırı tek ccx33'e
+(8 çekirdek) izin veriyor, ccx43 reddedildi. Fiyatlar (hel1, KDV dahil, saat): cpx62 0,2083 €, ccx33 0,2219 €, cx53 0,0561 €.
+Yöntem: `python3 eda/cloud/hetzner.py create --name <ad> --type ccx33 --template eda/pnr/cloud_pnr_http.sh --set REF=<dal>
+--set CONFIG=<config> --set SWAP_GB=<n> --set TIMEOUT=0 --set TRACE=<ns|0> --set AB_N=<0|N>` (asap7: `eda/asap7/cloud_asap7.sh`).
+İlerleme `http://<ip>/progress.txt`, bitince `DONE` (exit + sha256) ve `results.tar.gz`.
+
+AÇIK SUNUCU: 178475080 (ccx33, hel1) — ARGE-M6, 2026-12-01 09:23 UTC açıldı, dal `arge-m6`, config `miner_ab_n4_t9`.
+Silinenler (2026-11-30/12-01, toplam ≈ 4,7 €):
+- 178410642 ccx33 ARGE-M5: 22:26 → 03:17, ≈ 4 sa 50 dk ≈ 1,1 €
+- 178409799 cpx62 ASAP7-3 1. deneme + boşta bekleme: 22:17 → 06:36, ≈ 8 sa 18 dk ≈ 1,7 €
+- 178437062 ccx33 ASAP7-3 2. deneme: 03:17 → 09:07, ≈ 5 sa 50 dk ≈ 1,3 €
 
 ## 1. Kurucunun istekleri (değişmez)
 
@@ -224,7 +239,17 @@ ARGE-M3 BİTTİ (docs/benchmarks/2026-11-28-arge-m3-rps2-equal-tightness-pnr.md,
   Bulut PNR artık 6_final.v/.spef/.sdc'yi sonuç dalına koyuyor → her PNR sonrası izli güç yapılabilir.
 ARGE-M4 BİTTİ (docs/benchmarks/2026-11-28-arge-m4-rps34-traced-power.md, SYNTH:sky130, denetlendi): izli enerji RPS=3 3,07 nJ, RPS=4 2,73 nJ
   (RPS=1'e göre -%43 / -%50; EXP-0011'in -%53/-%60'ı iyimser). Getiri azalıyor (3→4 -%11). trace-power GitHub iş akışı kaldırıldı (hesaplama kuralı).
-  SIRADAKİ: ARGE-M5 = RPS=4 eşit sıkılık PNR (eda/pnr/miner_rps4_t18, 18 ns) + izli güç, Hetzner boşalınca (deploy key savran-pnr-deploy-5 eklendi).
+ARGE-M5 BİTTİ (docs/benchmarks/2026-12-01-arge-m5-rps4-equal-tightness-pnr.md, PNR:sky130, denetlendi, PR #26): RPS=4 18 ns hedef,
+  41,71 MHz (sıkılık 0,751), 2,295 mm², izli 5,98 nJ/hash (RPS=2'ye göre -%25), yoğunluk 18,2 MH/s/mm² (-%36). Kapı düzeyi 316/316.
+  En iyi sky130 enerjisi; enerji hedefi (<7,5 nJ) tuttu, yoğunluk hedefi (>45) tutmadı. 109 anten ihlali kaldı.
+ASAP7-3 BİTTİ (docs/benchmarks/2026-11-28-asap7-rps1-ab.md, PNR:asap7 TC, denetlendi, PR #27): AsicBoost N=4 RPS=2 0,197 nJ/hash,
+  15,22 GH/s/mm² — RPS=2 u20'ye göre enerji -%12,8, yoğunluk +%8,8 (akış gücü, izli değil). İki eksende birden iyileşen ilk PNR sonucu.
+  N=4 RPS=2 RTL'de FUNCTIONAL (4.044 şerit çıktısı); PNR netlistinin kapı düzeyi simülasyonu yok.
+  SIRADAKİ (DEVAM EDİYOR): ARGE-M6 = EXP-AB1 PNR: AsicBoost N=4 RPS=2 sky130 PNR (eda/pnr/miner_ab_n4_t9, 9 ns = RPS=2 ile aynı hedef)
+  + izli güç (kapı düzeyi N=4 tarama, `run_trace_ab.py`), Hetzner ccx33 178475080. Bitince rapor + denetim + PR.
+  SONRA (öneri sırası): (1) RPS=4 + AsicBoost N=4 birleşimi (en iyi enerji × paylaşılan W zinciri; önce SYNTH, sonra PNR);
+  (2) asap7'de izli güç (N=4 ve RPS=2; PNR:asap7 enerjisini vektörsüzden izliye taşı); (3) 109 anten ihlali için anten onarım ayarı;
+  (4) latch/saat kapılama fizibilitesi.
 
 ## 8. Kurucunun açık soruları / bekleyen konular
 
@@ -260,9 +285,11 @@ Denetim raporları `docs/audits/`, deney sonuçları `docs/benchmarks/`, kararla
   496,7 MHz, 0,0354 mm², 0,224 nJ/hash (≈224 J/TH, yalnız çekirdek), sky130'a göre ×457 yoğunluk, ÷35 enerji (aynı aşamada).
 - TAM PNR BİTTİ (ASAP7-1b, Hetzner cpx62 47 dk, 0 DRC/0 anten): 498,96 MHz, 0,0354 mm², 0,220 nJ/hash (≈220 J/TH, PNR:asap7 TC).
   Ayrıntılı kablolama ≈19,7 GiB RAM istiyor → GitHub Actions (7,5 GB'de öldü, ASAP7-2) değil Hetzner cpx62 kullan.
-- ASAP7-3 (2026-11-29, kota yüzünden DURDURULDU): dal `asap7-3` (birleştirilmedi). Bitenler (PNR:asap7 TC, 0 DRC, rapor/denetim YOK):
+- ASAP7-3 BİTTİ (2026-12-01, PR #27): rapor docs/benchmarks/2026-11-28-asap7-rps1-ab.md, denetim docs/audits/2026-12-01-ASAP7-3.md.
+  AsicBoost N=4: 484,71 MHz (sıkılık 0,969), 0,1274 mm², 0,394 W @2000 ps → 0,197 nJ/hash, 15,22 GH/s/mm², 0 DRC/0 anten, LEC özdeş.
+  1. deneme 3 sa 15 dk sınırına takıldı (yarım sonuçlar `miner_ab_n4_TC_run1_timeout/`), 2. deneme ccx33'te sınırsız 5 sa 47 dk.
+- (eski kayıt) ASAP7-3 (2026-11-29, kota yüzünden DURDURULDU). O zaman bitenler (PNR:asap7 TC, 0 DRC):
   RPS=1 845 MHz, 0,0519 mm², 0,273 W @1200 ps (0,328 nJ/hash); RPS=2 util20 502 MHz, 0,0359 mm², 0,113 W @2000 ps (0,226 nJ/hash).
   RPS=1'de sıkışıklık 741 I/O pininin bir kenara yığılmasındandı: `PLACE_PINS_ARGS = -min_distance 10 -min_distance_in_tracks` çözdü.
-  SIRADAKİ: AsicBoost N=4 asap7 PNR'ı yeniden (eda/asap7/miner_ab_n4, Hetzner cpx62 + 64 GB swap; hesap kotası tek 16 çekirdek, CCX yok),
-  sonra docs/benchmarks/2026-11-28-asap7-rps1-ab.md + independent-auditor + PR. Sunucu yok (hepsi silindi).
+  (Bu iş bitti; bkz. yukarı.)
 - (eski) SIRADAKİ: RPS=1 ve AsicBoost N=4 asap7'de (hipotez: FF/iş azaltan fikirler 7 nm'de değerini korur).
