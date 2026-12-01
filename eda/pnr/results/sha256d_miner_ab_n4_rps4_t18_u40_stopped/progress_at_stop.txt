@@ -1,11 +1,11 @@
 start=2026-12-01T09:40:26Z
-now=2026-12-01T21:32:32Z
+now=2026-12-01T23:12:33Z
 16
                total        used        free      shared  buff/cache   available
-Mem:           31331       27187        3767           4         820        4143
+Mem:           31331       27125        3826           4         823        4205
 Swap:          65535           0       65535
- 21:32:32 up 11:53,  0 user,  load average: 1.00, 1.04, 1.08
-total 688
+ 23:12:33 up 13:33,  0 user,  load average: 1.00, 1.00, 1.04
+total 692
 drwxr-xr-x 2 root root   4096 Dec  1 11:53 .
 drwxr-xr-x 3 root root   4096 Dec  1 09:40 ..
 -rw-r--r-- 1 root root   9733 Dec  1 09:40 1_1_yosys_canonicalize.log
@@ -36,31 +36,31 @@ drwxr-xr-x 3 root root   4096 Dec  1 09:40 ..
 -rw-r--r-- 1 root root   6517 Dec  1 10:35 4_rsz_lec.log
 -rw-r--r-- 1 root root   6173 Dec  1 11:53 5_1_grt.json
 -rw-r--r-- 1 root root 157267 Dec  1 11:53 5_1_grt.log
--rw-r--r-- 1 root root  45564 Dec  1 21:23 5_2_route.tmp.log
+-rw-r--r-- 1 root root  49167 Dec  1 22:28 5_2_route.tmp.log
 -rw-r--r-- 1 root root    674 Dec  1 09:58 write_binary_libs.log
 
- FR_MASTERSLICE          0
-            li1    2433276
-           met1    2778094
-           met2     496407
-           met3     144103
-           met4       1771
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 14395363 um.
+Total wire length on LAYER met2 = 16425315 um.
+Total wire length on LAYER met3 = 7527992 um.
+Total wire length on LAYER met4 = 4156118 um.
+Total wire length on LAYER met5 = 18955 um.
+Total number of vias = 5854541.
+Up-via summary (total 5854541):
+
 --------------------------
-               5853651
+ FR_MASTERSLICE          0
+            li1    2433303
+           met1    2778494
+           met2     496562
+           met3     144407
+           met4       1775
+--------------------------
+               5854541
 
 
-[INFO DRT-0195] Start 16th optimization iteration.
-    Completing 10% with 15812 violations.
-    elapsed time = 00:00:00, memory = 26071.82 (MB).
-    Completing 20% with 15812 violations.
-    elapsed time = 00:00:00, memory = 26071.82 (MB).
-    Completing 30% with 15810 violations.
-    elapsed time = 00:12:52, memory = 26073.98 (MB).
-    Completing 40% with 15810 violations.
-    elapsed time = 00:12:52, memory = 26073.98 (MB).
-    Completing 50% with 15810 violations.
-    elapsed time = 00:17:21, memory = 26084.78 (MB).
-    Completing 60% with 15749 violations.
-    elapsed time = 00:17:22, memory = 26082.78 (MB).
-    Completing 70% with 15749 violations.
-    elapsed time = 00:17:22, memory = 26082.78 (MB).
+[INFO DRT-0195] Start 18th optimization iteration.
+    Completing 10% with 31543 violations.
+    elapsed time = 00:00:00, memory = 26083.63 (MB).
+    Completing 20% with 31543 violations.
+    elapsed time = 00:00:00, memory = 26083.63 (MB).
