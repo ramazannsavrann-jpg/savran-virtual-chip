@@ -1,0 +1,3 @@
+stub cells: []
+GATE_SIM pnr_miner_rps4_t18: outputs=316 ok=316 bad=0 genesis_nonce_seen=True found_flag_errors=0 compile=16s run=1976s vcd=654MB
+gate_sim_exit=0
