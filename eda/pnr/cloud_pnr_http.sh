@@ -3,7 +3,7 @@
 #   __REF__      branch holding the config (eda/pnr/__CONFIG__/config.mk)
 #   __CONFIG__   config directory under eda/pnr/
 #   __SWAP_GB__  swap file size (0 = none)
-#   __TIMEOUT__  flow timeout in seconds (keeps the server under the 4 h per-server limit)
+#   __TIMEOUT__  flow timeout in seconds (0 = no limit; founder rule 2026-12-01: no time limit)
 #   __TRACE__    clock period in ns for traced power on the final netlist (ARGE-M3 method), 0 = skip
 # No credential of any kind is on the server: the repo is public, so it is cloned over HTTPS, and results are
 # served read-only over HTTP (port 80, /pub only) for Claude to download and commit. Claude deletes the server via
@@ -47,7 +47,7 @@ cp $RUN/logs/sky130hd/$NICK/base/*.log $D/ 2>/dev/null
 R=$RUN/results/sky130hd/$NICK/base
 for f in 6_final.v 6_final.sdc 6_final.spef; do [ -f $R/$f ] && gzip -c $R/$f > $D/$f.gz; done
 tail -200 /work/run.log > $D/flow_tail.log
-{ echo "start=$START"; echo "end=$(date -u +%FT%TZ)"; echo "exit=$RC"; nproc;
+{ echo "start=$START"; echo "end=$(date -u +%FT%TZ)"; echo "exit=$RC"; echo "commit=$(git -C /work/repo rev-parse HEAD)"; nproc;
   echo "max_used_plus_swap_MB=$(sort -n /work/mem.txt | tail -1)"; free -m; } > $D/run_info.txt
 # Traced power on the placed design (ARGE-M3 method): zero-delay gate-level nonce scan of 6_final.v (Icarus) checked
 # against the golden model, then OpenSTA with the flow SDC, propagated clock and extracted SPEF.
@@ -69,4 +69,4 @@ if [ "__TRACE__" != "0" ] && [ -f $R/6_final.v ] && [ -f $R/6_final.spef ]; then
 fi
 find $D -size +150M -delete
 tar -C /work/res -czf /work/pub/results.tar.gz __CONFIG__
-echo "exit=$RC" > /work/pub/DONE
+echo "exit=$RC sha256=$(sha256sum /work/pub/results.tar.gz | cut -d" " -f1)" > /work/pub/DONE
