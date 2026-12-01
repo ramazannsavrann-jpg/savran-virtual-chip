@@ -64,7 +64,7 @@ if [ "__TRACE__" != "0" ] && [ -f $R/6_final.v ] && [ -f $R/6_final.spef ]; then
   docker run --rm -v /work:/work -w /work/repo -e NET=$R/6_final.v -e SDC=$R/6_final.sdc -e SPEF=$R/6_final.spef \
     -e VCD=eda/trace-power/out/sim_$TAG/trace.vcd -e SCOPE=tb_gate/dut/u $IMG \
     /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit eda/trace-power/trace_power.tcl > $D/sta_trace_$TAG.log 2>&1
-  python3 eda/trace-power/vcd_activity.py eda/trace-power/out/sim_$TAG/trace.vcd > $D/activity_$TAG.log 2>&1
+  python3 eda/trace-power/vcd_activity.py eda/trace-power/out/sim_$TAG/trace.vcd $(python3 -c "print(int(float(\"__TRACE__\")*1000))") > $D/activity_$TAG.log 2>&1
   echo "trace_end=$(date -u +%FT%TZ)" >> $D/run_info.txt
 fi
 find $D -size +150M -delete
