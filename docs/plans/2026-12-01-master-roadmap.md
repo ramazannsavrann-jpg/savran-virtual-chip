@@ -1,125 +1,136 @@
-# SAVRAN master roadmap: from the SHA-256d experiment to a commercially competitive IP business
+# SAVRAN master roadmap: the discovery engine as the product, SHA-256d and ML-KEM as its validation workloads
 
-Date: 2026-12-01. Status: **proposal; three decisions are the founder's** (marked ★). Written in answer to the founder's
-question "when do we stop researching and compete with real chip companies?". This is one main line with stage gates,
-not a research list. Every date assumes the resources in §2; if a resource is missing, the date moves and the plan says by
-how much.
+Date: 2026-12-01, revision 1. The founder accepted the strategy and gave 8 corrections the same day; they are applied
+here. Decision record: `docs/decisions/ADR-010-engine-first-pqc.md`.
+
+## 0. Ground rules (founder, 2026-12-01)
+- **Budget is zero.** No paid hardware, silicon, service or subscription is bought without the founder's explicit
+  approval for that purchase. Hetzner compute stays under the existing standing approval and daily limit. Every stage
+  below has a zero-budget path; a paid step is only an option offered to the founder.
+- **The discovery engine is the core technology.** SHA-256d and ML-KEM are validation workloads that prove the engine;
+  they are not the product by themselves.
+- **No hopping between workloads.** After ML-KEM, the next workload is chosen only by the gate in §4. ML-KEM-768 first;
+  512/1024 are evaluated after the 768 gate.
+- **No result is claimed beyond its evidence.** No date in this plan is a guarantee. Commercial success is claimed only
+  with measured comparison against real competitors and customer validation.
 
 ## 1. Answers in one place
 | Question | Answer |
 |---|---|
-| Bitcoin mining chips: can we compete? | **No (class F)** at any horizon in this plan. Leaders ship 3–5 nm silicon (≈ 15–20 pJ/hash at the wall). Our best is 5.98 nJ/hash PNR:sky130 and 0.197 nJ/hash PNR:asap7 (virtual node, core only). The gap is mostly process and capital (3 nm masks are tens of millions of $), not design. Mining is closed as a product goal. |
-| Market to compete in | **Post-quantum cryptography (PQC) accelerator IP**, ML-KEM (FIPS 203) first, ML-DSA (FIPS 204) second, for IoT / secure-element / embedded SoCs. Reasons in §4. ★ |
-| When does SHA-256d end? | **2026-12-31 at the latest**, by the measurable criteria in §3. If a criterion fails, the project still closes with a report of the failure. |
-| First IP with commercial value (A) | **2027-09** (≈ 10 months): ML-KEM accelerator, RTL + formal/KAT verification + PPA + FPGA-measured, with an integration package. |
-| First silicon validated (B) | **2028-03** (≈ 16 months): sky130 or gf180 shuttle test chip taped out 2027-06, measured on the bench. |
-| Real competition (C) | **2029-06** (≈ 30 months), *only if* the §2 resources from month 9 exist. Without silicon money, a company and one human for customers, C is **not reachable** and the plan stops at an open, silicon-proven reference IP. |
+| Bitcoin mining chips | Not a product goal; competing is class F (3–5 nm process and capital gap). SHA-256d stays as the engine's first validation workload and closes by 2026-12-31. |
+| Core technology | The SAVRAN discovery engine: it generates architectures, optimises them, verifies them and measures them (§3). |
+| First commercial target workload | PQC, **ML-KEM-768** (FIPS 203). |
+| Date A — technical prototype (not a guaranteed commercial delivery) | **Target 2027-09**: ML-KEM-768 IP prototype produced *by the engine*, verified, PNR-measured. FPGA measurement only if the founder approves a board. |
+| Date A' — first paid licence | **Separate commercial milestone; no date promised.** It needs a legal entity, a customer and silicon or FPGA evidence; it is reviewed at each gate. |
+| Date B — first silicon validated | **Target 2028-03, conditional on a founder-approved purchase** (shuttle slot). On the zero-budget path B does not happen; the plan continues on PNR/STA evidence and reports that limit. |
+| Date C — competitive position | **Not dated as a guarantee.** It is declared only when the §5 conditions are measured (same-condition comparison with named competitors + customer validation). Earliest possible review point: 2029-06. |
 
-## 2. Real capacity today and what is missing
+## 2. Real capacity and gaps
 Have:
-- An open-PDK RTL → PNR flow (Yosys/OpenROAD, sky130 + asap7) with traced gate-level power.
-- Formal equivalence (EXP-ER1, EQ-1) and independent audits.
-- A cloud runner (Hetzner, ≈ 0.2 €/h per server, quota: 1 ccx33 + 1 cpx62) and AI agents working 24/7.
+- An open-PDK RTL → PNR flow (sky130, asap7) with traced gate-level power.
+- Formal stage-equivalence tooling (EXP-ER1, EQ-1) and the independent audit loop.
+- A first multi-objective DSE engine that reproduces known points (DSE-1 calibration: RPS=4 2.725 nJ vs 2.73 nJ in ARGE-M4).
+- Library-corner conversion for voltage studies (VDD-1).
+- Free local compute plus Hetzner under the standing approval.
 
-Missing, with the date each blocks:
-| Missing | Needed for | Cost (estimate, verify before buying) | Blocks |
+Gaps (zero-budget workaround → paid option, founder decides):
+| Gap | Zero-budget path | Paid option |
+|---|---|---|
+| FPGA measurement | FPGA synthesis/timing with open tools (Yosys + nextpnr) reported as SYNTH/PNR of an FPGA target, not "FPGA" | board ≈ 100–300 € |
+| Silicon | PNR + calibrated STA only; state the gap | shuttle slot ≈ 0.5–10 k$ |
+| Side-channel evidence | constant-time proof (information flow, formal) + simulated leakage (power traces from gate-level simulation, TVLA on simulated traces) | measurement kit ≈ 300–3,000 € |
+| Commercial EDA sign-off | open-tool sign-off; RTL-level IP | partner / start-up programme |
+| Licensing | open publication + technical reports | legal entity, licence template |
+| Long detailed-route runs (10+ h for wiring-heavy designs) | engine predicts congestion before PNR; utilisation as a search knob | larger servers within the daily limit |
+
+## 3. The engine: what "general" must mean (measured, not "runs on two workloads")
+Engine capability metrics. Each one is measured at every gate:
+| Capability | Metric | Gate target (Stage 1) | Gate target (Stage 2) |
 |---|---|---|---|
-| FPGA board (e.g. Artix-7 / ECP5 class) | FPGA-measured IP (A) | ≈ 100–300 € once | A |
-| Shuttle tapeout slot (Tiny Tapeout tiles ≈ hundreds of $; a full open-MPW style die ≈ thousands–10 k$) | silicon (B) | 0.5–10 k$ | B |
-| Bench equipment to measure power (USB power meter / SMU, logic analyser) | silicon numbers | ≈ 200–1,000 € | B |
-| Side-channel measurement (oscilloscope + probe, or a ChipWhisperer-class kit) | PQC IP is not sellable without SCA evidence | ≈ 300–3,000 € | C |
-| Legal entity, IP licence template, website, one person for sales/support | licensing | company costs | C |
-| Commercial-EDA cross-check (customers sign off with Synopsys/Cadence) | C (partly substituted by RTL-level IP + strong verification) | partner or EDA startup programme | C |
+| **Architecture generation** | share of candidates proposed by the engine (generators + mutation operators), not written by hand; number of distinct structural mutation types | ≥ 3 operators, ≥ 50 % of evaluated candidates engine-generated | ≥ 6 operators; ≥ 80 % engine-generated; ≥ 1 Pareto point that no human wrote |
+| **Optimisation** | hypervolume of the found Pareto front vs exhaustive enumeration (where enumerable) or vs best hand design | ≥ 95 % of the exhaustive SHA front with ≤ 50 % of the evaluations | ML-KEM front dominates or equals the best hand-written ML-KEM variant on ≥ 2 objectives |
+| **Verification** | share of accepted candidates with golden-model + KAT pass, formal stage equivalence where applicable | 100 % SIM-verified; formal on every reused datapath block | 100 %; KAT 100 %; constant-time check on all ML-KEM candidates |
+| **Measurement** | surrogate error SYNTH → PNR (energy, area, fmax) on held-out PNR runs; every reported number labelled | ≤ 15 % median error on ≥ 6 PNR points | ≤ 10 % on ≥ 12 points |
+| **Autonomy / cost** | evaluations per day without human action; cloud € per accepted Pareto point | ≥ 1 full cascade per day unattended | scheduler runs PNR jobs within quota and budget, deletes servers, files reports |
 
-The SHA work showed real limits: wiring-heavy designs (AsicBoost) take 10+ h of detailed route on our servers, and no run
-is signoff-clean yet. The roadmap schedules those as gates, not footnotes.
+Building blocks:
+1. Workload contract (descriptor, golden model, KAT source, throughput unit).
+2. Parametric RTL generators with declared knobs.
+3. Mutation operators recorded in the design memory.
+4. Cascade with budgets (analytical → SIM → SYNTH → surrogate → selected PNR → traced power).
+5. Calibrated surrogate.
+6. NSGA-II / Bayesian search.
+7. Automatic audit gates.
+8. Cloud scheduler.
 
-## 3. Stage gates (each has measurable exit criteria; a stage ends on its date even if it fails, with a failure report)
+## 4. Stages, each ending in a continue / fix / stop decision
+Decision rule at every gate:
+- **Continue** if all exit criteria are met.
+- **Fix** if at most two criteria are missed and a costed fix fits in ≤ 1 month at zero budget.
+- **Stop or re-plan** if more are missed, or a "stop" criterion is hit.
+The founder gets the gate report and the recommendation.
 
-### Stage 0 — close SHA-256d (now → 2026-12-31)
-Exit criteria (all measured, PNR:sky130 unless stated):
+### Stage 0 — close SHA-256d as validation workload 1 (now → 2026-12-31)
+Exit criteria:
 1. ARGE-M6/M7 reported and audited.
-2. One "final" core = the best point of {RPS 1–4} × {AsicBoost N 1/4} × {voltage}, with:
-   - signoff-clean at its declared clock: setup WNS ≥ 0, hold ≥ 0, DRC 0, antenna 0, max-slew/cap 0;
-   - final netlist gate-level FUNCTIONAL;
-   - traced energy/hash and density on one Pareto chart.
-3. Formal: stage equivalence (done, EQ-1) + bounded wiring check.
-4. One-command reproduction; a public technical report.
-Deliverable: "SAVRAN SHA-256d core v1" reference + report. Not a product.
+2. DSE-1 Pareto over RPS × N (× voltage from VDD-1) with the calibration point reproduced.
+3. One final core that is signoff-clean at its declared clock: setup and hold met, DRC 0, antenna 0, slew/cap 0.
+4. The final core's netlist is gate-level FUNCTIONAL, with traced energy.
+5. A one-command reproduction and a public report.
 
-### Stage 1 — platform generalisation, driven by the target workload (2027-01 → 2027-03, 3 months)
-Not a new research topic: these are the pieces the PQC IP needs.
-- DSE engine v2 (see §5): workload descriptor, golden-model plug-in, parametric RTL generator interface, calibrated
-  SYNTH→PNR surrogate, multi-objective search, automatic audit gates.
-- SHA-3/Keccak core (ML-KEM's hash; reuses all SHA-2 know-how) and an NTT/polynomial-multiplier generator.
-Exit criteria:
-- the same engine produces Pareto fronts for SHA-256 and Keccak without code changes outside their workload folders;
-- Keccak-f[1600] FUNCTIONAL against FIPS 202 vectors and formally equal to a reference per round (as EQ-1);
-- NTT unit FUNCTIONAL against a Python reference for ML-KEM parameters (q = 3329, n = 256).
+- Fix: if signoff-clean fails on slew/antenna, one repair iteration is allowed in January.
+- Stop: no stop; SHA-256d closes on 2026-12-31 in any case, with the open items written down.
 
-### Stage 2 — ML-KEM accelerator IP v1 (2027-04 → 2027-09, 6 months) → **date A**
-- RTL generator for ML-KEM-512/768/1024 (KeyGen/Encaps/Decaps), constant-time by construction, AXI-Lite/APB wrapper.
-- Verification:
-  - every NIST Known-Answer Test passes;
-  - formal: NTT butterfly equivalence, no secret-dependent control flow (information-flow check);
-  - random co-simulation against a reference implementation.
-- PPA: PNR:sky130 and PNR:asap7, traced power; FPGA-measured latency and power on the board.
-Exit criteria (the commercial bar):
-- on the same FPGA family, within 1.5× of the best published open/academic ML-KEM accelerator in area×latency (citation
-  table in the report);
-- on sky130, area and latency at least equal to published 130/180 nm academic results;
-- no audit finding open.
-Deliverable A: licensable package (RTL, testbench, KAT suite, integration guide, PPA datasheet labelled by evidence class).
+### Stage 1 — engine v2 (2027-01 → 2027-03)
+Exit: the Stage-1 column of the §3 table. Keccak-f[1600] and an NTT unit are generated by the engine, FUNCTIONAL
+against FIPS 202 / ML-KEM reference vectors, and formally checked per round or butterfly.
+- Fix: one surrogate or generator rework month.
+- Stop: if engine-generated candidates never beat hand designs on SHA-256d, re-plan the engine design
+  (ADR) before starting ML-KEM.
 
-### Stage 3 — silicon (tape-out 2027-06, measured 2028-03) → **date B** ★
-- Test chip on an open shuttle (sky130 or gf180): ML-KEM core + SHA-256d final core + on-chip ring-oscillator/power monitors.
-- Why invest then and not earlier: the ML-KEM core must already pass FPGA validation (Stage 2 mid-point), so silicon tests
-  a known-good design and calibrates our PNR numbers (PNR → SILICON error = the platform's credibility).
-Exit criteria:
-- chip FUNCTIONAL on KATs;
-- measured energy/operation and fmax within ±25 % of our PNR prediction, with the error reported either way;
-- SHA-256d core measured too (SILICON label).
+### Stage 2 — ML-KEM-768 technical prototype (2027-04 → 2027-09) → date A (target, not guaranteed)
+- Engine-generated ML-KEM-768 (KeyGen / Encaps / Decaps), constant-time by construction, bus wrapper.
+- Comparison under the same conditions, all five axes together; one ratio alone is never the success criterion:
+  area, energy per operation, latency, throughput, security (constant-time proof and simulated leakage).
+  Competitors: published open and academic ML-KEM accelerators, re-synthesised in **our** flow on the same node and
+  conditions where RTL is available; otherwise their published numbers, clearly labelled.
 
-### Stage 4 — competitive product (2028-03 → 2029-06) → **date C** ★
-- ML-DSA (FIPS 204) added; side-channel evaluation (TVLA, ≥ 1 M traces, first-order masked variant); ISO 26262 / FIPS
-  140-3 readiness documents for customers.
-Exit criteria:
-- silicon-proven ML-KEM + ML-DSA IP;
-- TVLA pass on the masked variant;
-- PPA on a datasheet comparable in format to commercial PQC IP vendors and within their published range;
-- ≥ 1 paying licence or a signed evaluation with a chip company.
+Exit:
+- 100 % of the NIST KATs pass.
+- Formal butterfly/NTT equivalence.
+- Constant-time check passes.
+- The Stage-2 column of the §3 table is met.
+- The 5-axis table is complete.
+- No open audit finding.
 
-## 4. Why PQC first (and not AI accelerators)
-- **Demand with a deadline**: FIPS 203/204/205 were published in 2024. Government transition rules (e.g. CNSA 2.0)
-  require PQC in new products through 2030–2035, so every secure SoC needs it.
-- **Size fits our means**: an ML-KEM core is about 10⁴–10⁵ gates. It fits open shuttles and our flow; an AI accelerator
-  needs large SRAM, a compiler and a software stack (years of work, crowded market: Arm, Cadence, Synopsys and dozens of
-  start-ups).
-- **Our measured strengths are exactly what this market pays for**: bit-exact verification, formal proofs, measured
-  energy, constant-time and side-channel evidence.
-- **Direct reuse**: SHA-2/SHA-3 cores, the traced-power and formal pipeline, the DSE engine.
-- **Honest competition**: vendors exist (e.g. PQShield, Rambus, Secure-IC and others). We compete on verified,
-  measured, transparent IP, not on scale. AI accelerators stay a later option (after date C), not a parallel project.
+Rules:
+- Fix: if any axis is worse than the best same-condition competitor by > 2×, one optimisation round.
+- Stop: if all five axes are dominated, the engine has not proven value on this workload. Re-plan; do not switch to a
+  new workload to hide it.
+- After the gate: evaluate ML-KEM-512/1024 support (expected to be mostly parameter changes) and ML-DSA as the second
+  PQC algorithm, by the same gate rule.
 
-## 5. DSE engine → general architecture optimisation platform (built in Stage 1, used in 2–4)
-1. Workload contract: descriptor (inputs, outputs, golden model, KAT/vector source, throughput unit), so a workload is a
-   folder, not engine code.
-2. Parametric RTL generators with declared knobs (unrolling, lanes, sharing, word width, memory banking).
-3. Evaluation cascade with budgets: analytical → SIM → SYNTH → surrogate → selected PNR → traced power → FPGA.
-4. Calibrated surrogate: PNR = f(SYNTH) per metric, refit after every PNR; prediction error tracked.
-5. Multi-objective search (NSGA-II; Bayesian optimisation for continuous knobs) over the Pareto front, design memory
-   with lineage.
-6. Automatic gates: no point is reported unless FUNCTIONAL, labelled, and audited; failures stored with reasons.
-7. Cloud scheduler: queues PNR jobs on Hetzner within quota and budget, collects results, deletes servers.
+### Stage 3 — external evidence (from 2027-10; paid steps only with founder approval)
+- **Zero-budget path:** publish the reproducible reports and invite external reviewers.
+- **Approved-budget path:** FPGA board, then a shuttle test chip containing the ML-KEM-768 core and the SHA-256d final core.
+  Shuttle exit criteria:
+  - KAT pass on silicon;
+  - measured energy and fmax within ±25 % of our PNR prediction, error reported either way → date B.
 
-## 6. When are our numbers comparable with commercial parts?
-- **Same-node academic comparison** (PNR vs published PNR/FPGA): Stage 2, 2027-09.
-- **Commercial IP datasheets** (area kGE, cycles, throughput): Stage 2, against their published numbers, clearly labelled.
-- **Silicon-to-silicon** (energy, fmax, area): only after date B, and only at the same or a similar node. A sky130 chip is
-  never presented as competitive with a 5 nm product; IP customers port RTL to their node, so we compare
-  normalised metrics (kGE, cycles, energy at a stated node).
+### Stage 4 — commercial (no promised date)
+Two separate milestones:
+- **A' — first paid licence (commercial milestone):** needs a legal entity, a customer evaluation and FPGA or silicon
+  evidence.
+- **C — competitive position:** declared only when **all** of the following hold:
+  - same-condition measured comparison with named commercial or academic competitors on area, energy, latency,
+    throughput and security;
+  - side-channel evidence acceptable to a customer;
+  - at least one customer validation (evaluation report or licence).
 
-## 7. Founder decisions needed (★)
-1. Market: PQC accelerator IP first (recommended) — yes / no / other.
-2. Budget envelope for Stage 2–3: FPGA board (≈ 100–300 €) by 2027-03 and a shuttle slot (0.5–10 k$) by 2027-05.
-3. Whether to create the legal entity and licensing setup before date C (needed for the first paying licence).
+Until then the wording is "technical prototype", never "competitive product".
+
+## 5. Order of work from now (serves the engine first)
+1. December: Stage-0 criteria — ARGE-M6/M7, DSE-1 full space, VDD-1 audit fixes, final core sign-off.
+2. December, in parallel at zero cost: engine capability metrics instrumented, so Stage 0 already reports the §3
+   numbers (generation share, hypervolume vs exhaustive, surrogate error).
+3. January: workload contract + generator interface; Keccak as the first engine-generated block.
