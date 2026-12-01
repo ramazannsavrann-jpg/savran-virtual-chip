@@ -1,0 +1,200 @@
+read_db /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_2_route.odb
+read_sdc /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_2_route.sdc
+source /OpenROAD-flow-scripts/flow/platforms/asap7/setRC.tcl
+filler_placement "FILLERxp5_ASAP7_75t_R FILLER_ASAP7_75t_R DECAPx1_ASAP7_75t_R DECAPx2_ASAP7_75t_R DECAPx4_ASAP7_75t_R DECAPx6_ASAP7_75t_R DECAPx10_ASAP7_75t_R"
+[INFO DPL-0001] Placed 2363276 filler instances.
+Took 14 seconds: filler_placement "FILLERxp5_ASAP7_75t_R FILLER_ASAP7_75t_R DECAPx1_ASAP7_75t_R DECAPx2_ASAP7_75t_R DECAPx4_ASAP7_75t_R DECAPx6_ASAP7_75t_R DECAPx10_ASAP7_75t_R"
+Design area 127406 um^2 23% utilization.
+write_sdc -no_timestamp /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_3_fillcell.sdc
+write_db /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_3_fillcell.odb
+Elapsed time: 0:33.60[h:]min:sec. CPU time: user 28.64 sys 4.91 (99%). Peak memory: 6909324KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_3_fillcell           .odb         33       34     1.00     6747 c3250ece4d
+5_3_fillcell           .sdc                                       bb939e8300
+cp /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_3_fillcell.sdc /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_route.sdc
+cp /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_3_fillcell.odb /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_route.odb
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 6_1_fill density_fill
+Running density_fill.tcl, stage 6_1_fill
+source /OpenROAD-flow-scripts/flow/platforms/asap7/liberty_suppressions.tcl
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120@4181747-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122@69356-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120@3765433-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_SEQ_RVT_TT_nldm_220123@1512690-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120@446864-1795469364-fbb2a041.blib
+read_db /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_route.odb
+Took 7 seconds: read_db /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_route.odb
+read_sdc /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_route.sdc
+source /OpenROAD-flow-scripts/flow/platforms/asap7/setRC.tcl
+exec cp /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_route.sdc /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_1_fill.sdc
+exec cp /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/5_route.odb /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_1_fill.odb
+Elapsed time: 0:09.21[h:]min:sec. CPU time: user 5.86 sys 3.35 (99%). Peak memory: 3629884KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_1_fill               .odb          9        9     1.00     3544 c3250ece4d
+6_1_fill               .sdc                                       bb939e8300
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 6_report final_report
+Running final_report.tcl, stage 6_report
+source /OpenROAD-flow-scripts/flow/platforms/asap7/liberty_suppressions.tcl
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120@4181747-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122@69356-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120@3765433-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_SEQ_RVT_TT_nldm_220123@1512690-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120@446864-1795469364-fbb2a041.blib
+read_db /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_1_fill.odb
+Took 7 seconds: read_db /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_1_fill.odb
+read_sdc /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_1_fill.sdc
+source /OpenROAD-flow-scripts/flow/platforms/asap7/setRC.tcl
+write_sdc -no_timestamp /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_final.sdc
+write_db /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_final.odb
+Deleted 0 routing obstructions
+Elapsed time: 34:43.15[h:]min:sec. CPU time: user 1262.52 sys 261.33 (73%). Peak memory: 31431980KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/asap7/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation sha256d_miner_ab (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 7338316 rc segments
+[INFO RCX-0439] Coupling Cap extraction sha256d_miner_ab ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 6% of 7274777 wires extracted
+[INFO RCX-0442] 12% of 7274777 wires extracted
+[INFO RCX-0442] 17% of 7274777 wires extracted
+[INFO RCX-0442] 23% of 7274777 wires extracted
+[INFO RCX-0442] 29% of 7274777 wires extracted
+[INFO RCX-0442] 35% of 7274777 wires extracted
+[INFO RCX-0442] 40% of 7274777 wires extracted
+[INFO RCX-0442] 46% of 7274777 wires extracted
+[INFO RCX-0442] 51% of 7274777 wires extracted
+[INFO RCX-0442] 58% of 7274777 wires extracted
+[INFO RCX-0442] 64% of 7274777 wires extracted
+[INFO RCX-0442] 71% of 7274777 wires extracted
+[INFO RCX-0442] 78% of 7274777 wires extracted
+[INFO RCX-0442] 84% of 7274777 wires extracted
+[INFO RCX-0442] 89% of 7274777 wires extracted
+[INFO RCX-0442] 95% of 7274777 wires extracted
+[INFO RCX-0442] 99% of 7274777 wires extracted
+[INFO RCX-0045] Extract 1112219 nets, 8450459 rsegs, 8450459 caps, 10341880 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0042] 200000 nets finished
+[INFO RCX-0042] 300000 nets finished
+[INFO RCX-0042] 400000 nets finished
+[INFO RCX-0042] 500000 nets finished
+[INFO RCX-0042] 600000 nets finished
+[INFO RCX-0042] 700000 nets finished
+[INFO RCX-0042] 800000 nets finished
+[INFO RCX-0042] 900000 nets finished
+[INFO RCX-0042] 1000000 nets finished
+[INFO RCX-0042] 1100000 nets finished
+[INFO RCX-0443] 1112219 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 3.93e-01 W
+Supply voltage   : 7.00e-01 V
+Worstcase voltage: 6.99e-01 V
+Average voltage  : 7.00e-01 V
+Average IR drop  : 1.47e-04 V
+Worstcase IR drop: 1.43e-03 V
+Percentage drop  : 0.20 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 3.93e-01 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 1.64e-03 V
+Average voltage  : 1.47e-04 V
+Average IR drop  : 1.47e-04 V
+Worstcase IR drop: 1.64e-03 V
+Percentage drop  : 0.23 %
+######################################
+Cell type report:                         Count        Area
+  Fill cell                             2363276   434010.00
+  Tap cell                                47205     1376.50
+  Tie cell                                   24        1.05
+  Clock buffer                            11236     4280.27
+  Timing Repair Buffer                   119961     8948.10
+  Inverter                               251375    11002.23
+  Clock inverter                           3309      663.38
+  Sequential cell                        122694    35785.22
+  Multi-Input combinational cell         489009    65349.28
+  Total                                 3408089   561416.02
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 127406 um^2 23% utilization.
+Elapsed time: 1:13:00.66[h:]min:sec. CPU time: user 3860.16 sys 454.33 (98%). Peak memory: 31431980KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                          2083     1524     0.73    30695 N/A
+cp /OpenROAD-flow-scripts/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef /work/run_miner_ab_n4_TC/objects/asap7/sha256d_miner_ab_n4_asap7/base/klayout_tech.lef
+/opt/orfs-python/bin/python3 /OpenROAD-flow-scripts/flow/util/generate_klayout_tech.py \
+	--template /OpenROAD-flow-scripts/flow/platforms/asap7/KLayout/asap7.lyt \
+	--output /work/run_miner_ab_n4_TC/objects/asap7/sha256d_miner_ab_n4_asap7/base/klayout.lyt \
+	--lef-files /work/run_miner_ab_n4_TC/objects/asap7/sha256d_miner_ab_n4_asap7/base/klayout_tech.lef /OpenROAD-flow-scripts/flow/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef   \
+	--map-files  \
+	
+/opt/orfs-python/bin/python3 /OpenROAD-flow-scripts/flow/scripts/run_command.py --log /work/run_miner_ab_n4_TC/logs/asap7/sha256d_miner_ab_n4_asap7/base/6_1_merge.log --tee -- \
+        /opt/orfs-python/bin/python3 /OpenROAD-flow-scripts/flow/util/def2stream.py \
+        --design-name=sha256d_miner_ab \
+        --in-def=/work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_final.def \
+        --in-files="/OpenROAD-flow-scripts/flow/platforms/asap7/gds/asap7sc7p5t_28_R_220121a.gds  " \
+        --seal-file="" \
+        --out-file=/work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_1_merged.gds \
+        --tech-file=/work/run_miner_ab_n4_TC/objects/asap7/sha256d_miner_ab_n4_asap7/base/klayout.lyt \
+        --layer-map=
+Warning: DEF UNITS does not match reader DBU (DEF UNITS is 1000 and corresponds to a DBU of 0.001, but reader DBU is set to 0.00025) (line=5, cell=, file=6_final.def)
+[INFO] Reporting cells prior to loading DEF ...
+	/OpenROAD-flow-scripts/flow/platforms/asap7/gds/asap7sc7p5t_28_R_220121a.gds
+[INFO] GDS_ALLOW_EMPTY=fakeram.*
+[INFO] All LEF cells have matching GDS/OAS cells
+[INFO] No orphan cells in the final layout
+Elapsed time: 1:04.42[h:]min:sec. CPU time: user 58.60 sys 5.58 (99%). Peak memory: 5536352KB.
+cp /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_1_merged.gds /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/6_final.gds
+/work/run_miner_ab_n4_TC/logs/asap7/sha256d_miner_ab_n4_asap7/base
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        2        2     1.00      125 96d42b9f27
+1_2_yosys              .v         1224     1355     1.11     8047 e53501aacb
+1_2_yosys              .sdc                                       9fd830152e
+1_synth                .odb         24       25     1.00     2238 bac9497d7c
+1_synth                .sdc                                       3eddef99bc
+2_1_floorplan          .odb         81      138     1.70     3449 8c436fabaa
+2_1_floorplan          .sdc                                       3eddef99bc
+2_2_floorplan_macro    .odb          3        3     1.00     1189 8c436fabaa
+2_2_floorplan_macro    .sdc                                       3eddef99bc
+2_3_floorplan_tapcell  .odb          2        3     1.00     1111 89937d2d15
+2_3_floorplan_tapcell  .sdc                                       3eddef99bc
+2_4_floorplan_pdn      .odb         15       16     1.00     3208 0fcfaa3e5a
+2_4_floorplan_pdn      .sdc                                       3eddef99bc
+3_1_place_gp_skip_io   .odb        221      538     2.43     3054 8d99244e05
+3_1_place_gp_skip_io   .sdc                                       3eddef99bc
+3_2_place_iop          .odb          4        5     1.00     1339 89fe094164
+3_2_place_iop          .sdc                                       3eddef99bc
+3_3_place_gp           .odb        791     1840     2.32     8803 749a38577f
+3_3_place_gp           .sdc                                       3eddef99bc
+3_4_place_resized      .odb        272      485     1.78     4639 749a38577f
+3_4_place_resized      .sdc                                       3eddef99bc
+3_5_place_dp           .odb        463      648     1.40     5496 09a98a40f9
+3_5_place_dp           .sdc                                       3eddef99bc
+4_1_cts                .odb         45       68     1.49     3900 678630b31b
+4_1_cts                .sdc                                       bb939e8300
+4_rsz_lec                           45       68     1.49     3900 N/A
+5_1_grt                .odb       2376    10800     4.54    18253 058fc8b832
+5_1_grt                .sdc                                       bb939e8300
+5_2_route              .odb       8731    61898     7.09    30686 63e3d2e4cc
+5_2_route              .sdc                                       bb939e8300
+5_3_fillcell           .odb         33       34     1.00     6747 c3250ece4d
+5_3_fillcell           .sdc                                       bb939e8300
+6_1_fill               .odb          9        9     1.00     3544 c3250ece4d
+6_1_fill               .sdc                                       bb939e8300
+6_1_merge                           64       64     1.00     5406 N/A
+6_final_lec            .v         2083     1524     0.73    30695 bbe5c77e7a
+6_report                          2083     1524     0.73    30695 N/A
+write_binary_libs                    1        1     1.00       90 N/A
+Total                            16444    79455     4.83    30695
