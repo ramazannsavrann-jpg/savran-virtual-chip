@@ -1,0 +1,95 @@
+[INFO DRT-0199]   Number of violations = 233027.
+[INFO DRT-0199]   Number of violations = 149843.
+[INFO DRT-0199]   Number of violations = 138565.
+[INFO DRT-0199]   Number of violations = 22076.
+[INFO DRT-0199]   Number of violations = 3597.
+[INFO DRT-0199]   Number of violations = 836.
+[INFO DRT-0199]   Number of violations = 427.
+[INFO DRT-0199]   Number of violations = 323.
+[INFO DRT-0199]   Number of violations = 281.
+[INFO DRT-0199]   Number of violations = 211.
+[INFO DRT-0199]   Number of violations = 68.
+[INFO DRT-0199]   Number of violations = 41.
+[INFO DRT-0199]   Number of violations = 22.
+[INFO DRT-0199]   Number of violations = 22.
+[INFO DRT-0199]   Number of violations = 1.
+[INFO DRT-0199]   Number of violations = 1.
+[INFO DRT-0199]   Number of violations = 1.
+[INFO DRT-0199]   Number of violations = 1.
+[INFO DRT-0199]   Number of violations = 1.
+[INFO DRT-0199]   Number of violations = 1.
+[INFO DRT-0199]   Number of violations = 1.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0199]   Number of violations = 105193.
+[INFO DRT-0199]   Number of violations = 47080.
+[INFO DRT-0199]   Number of violations = 41906.
+[INFO DRT-0199]   Number of violations = 8722.
+[INFO DRT-0199]   Number of violations = 1711.
+[INFO DRT-0199]   Number of violations = 594.
+[INFO DRT-0199]   Number of violations = 316.
+[INFO DRT-0199]   Number of violations = 167.
+[INFO DRT-0199]   Number of violations = 141.
+[INFO DRT-0199]   Number of violations = 55.
+[INFO DRT-0199]   Number of violations = 10.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO ANT-0002] Found 325 net violations.
+[INFO ANT-0001] Found 346 pin violations.
+[INFO DRT-0199]   Number of violations = 72247.
+[INFO DRT-0199]   Number of violations = 33078.
+[INFO DRT-0199]   Number of violations = 29638.
+[INFO DRT-0199]   Number of violations = 6515.
+[INFO DRT-0199]   Number of violations = 1375.
+[INFO DRT-0199]   Number of violations = 629.
+[INFO DRT-0199]   Number of violations = 245.
+[INFO DRT-0199]   Number of violations = 154.
+[INFO DRT-0199]   Number of violations = 70.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO ANT-0002] Found 183 net violations.
+[INFO ANT-0001] Found 199 pin violations.
+[INFO DRT-0199]   Number of violations = 61760.
+[INFO DRT-0199]   Number of violations = 30020.
+[INFO DRT-0199]   Number of violations = 26101.
+[INFO DRT-0199]   Number of violations = 6137.
+[INFO DRT-0199]   Number of violations = 1258.
+[INFO DRT-0199]   Number of violations = 253.
+[INFO DRT-0199]   Number of violations = 79.
+[INFO DRT-0199]   Number of violations = 44.
+[INFO DRT-0199]   Number of violations = 38.
+[INFO DRT-0199]   Number of violations = 34.
+[INFO DRT-0199]   Number of violations = 9.
+[INFO DRT-0199]   Number of violations = 3.
+[INFO DRT-0199]   Number of violations = 3.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO ANT-0002] Found 173 net violations.
+[INFO ANT-0001] Found 191 pin violations.
+[INFO DRT-0199]   Number of violations = 60728.
+[INFO DRT-0199]   Number of violations = 28613.
+[INFO DRT-0199]   Number of violations = 25083.
+[INFO DRT-0199]   Number of violations = 5611.
+[INFO DRT-0199]   Number of violations = 1158.
+[INFO DRT-0199]   Number of violations = 276.
+[INFO DRT-0199]   Number of violations = 83.
+[INFO DRT-0199]   Number of violations = 34.
+[INFO DRT-0199]   Number of violations = 6.
+[INFO DRT-0199]   Number of violations = 5.
+[INFO DRT-0199]   Number of violations = 4.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO ANT-0002] Found 122 net violations.
+[INFO ANT-0001] Found 128 pin violations.
+[INFO DRT-0199]   Number of violations = 54186.
+[INFO DRT-0199]   Number of violations = 24531.
+[INFO DRT-0199]   Number of violations = 22322.
+[INFO DRT-0199]   Number of violations = 5490.
+[INFO DRT-0199]   Number of violations = 1172.
+[INFO DRT-0199]   Number of violations = 272.
+[INFO DRT-0199]   Number of violations = 67.
+[INFO DRT-0199]   Number of violations = 60.
+[INFO DRT-0199]   Number of violations = 60.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO ANT-0002] Found 109 net violations.
+[INFO ANT-0001] Found 113 pin violations.
+[INFO ANT-0002] Found 109 net violations.
+[INFO ANT-0001] Found 113 pin violations.
+Elapsed time: 3:12:51.22[h:]min:sec. CPU time: user 73632.18 sys 103.01 (637%). Peak memory: 14365888KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)

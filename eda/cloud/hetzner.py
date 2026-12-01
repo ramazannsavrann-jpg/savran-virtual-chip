@@ -10,7 +10,8 @@ Templates put no credential on the server (public repo cloned over HTTPS, result
       --set REF=asap7-3 --set CONFIG=miner_ab_n4 ...
   hetzner.py delete --id 123   (waits until the API no longer lists the server)
 
-Rules (founder): one server at a time, at most 4 h per server, never mining.
+Rules (founder, 2026-12-01): at most 3 servers at once, no time limit; delete a server only when its results are
+in the repo or it failed for good; total spend <= 10 EUR/day; never mining.
 """
 import argparse
 import json
@@ -21,6 +22,7 @@ import urllib.error
 import urllib.request
 
 API = "https://api.hetzner.cloud/v1"
+MAX_SERVERS = 3  # founder rule 2026-12-01: at most 3 at once, no time limit, daily spend <= 10 EUR
 
 
 def call(method, path, body=None):
@@ -50,15 +52,15 @@ def cmd_list(_):
 
 
 def cmd_create(a):
-    if servers():
-        sys.exit("refusing: a server already exists (one server at a time)")
+    if len(servers()) >= MAX_SERVERS:
+        sys.exit(f"refusing: {MAX_SERVERS} servers already exist (founder limit)")
     ud = open(a.template).read()
     if "__DEPLOY_KEY__" in ud:
         ud = ud.replace("__DEPLOY_KEY__", open(a.key_file).read().strip())
     for kv in a.set:
         k, v = kv.split("=", 1)
         ud = ud.replace(f"__{k}__", v)
-    left = [t for t in ("__REF__", "__CONFIG__", "__RESULTS__", "__SWAP_GB__", "__TIMEOUT__", "__NICK__") if t in ud]
+    left = [t for t in ("__REF__", "__CONFIG__", "__RESULTS__", "__SWAP_GB__", "__TIMEOUT__", "__NICK__", "__TRACE__") if t in ud]
     if left:
         sys.exit(f"unfilled placeholders: {left}")
     r = call("POST", "/servers", {"name": a.name, "server_type": a.type, "location": a.location,

@@ -1,0 +1,200 @@
+--------------------------
+ FR_MASTERSLICE          0
+            li1     672452
+           met1     787286
+           met2     147468
+           met3      44412
+           met4        365
+--------------------------
+               1651983
+
+
+[INFO DRT-0267] cpu time = 01:57:27, elapsed time = 00:22:20, memory = 13115.94 (MB), peak = 14029.19 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 1531.71s
+[INFO ANT-0002] Found 109 net violations.
+[INFO ANT-0001] Found 113 pin violations.
+[INFO ANT-0002] Found 109 net violations.
+[INFO ANT-0001] Found 113 pin violations.
+Design area 2294986 um^2 55% utilization.
+write_sdc -no_timestamp /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_2_route.sdc
+write_db /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_2_route.odb
+Elapsed time: 3:12:51.22[h:]min:sec. CPU time: user 73632.18 sys 103.01 (637%). Peak memory: 14365888KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_2_route              .odb      11571    73735     6.37    14029 1038525902
+5_2_route              .sdc                                       ca430bbb78
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 5_3_fillcell fillcell
+Running fillcell.tcl, stage 5_3_fillcell
+read_liberty /work/run_miner_rps4_t18/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_2_route.odb
+read_sdc /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_2_route.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+filler_placement "sky130_fd_sc_hd__fill_1 sky130_fd_sc_hd__fill_2 sky130_fd_sc_hd__fill_4 sky130_fd_sc_hd__fill_8"
+[INFO DPL-0001] Placed 364150 filler instances.
+Design area 2294986 um^2 55% utilization.
+write_sdc -no_timestamp /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_3_fillcell.sdc
+write_db /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_3_fillcell.odb
+Elapsed time: 0:06.51[h:]min:sec. CPU time: user 5.40 sys 1.11 (99%). Peak memory: 1348104KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_3_fillcell           .odb          6        7     1.00     1316 4c86a2fa87
+5_3_fillcell           .sdc                                       ca430bbb78
+cp /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_3_fillcell.sdc /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_route.sdc
+cp /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_3_fillcell.odb /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_route.odb
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 6_1_fill density_fill
+Running density_fill.tcl, stage 6_1_fill
+read_liberty /work/run_miner_rps4_t18/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_route.odb
+read_sdc /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_route.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+exec cp /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_route.sdc /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_1_fill.sdc
+exec cp /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/5_route.odb /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_1_fill.odb
+Elapsed time: 0:02.09[h:]min:sec. CPU time: user 1.24 sys 0.85 (99%). Peak memory: 897024KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_1_fill               .odb          2        2     1.00      876 4c86a2fa87
+6_1_fill               .sdc                                       ca430bbb78
+/OpenROAD-flow-scripts/flow/scripts/flow.sh 6_report final_report
+Running final_report.tcl, stage 6_report
+read_liberty /work/run_miner_rps4_t18/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_1_fill.odb
+read_sdc /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_1_fill.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+write_sdc -no_timestamp /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_final.sdc
+write_db /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_final.odb
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 5:25.05[h:]min:sec. CPU time: user 327.35 sys 5.04 (102%). Peak memory: 2299604KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation sha256d_miner (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 829059 rc segments
+[INFO RCX-0439] Coupling Cap extraction sha256d_miner ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 11% of 1985142 wires extracted
+[INFO RCX-0442] 23% of 1985142 wires extracted
+[INFO RCX-0442] 35% of 1985142 wires extracted
+[INFO RCX-0442] 54% of 1985142 wires extracted
+[INFO RCX-0442] 65% of 1985142 wires extracted
+[INFO RCX-0442] 76% of 1985142 wires extracted
+[INFO RCX-0442] 86% of 1985142 wires extracted
+[INFO RCX-0442] 100% of 1985142 wires extracted
+[INFO RCX-0045] Extract 249677 nets, 1078706 rsegs, 1078706 caps, 2442172 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0042] 200000 nets finished
+[INFO RCX-0443] 249677 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 3.39e-01 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 1.58e-05 V
+Worstcase IR drop: 1.60e-04 V
+Percentage drop  : 0.01 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 3.39e-01 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 2.51e-04 V
+Average voltage  : 1.58e-05 V
+Average IR drop  : 1.58e-05 V
+Worstcase IR drop: 2.51e-04 V
+Percentage drop  : 0.01 %
+######################################
+Cell type report:                        Count         Area
+  Fill cell                             364150   1895793.22
+  Tap cell                               55796     69811.96
+  Antenna cell                            7168     17937.20
+  Clock buffer                            2965     65432.76
+  Timing Repair Buffer                   50551    396871.88
+  Inverter                               11578     43580.55
+  Clock inverter                          1253     16527.10
+  Sequential cell                        20328    408073.88
+  Multi-Input combinational cell        131772   1276750.76
+  Total                                 645561   4190779.29
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 2294986 um^2 55% utilization.
+Elapsed time: 8:41.74[h:]min:sec. CPU time: user 622.99 sys 19.63 (123%). Peak memory: 5366564KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                           325      332     1.02     2245 N/A
+cp /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef /work/run_miner_rps4_t18/objects/sky130hd/sha256d_miner_rps4_t18/base/klayout_tech.lef
+/opt/orfs-python/bin/python3 /OpenROAD-flow-scripts/flow/util/generate_klayout_tech.py \
+	--template /OpenROAD-flow-scripts/flow/platforms/sky130hd/sky130hd.lyt \
+	--output /work/run_miner_rps4_t18/objects/sky130hd/sha256d_miner_rps4_t18/base/klayout.lyt \
+	--lef-files /work/run_miner_rps4_t18/objects/sky130hd/sha256d_miner_rps4_t18/base/klayout_tech.lef /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef   \
+	--map-files  \
+	
+/opt/orfs-python/bin/python3 /OpenROAD-flow-scripts/flow/scripts/run_command.py --log /work/run_miner_rps4_t18/logs/sky130hd/sha256d_miner_rps4_t18/base/6_1_merge.log --tee -- \
+        /opt/orfs-python/bin/python3 /OpenROAD-flow-scripts/flow/util/def2stream.py \
+        --design-name=sha256d_miner \
+        --in-def=/work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_final.def \
+        --in-files="/OpenROAD-flow-scripts/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds  " \
+        --seal-file="" \
+        --out-file=/work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_1_merged.gds \
+        --tech-file=/work/run_miner_rps4_t18/objects/sky130hd/sha256d_miner_rps4_t18/base/klayout.lyt \
+        --layer-map=
+[INFO] Reporting cells prior to loading DEF ...
+	/OpenROAD-flow-scripts/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds
+[INFO] All LEF cells have matching GDS/OAS cells
+[INFO] No orphan cells in the final layout
+Elapsed time: 0:12.80[h:]min:sec. CPU time: user 11.78 sys 1.02 (99%). Peak memory: 1252680KB.
+cp /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_1_merged.gds /work/run_miner_rps4_t18/results/sky130hd/sha256d_miner_rps4_t18/base/6_final.gds
+/work/run_miner_rps4_t18/logs/sky130hd/sha256d_miner_rps4_t18/base
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        0        1     1.00       75 49ab73092b
+1_2_yosys              .v          257      285     1.11     1732 63eab0501b
+1_2_yosys              .sdc                                       0cd4bdb2f2
+1_synth                .odb          6        6     1.00      578 81f79c49cf
+1_synth                .sdc                                       3e78b37bee
+2_1_floorplan          .odb        423     1193     2.81      791 bc4f89d47d
+2_1_floorplan          .sdc                                       3e78b37bee
+2_2_floorplan_macro    .odb          0        1     1.00      338 bc4f89d47d
+2_2_floorplan_macro    .sdc                                       3e78b37bee
+2_3_floorplan_tapcell  .odb          0        1     1.00      349 6cad8d07fa
+2_3_floorplan_tapcell  .sdc                                       3e78b37bee
+2_4_floorplan_pdn      .odb          3        3     1.00      595 b0eda7d037
+2_4_floorplan_pdn      .sdc                                       3e78b37bee
+3_1_place_gp_skip_io   .odb         32       76     2.31      708 dddfad8109
+3_1_place_gp_skip_io   .sdc                                       3e78b37bee
+3_2_place_iop          .odb          1        1     1.00      397 737326f193
+3_2_place_iop          .sdc                                       3e78b37bee
+3_3_place_gp           .odb        191      450     2.35     1955 fc31977eb7
+3_3_place_gp           .sdc                                       3e78b37bee
+3_4_place_resized      .odb         53       98     1.84     1254 fc31977eb7
+3_4_place_resized      .sdc                                       3e78b37bee
+3_5_place_dp           .odb        101      144     1.42     1492 42244618cd
+3_5_place_dp           .sdc                                       3e78b37bee
+4_1_cts                .odb         73       82     1.11     1088 61135f6d4b
+4_1_cts                .sdc                                       ca430bbb78
+4_rsz_lec                           73       82     1.11     1088 N/A
+5_1_grt                .odb       1124     4181     3.72     4089 31e24dd1b3
+5_1_grt                .sdc                                       ca430bbb78
+5_2_route              .odb      11571    73735     6.37    14029 1038525902
+5_2_route              .sdc                                       ca430bbb78
+5_3_fillcell           .odb          6        7     1.00     1316 4c86a2fa87
+5_3_fillcell           .sdc                                       ca430bbb78
+6_1_fill               .odb          2        2     1.00      876 4c86a2fa87
+6_1_fill               .sdc                                       ca430bbb78
+6_1_merge                           12       13     1.00     1223 N/A
+6_final_lec            .v          325      332     1.02     2245 9d797924c5
+6_report                           325      332     1.02     2245 N/A
+write_binary_libs                    0        0     1.00       81 N/A
+Total                            14180    80611     5.68    14029
