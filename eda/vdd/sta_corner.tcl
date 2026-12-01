@@ -10,6 +10,7 @@ read_sdc $::env(SDC)
 set_propagated_clock [all_clocks]
 read_spef $::env(SPEF)
 puts "RESULT_WNS [sta::worst_slack -max]"
+if {[catch {puts "RESULT_SLEW_CAP_VIOL [sta::max_slew_violation_count] [sta::max_capacitance_violation_count]"} e]} { puts "RESULT_SLEW_CAP_VIOL n/a" }
 report_checks -path_delay max -format summary
 if {[info exists ::env(VCD)]} {
   read_vcd -scope $::env(SCOPE) $::env(VCD)
