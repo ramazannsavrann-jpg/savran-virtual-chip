@@ -30,6 +30,11 @@ progress() {
   { echo "start=$START"; echo "now=$(date -u +%FT%TZ)"; nproc; free -m; uptime;
     ls -la $RUN/logs/sky130hd/$NICK/base 2>/dev/null; echo; tail -25 /work/run.log; } > /work/pub/progress.tmp
   mv /work/pub/progress.tmp /work/pub/progress.txt
+  # Partial results (reports + logs so far, small files only), so a stopped run still leaves its data behind.
+  if [ -n "$NICK" ]; then
+    tar -C $RUN -czf /work/pub/partial.tmp.tar.gz --exclude='*.odb' --exclude='*.v' --exclude='*.spef' --exclude='*.def' \
+      reports/sky130hd/$NICK logs/sky130hd/$NICK 2>/dev/null && mv /work/pub/partial.tmp.tar.gz /work/pub/partial.tar.gz
+  fi
 }
 ( while sleep 120; do progress; done ) &
 MON=$!

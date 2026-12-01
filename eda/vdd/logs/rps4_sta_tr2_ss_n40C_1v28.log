@@ -1,0 +1,17 @@
+RESULT_WNS -173.72503216593748
+RESULT_TRACED
+Group                  Internal  Switching    Leakage      Total
+Sequential             1.83e-02   1.13e-02   3.03e-09   2.96e-02  20.0%
+Combinational          3.67e-02   5.78e-02   2.31e-08   9.45e-02  63.8%
+Clock                  1.41e-02   9.99e-03   1.93e-09   2.41e-02  16.2%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Total                  6.91e-02   7.91e-02   2.81e-08   1.48e-01 100.0%
+RESULT_VECTORLESS 0.1
+Group                  Internal  Switching    Leakage      Total
+Sequential             1.23e-02   2.39e-03   3.05e-09   1.47e-02  24.6%
+Combinational          8.22e-03   1.29e-02   2.47e-08   2.12e-02  35.3%
+Clock                  1.41e-02   9.99e-03   1.93e-09   2.41e-02  40.2%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Total                  3.46e-02   2.53e-02   2.97e-08   5.99e-02 100.0%

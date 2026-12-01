@@ -44,6 +44,9 @@ jobs:
       - run: python3 sha256-virtual-asic/tests/run_miner_jc_tests.py --hkfix 0,1
       - run: python3 sha256-virtual-asic/tests/run_miner_ab_tests.py --n 4 --rps 1
       - run: python3 sha256-virtual-asic/tests/run_miner_ab_tests.py --n 2 --rps 2
+      # CI-AB (2026-12-01): the AsicBoost configurations that went to PNR (ASAP7-3, ARGE-M6, ARGE-M7); ~1.5 min each on 4 vCPU
+      - run: python3 sha256-virtual-asic/tests/run_miner_ab_tests.py --n 4 --rps 2
+      - run: python3 sha256-virtual-asic/tests/run_miner_ab_tests.py --n 4 --rps 4
       - run: verilator --lint-only -Wno-fatal --top-module sha256d_miner_da sha256-virtual-asic/rtl/sha256d_miner_da.sv
       - run: python3 sha256-virtual-asic/tests/run_miner_tests.py --design da --da 0 --rps 2
       - run: for r in 1 2 3; do python3 sha256-virtual-asic/tests/run_miner_tests.py --design da --da 1 --rps $r; done

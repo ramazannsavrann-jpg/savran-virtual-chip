@@ -1,0 +1,2 @@
+GATE_SIM pnr_m5_vdd: outputs=316 ok=316 bad=0 genesis_nonce_seen=True found_flag_errors=0 compile=24s run=2376s vcd=654MB
+GATE_SIM pnr_m3_vdd: outputs=286 ok=286 bad=0 genesis_nonce_seen=True found_flag_errors=0 compile=22s run=809s vcd=618MB
