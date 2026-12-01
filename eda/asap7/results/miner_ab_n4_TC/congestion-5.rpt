@@ -1,0 +1,156 @@
+violation type: Horizontal congestion
+	srcs: net:_0775253_ net:net1312 net:net266262 net:net266260 net:net238885 net:net238882 net:net238879 net:net227542 net:net225574 net:net210475 net:net210468 net:net208505 net:net207537 net:net206784 net:net206783 net:net205292 net:net185249 net:net184754 net:net184753 net:net173228
+	comment: capacity:19 usage:20 congestion:1
+	bbox = (6.2700, 157.8900) - (6.8400, 158.4600) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0000425_ net:_0138966_ net:_0139118_ net:_0139132_ net:_0139140_ net:_0577015_ net:lane\[1\].a_hk0\[2\] net:lane\[1\].a_st0\[108\] net:lane\[1\].a_st0\[140\] net:net278080 net:net267908 net:net267832 net:net267831 net:net265764 net:net232104 net:net227798 net:net227796 net:net227665 net:net226904 net:net210459 net:net200168 net:net181727 net:net171374
+	comment: capacity:22 usage:23 congestion:1
+	bbox = (6.2700, 152.1900) - (6.8400, 152.7600) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net274063 net:net272320 net:net271709 net:net269658 net:net269384 net:net266856 net:net266335 net:net265956 net:net265954 net:net265786 net:net265331 net:net230102 net:net230098 net:net226623 net:net226243 net:net226239 net:net226237 net:net226053 net:net202694 net:net200949 net:net200947 net:net199379 net:net181498 net:net171537 net:net171397
+	comment: capacity:24 usage:25 congestion:1
+	bbox = (6.8400, 124.2600) - (7.4100, 124.8300) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net199566 net:net1352 net:net268226 net:net268171 net:net266864 net:net266806 net:net266805 net:net266803 net:net266616 net:net266615 net:net231477 net:net230875 net:net230063 net:net229028 net:net227267 net:net226820 net:net226819 net:net226817 net:net226791 net:net226790 net:net226789 net:net226785 net:net200205 net:net199899 net:net199707 net:net181829 net:net181082
+	comment: capacity:24 usage:27 congestion:3
+	bbox = (6.8400, 132.2400) - (7.4100, 132.8100) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net271435 net:net270566 net:net267124 net:net266895 net:net266892 net:net266890 net:net266889 net:net237775 net:net228102 net:net228100 net:net228097 net:net227638 net:net227268 net:net227085 net:net227037 net:net200434 net:net200203 net:net199989 net:net199784 net:net181203 net:net181163 net:net181101 net:net171629 net:net171574
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.2700, 132.8100) - (6.8400, 133.3800) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0032753_ net:_0517733_ net:_0577043_ net:lane\[1\].a_st0\[125\] net:lane\[1\].a_st0\[143\] net:net274248 net:net267820 net:net266667 net:net266588 net:net266560 net:net266462 net:net226837 net:net226835 net:net226834 net:net226694 net:net226693 net:net226689 net:net226686 net:net201157 net:net199533 net:net199532 net:net181085 net:net181066 net:net180970 net:net180946
+	comment: capacity:24 usage:25 congestion:1
+	bbox = (6.8400, 145.3500) - (7.4100, 145.9200) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0032768_ net:_0138962_ net:_0138963_ net:_0138968_ net:_0138970_ net:_0409856_ net:net1370 net:net1433 net:net266166 net:net265552 net:net238394 net:net238384 net:net237792 net:net230037 net:net225542 net:net225512 net:net225509 net:net206778 net:net199206 net:net181029 net:net171389 net:net169693
+	comment: capacity:21 usage:22 congestion:1
+	bbox = (6.2700, 153.3300) - (6.8400, 153.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net1402 net:net274267 net:net272599 net:net272134 net:net271749 net:net270357 net:net270354 net:net270352 net:net268412 net:net266233 net:net233457 net:net233373 net:net231878 net:net231471 net:net230820 net:net229253 net:net229248 net:net226631 net:net201842 net:net200573 net:net182570
+	comment: capacity:20 usage:21 congestion:1
+	bbox = (7.4100, 125.9700) - (7.9800, 126.5400) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0517996_ net:lane\[1\].a_st0\[64\] net:net1385 net:net269889 net:net268003 net:net267669 net:net267519 net:net233375 net:net229815 net:net229812 net:net229297 net:net228383 net:net227927 net:net227924 net:net227921 net:net227922 net:net226899 net:net200942 net:net200158 net:net200156 net:net200157 net:net199674 net:net181282 net:net181269 net:net171631
+	comment: capacity:24 usage:25 congestion:1
+	bbox = (6.8400, 140.7900) - (7.4100, 141.3600) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net266836 net:net266557 net:net266547 net:net266520 net:net266519 net:net266518 net:net266496 net:net266492 net:net231745 net:net229293 net:net226679 net:net226663 net:net226662 net:net226660 net:net226659 net:net226656 net:net199627 net:net199516 net:net199514 net:net199502 net:net199501 net:net199499 net:net180979 net:net180930 net:net171658 net:net171506
+	comment: capacity:24 usage:26 congestion:2
+	bbox = (6.2700, 146.4900) - (6.8400, 147.0600) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net1380 net:net268300 net:net268004 net:net268000 net:net267673 net:net267395 net:net267394 net:net267392 net:net267388 net:net238893 net:net228158 net:net227838 net:net227571 net:net227328 net:net205211 net:net205147 net:net202878 net:net200121 net:net199956 net:net199844 net:net181442 net:net181130 net:net181129 net:net171615 net:net171575
+	comment: capacity:23 usage:25 congestion:2
+	bbox = (6.2700, 141.3600) - (6.8400, 141.9300) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net270569 net:net266822 net:net266820 net:net266818 net:net266725 net:net266717 net:net266709 net:net232102 net:net232101 net:net232100 net:net232097 net:net227301 net:net227296 net:net227297 net:net227295 net:net226880 net:net226875 net:net200208 net:net199788 net:net181177 net:net171639 net:net171613
+	comment: capacity:21 usage:22 congestion:1
+	bbox = (6.2700, 136.8000) - (6.8400, 137.3700) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0470301_ net:lane\[1\].a_st0\[137\] net:lane\[1\].a_st0\[145\] net:net278006 net:net269882 net:net266669 net:net266461 net:net266460 net:net266450 net:net238381 net:net226853 net:net226849 net:net226850 net:net226848 net:net226826 net:net226695 net:net199872 net:net199693 net:net199691 net:net199628 net:net199534 net:net184008 net:net181166 net:net180998
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.8400, 145.9200) - (7.4100, 146.4900) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0470301_ net:lane\[1\].a_st0\[137\] net:lane\[1\].a_st0\[145\] net:net278006 net:net269882 net:net266669 net:net266592 net:net266589 net:net266461 net:net266460 net:net266450 net:net227788 net:net227659 net:net226854 net:net226849 net:net226850 net:net226848 net:net226845 net:net226826 net:net199872 net:net199693 net:net184008 net:net181166 net:net180999 net:net180998
+	comment: capacity:23 usage:25 congestion:2
+	bbox = (6.2700, 145.9200) - (6.8400, 146.4900) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net271762 net:net268306 net:net268304 net:net267353 net:net266844 net:net266828 net:net266775 net:net266668 net:net266664 net:net266663 net:net266660 net:net266633 net:net232015 net:net230879 net:net228160 net:net227658 net:net226741 net:net226735 net:net226732 net:net226730 net:net202714 net:net200170 net:net199931 net:net199549 net:net199546 net:net184006
+	comment: capacity:24 usage:26 congestion:2
+	bbox = (5.1300, 143.6400) - (5.7000, 144.2100) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0032621_ net:_0032622_ net:_0138965_ net:_0139137_ net:lane\[1\].a_st0\[117\] net:net1400 net:net1403 net:net266821 net:net265559 net:net265462 net:net265368 net:net265362 net:net249530 net:net230625 net:net226216 net:net225618 net:net225539 net:net225506 net:net225502 net:net225501 net:net198965 net:net198964 net:net198901 net:net180718
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.2700, 153.9000) - (6.8400, 154.4700) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0577043_ net:lane\[1\].a_st0\[143\] net:lane\[1\].a_st0\[99\] net:net1404 net:net270578 net:net270577 net:net267819 net:net266780 net:net266556 net:net229912 net:net229911 net:net229910 net:net229909 net:net229908 net:net229905 net:net228168 net:net228167 net:net228166 net:net227461 net:net226799 net:net200877 net:net200876 net:net200125 net:net199932 net:net199530 net:net181495 net:net181223
+	comment: capacity:23 usage:27 congestion:4
+	bbox = (6.2700, 144.7800) - (6.8400, 145.3500) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net270569 net:net266822 net:net266820 net:net266818 net:net266725 net:net266717 net:net266709 net:net232102 net:net232100 net:net232097 net:net230070 net:net227747 net:net227296 net:net227297 net:net227295 net:net226880 net:net226875 net:net202037 net:net200208 net:net199924 net:net199788 net:net171613
+	comment: capacity:21 usage:22 congestion:1
+	bbox = (6.8400, 136.8000) - (7.4100, 137.3700) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net272961 net:net269383 net:net268083 net:net265957 net:net265952 net:net235941 net:net233538 net:net232884 net:net231876 net:net231574 net:net229362 net:net226048 net:net225441 net:net202492 net:net202067 net:net201940 net:net200685 net:net200227 net:net200143 net:net199161 net:net182021 net:net181847 net:net171599 net:net171483
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.8400, 123.6900) - (7.4100, 124.2600) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net199565 net:net199566 net:net1352 net:net278016 net:net268226 net:net268171 net:net266864 net:net266806 net:net266805 net:net266803 net:net266615 net:net237759 net:net230875 net:net230063 net:net229028 net:net227764 net:net226820 net:net226817 net:net226791 net:net226790 net:net226789 net:net226785 net:net200205 net:net199562 net:net181933
+	comment: capacity:24 usage:25 congestion:1
+	bbox = (6.2700, 132.2400) - (6.8400, 132.8100) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0032735_ net:_0032739_ net:_0032781_ net:_0139127_ net:_0358734_ net:lane\[1\].a_st0\[124\] net:net1393 net:net1412 net:net271761 net:net267906 net:net267830 net:net266515 net:net265760 net:net227799 net:net227797 net:net226683 net:net225617 net:net225615 net:net199950 net:net199875 net:net183913 net:net181043 net:net180972 net:net171545 net:net171497
+	comment: capacity:24 usage:25 congestion:1
+	bbox = (6.2700, 151.6200) - (6.8400, 152.1900) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net277995 net:net270575 net:net267680 net:net267571 net:net266630 net:net266629 net:net238901 net:net238900 net:net238898 net:net238899 net:net238380 net:net228388 net:net227842 net:net227498 net:net227457 net:net227453 net:net227449 net:net226703 net:net226702 net:net205341 net:net205340 net:net199958 net:net181285 net:net171549
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.2700, 143.0700) - (6.8400, 143.6400) on Layer -
+violation type: Horizontal congestion
+	srcs: net:st3[283] net:lane\[1\].a_st0\[122\] net:lane\[1\].a_st0\[123\] net:net1411 net:net278475 net:net267903 net:net267827 net:net267585 net:net267583 net:net265575 net:net265567 net:net232023 net:net227791 net:net227511 net:net227510 net:net227508 net:net227506 net:net225430 net:net225427 net:net225424 net:net199678 net:net199669 net:net199670 net:net199668 net:net198835 net:net180957
+	comment: capacity:25 usage:26 congestion:1
+	bbox = (5.7000, 149.9100) - (6.2700, 150.4800) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net270347 net:net269385 net:net268411 net:net266232 net:net265333 net:net265330 net:net265325 net:net231356 net:net229249 net:net228316 net:net227964 net:net226628 net:net226625 net:net226051 net:net225462 net:net202033 net:net200435 net:net199484 net:net199164 net:net180738 net:net171625
+	comment: capacity:20 usage:21 congestion:1
+	bbox = (6.2700, 125.4000) - (6.8400, 125.9700) on Layer -
+violation type: Horizontal congestion
+	srcs: net:st3[320] net:net278123 net:net270351 net:net270348 net:net269763 net:net269391 net:net268159 net:net265822 net:net229952 net:net229951 net:net229950 net:net229949 net:net229250 net:net229251 net:net229021 net:net225639 net:net225552 net:net202723 net:net202493 net:net201180 net:net201152 net:net201042 net:net199385 net:net181314 net:net171479
+	comment: capacity:24 usage:25 congestion:1
+	bbox = (6.2700, 126.5400) - (6.8400, 127.1100) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net271762 net:net267817 net:net267353 net:net266844 net:net266837 net:net266828 net:net266670 net:net266668 net:net266663 net:net266633 net:net232015 net:net230879 net:net229904 net:net228160 net:net226741 net:net226738 net:net226735 net:net226732 net:net226730 net:net202714 net:net200170 net:net199931 net:net199549 net:net199548 net:net184006
+	comment: capacity:23 usage:25 congestion:2
+	bbox = (6.2700, 143.6400) - (6.8400, 144.2100) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net271964 net:net270586 net:net270363 net:net269387 net:net268093 net:net268091 net:net268090 net:net265825 net:net265818 net:net265809 net:net233374 net:net233313 net:net230823 net:net230822 net:net230821 net:net230819 net:net230817 net:net227967 net:net225636 net:net225625 net:net201182 net:net198865 net:net181611 net:net180582
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.2700, 127.1100) - (6.8400, 127.6800) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net267579 net:net266498 net:net266490 net:net265218 net:net265216 net:net265206 net:net265202 net:net230886 net:net229304 net:net227789 net:net227502 net:net226671 net:net226667 net:net225350 net:net225347 net:net199630 net:net198845 net:net198844 net:net198839 net:net181037 net:net180603
+	comment: capacity:20 usage:21 congestion:1
+	bbox = (6.2700, 147.6300) - (6.8400, 148.2000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0032770_ net:_0139124_ net:_0139138_ net:_0423842_ net:lane\[1\].ha\[0\].nhk\[0\] net:net274250 net:net272914 net:net267581 net:net265579 net:net265578 net:net232021 net:net232019 net:net232018 net:net227662 net:net225431 net:net225425 net:net225419 net:net225339 net:net201924 net:net201078 net:net199547 net:net198837 net:net181839 net:net171653
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.2700, 149.3400) - (6.8400, 149.9100) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0811638_ net:net266156 net:net265659 net:net265561 net:net239903 net:net238911 net:net238909 net:net238907 net:net238880 net:net226612 net:net226610 net:net226203 net:net225576 net:net208506 net:net206793 net:net199954 net:net199553 net:net199452 net:net198823 net:net183914 net:net180902 net:net173423 net:net173421 net:net173224
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.2700, 156.7500) - (6.8400, 157.3200) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0032761_ net:_0032780_ net:_0138969_ net:_0139125_ net:net278490 net:net277830 net:net270572 net:net267992 net:net238498 net:net238391 net:net238390 net:net238389 net:net227458 net:net226616 net:net226615 net:net205346 net:net185098 net:net184810 net:net184750 net:net184012 net:net183875 net:net180945 net:net180903 net:net174133
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.2700, 155.0400) - (6.8400, 155.6100) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net271962 net:net271431 net:net270588 net:net269389 net:net268416 net:net266245 net:net266240 net:net265351 net:net265288 net:net236056 net:net236052 net:net231472 net:net230061 net:net228319 net:net226480 net:net226479 net:net225557 net:net204038 net:net202755 net:net201920 net:net198941 net:net183267 net:net183266 net:net180951
+	comment: capacity:23 usage:24 congestion:1
+	bbox = (6.2700, 128.2500) - (6.8400, 128.8200) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net277995 net:net270575 net:net267680 net:net267571 net:net266630 net:net266629 net:net238901 net:net238900 net:net238898 net:net238380 net:net228388 net:net227845 net:net227842 net:net227575 net:net227498 net:net227457 net:net227453 net:net227449 net:net226703 net:net205341 net:net199958 net:net199548 net:net181285 net:net171641 net:net171549
+	comment: capacity:23 usage:25 congestion:2
+	bbox = (6.8400, 143.0700) - (7.4100, 143.6400) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net278123 net:net270587 net:net270351 net:net270348 net:net269763 net:net269391 net:net268159 net:net265822 net:net229952 net:net229951 net:net229950 net:net229949 net:net229255 net:net229251 net:net229249 net:net225639 net:net225552 net:net202723 net:net202493 net:net201180 net:net201152 net:net200571 net:net199385 net:net181315 net:net181314 net:net172191 net:net171479
+	comment: capacity:24 usage:27 congestion:3
+	bbox = (6.8400, 126.5400) - (7.4100, 127.1100) on Layer -
+violation type: Horizontal congestion
+	srcs: net:_0517733_ net:net274248 net:net267897 net:net267820 net:net266667 net:net266588 net:net266560 net:net266462 net:net226837 net:net226834 net:net226831 net:net226694 net:net226695 net:net226693 net:net226692 net:net226686 net:net201157 net:net199534 net:net199533 net:net199532 net:net181085 net:net181066 net:net180970 net:net180969 net:net180946 net:net171531
+	comment: capacity:24 usage:26 congestion:2
+	bbox = (6.2700, 145.3500) - (6.8400, 145.9200) on Layer -
+violation type: Vertical congestion
+	srcs: net:net2052 net:net269680 net:net269679 net:net269506 net:net268208 net:net268207 net:net268201 net:net230566 net:net230275 net:net228935 net:net228933 net:net228932 net:net228930 net:net228931 net:net228929 net:net228928 net:net228758 net:net228756 net:net227982 net:net227980 net:net224205 net:net201959 net:net200759 net:net200596 net:net200273 net:net200272 net:net181803 net:net181487
+	comment: capacity:27 usage:28 congestion:1
+	bbox = (153.9000, 5.7000) - (154.4700, 6.2700) on Layer -
+violation type: Vertical congestion
+	srcs: net:_0077679_ net:_0077701_ net:_0318733_ net:st3[86] net:lane\[3\].a_st0\[129\] net:lane\[3\].a_st0\[130\] net:lane\[3\].a_st0\[134\] net:lane\[3\].a_st0\[147\] net:net274619 net:net268755 net:net268749 net:net263458 net:net232989 net:net229638 net:net229097 net:net228923 net:net228343 net:net228331 net:net228330 net:net228135 net:net224218 net:net200926 net:net200925 net:net200244 net:net181801 net:net181484 net:net171829
+	comment: capacity:26 usage:27 congestion:1
+	bbox = (159.6000, 5.1300) - (160.1700, 5.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net273978 net:net273977 net:net270124 net:net270115 net:net270110 net:net269593 net:net269588 net:net263417 net:net263387 net:net233093 net:net229091 net:net229085 net:net228804 net:net228454 net:net201126 net:net200740 net:net200737 net:net181550 net:net181395 net:net171871
+	comment: capacity:19 usage:20 congestion:1
+	bbox = (147.0600, 6.8400) - (147.6300, 7.4100) on Layer -
+violation type: Vertical congestion
+	srcs: net:st3[927] net:lane\[3\].a_st0\[138\] net:net274620 net:net273837 net:net271382 net:net268359 net:net268350 net:net268326 net:net229405 net:net228130 net:net228053 net:net228052 net:net228049 net:net224220 net:net202593 net:net201495 net:net198283 net:net181458 net:net181374
+	comment: capacity:18 usage:19 congestion:1
+	bbox = (157.8900, 5.1300) - (158.4600, 5.7000) on Layer -

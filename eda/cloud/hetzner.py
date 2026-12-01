@@ -3,7 +3,6 @@
 
 The Hetzner token is read only from the HCLOUD_TOKEN environment variable and never printed.
 Templates put no credential on the server (public repo cloned over HTTPS, results served over HTTP).
---key-file is only for old templates with __DEPLOY_KEY__ (file must live outside the repo).
 
   hetzner.py list
   hetzner.py create --name N --type cpx62 --location hel1 --template eda/asap7/cloud_asap7.sh \
@@ -56,7 +55,7 @@ def cmd_create(a):
         sys.exit(f"refusing: {MAX_SERVERS} servers already exist (founder limit)")
     ud = open(a.template).read()
     if "__DEPLOY_KEY__" in ud:
-        ud = ud.replace("__DEPLOY_KEY__", open(a.key_file).read().strip())
+        sys.exit("refusing: templates must not carry a credential (user data is readable from the server metadata)")
     for kv in a.set:
         k, v = kv.split("=", 1)
         ud = ud.replace(f"__{k}__", v)
@@ -89,7 +88,6 @@ def main():
     c.add_argument("--type", default="cpx62")
     c.add_argument("--location", default="hel1")
     c.add_argument("--template", required=True)
-    c.add_argument("--key-file")
     c.add_argument("--set", action="append", default=[])
     c.set_defaults(f=cmd_create)
     d = sp.add_parser("delete")

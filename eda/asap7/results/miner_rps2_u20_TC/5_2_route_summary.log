@@ -1,0 +1,13 @@
+[INFO DRT-0199]   Number of violations = 44244.
+[INFO DRT-0199]   Number of violations = 2803.
+[INFO DRT-0199]   Number of violations = 962.
+[INFO DRT-0199]   Number of violations = 18.
+[INFO DRT-0199]   Number of violations = 3.
+[INFO DRT-0199]   Number of violations = 3.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0198] Complete detail routing.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Elapsed time: 31:01.96[h:]min:sec. CPU time: user 23102.25 sys 82.14 (1245%). Peak memory: 21099768KB.
