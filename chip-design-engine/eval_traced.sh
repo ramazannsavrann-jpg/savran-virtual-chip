@@ -32,6 +32,6 @@ echo "GATE_OK $G"
 docker run --rm -v $PWD:$PWD -v $O:$O -w $PWD -e NET=$NET -e VCD=$PWD/$VCD -e SCOPE=tb_gate/dut/u $IMG \
   /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit eda/trace-power/trace_power.tcl > $O/sta_$TAG.log 2>&1 || true
 [ "$F" = ab ] && VCD=${VCD#$PWD/}
-P=$(grep -A12 RESULT_TRACED $O/sta_$TAG.log | awk '/^Total/{print $5; exit}')
+P=$(awk '/RESULT_TRACED/{f=1} f&&/^Total/{print $5; exit}' $O/sta_$TAG.log)
 echo "TRACED_POWER_W ${P:-none}"
 rm -f $PWD/$VCD $O/sim_dse_$TAG/trace.vcd 2>/dev/null || true
