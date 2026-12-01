@@ -15,6 +15,14 @@ Son güncelleme: 2026-12-01 09:30 UTC (Hetzner sohbeti: ARGE-M5 ve ASAP7-3 bitti
 ---
 
 
+## ANA YÖN (kurucu kararı 2026-12-01, her sohbet/hesap) — önce bunu oku
+`docs/decisions/ADR-010-engine-first-pqc.md` + `docs/plans/2026-12-01-master-roadmap.md`:
+tasarım keşif motoru projenin ana teknolojisi; SHA-256d (31 Aralık 2026'ya kadar kapanır) ve ML-KEM-768 (ilk ticari
+hedef) motorun doğrulama iş yükleri. Başlangıç bütçesi SIFIR: kurucunun açık onayı olmadan ücretli donanım, silikon,
+hizmet alınmaz (Hetzner mevcut kalıcı onay + günlük sınırla). Yeni iş yüküne atlama yok; her aşama devam/düzelt/durdur
+kararıyla biter. Tarihler hedeftir, garanti değil; rekabet ancak ölçülmüş aynı-koşul karşılaştırma + müşteri
+doğrulamasıyla ilan edilir.
+
 ## Bulut sunucusu durumu
 **Kurucu kuralı (2026-12-01, her sohbet/hesap):** sunucu iş bitmeden ve sonuçlar indirilmeden kapatılmaz; süre sınırı YOK.
 Aynı anda en fazla 3 sunucu (`hetzner.py` MAX_SERVERS = 3). Sunucu yalnız (a) iş bitti ve sonuçlar repoda, ya da (b) iş kesin
