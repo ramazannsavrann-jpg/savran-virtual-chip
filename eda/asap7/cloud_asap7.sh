@@ -3,7 +3,7 @@
 #   __REF__      branch holding the config (eda/asap7/__CONFIG__/config.mk)
 #   __CONFIG__   config directory under eda/asap7/
 #   __SWAP_GB__  swap file size (detailed route of large asap7 designs needs > 32 GB)
-#   __TIMEOUT__  flow timeout in seconds (keeps the server under the 4 h per-server limit)
+#   __TIMEOUT__  flow timeout in seconds (0 = no limit; founder rule 2026-12-01: no time limit)
 # No credential of any kind is on the server: the repo is public, so it is cloned over HTTPS, and results are
 # served read-only over HTTP (port 80, /pub only) for Claude to download and commit. Claude deletes the server via
 # the API. The server never mines; it only runs OpenROAD-flow-scripts.
@@ -45,8 +45,8 @@ cp $RUN/logs/asap7/$NICK/base/*.log $D/ 2>/dev/null
 R=$RUN/results/asap7/$NICK/base
 for f in 6_final.v 6_final.sdc; do [ -f $R/$f ] && gzip -c $R/$f > $D/$f.gz; done
 tail -200 /work/run.log > $D/flow_tail.log
-{ echo "start=$START"; echo "end=$(date -u +%FT%TZ)"; echo "exit=$RC"; nproc;
+{ echo "start=$START"; echo "end=$(date -u +%FT%TZ)"; echo "exit=$RC"; echo "commit=$(git -C /work/repo rev-parse HEAD)"; nproc;
   echo "max_used_plus_swap_MB=$(sort -n /work/mem.txt | tail -1)"; free -m; } > $D/run_info.txt
 find $D -size +40M -delete
 tar -C /work/res -czf /work/pub/results.tar.gz __CONFIG___TC
-echo "exit=$RC" > /work/pub/DONE
+echo "exit=$RC sha256=$(sha256sum /work/pub/results.tar.gz | cut -d" " -f1)" > /work/pub/DONE
