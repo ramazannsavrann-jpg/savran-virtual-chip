@@ -1,0 +1,31 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+source /OpenROAD-flow-scripts/flow/platforms/asap7/liberty_suppressions.tcl
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_AO_RVT_TT_nldm_211120@4181747-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122@69356-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_OA_RVT_TT_nldm_211120@3765433-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_SEQ_RVT_TT_nldm_220123@1512690-1795469364-fbb2a041.blib
+read_liberty /work/run_miner_ab_n4_TC/objects/binary_libs/asap7/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120@446864-1795469364-fbb2a041.blib
+read_db /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/3_1_place_gp_skip_io.odb
+read_sdc /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/3_1_place_gp_skip_io.sdc
+source /OpenROAD-flow-scripts/flow/platforms/asap7/setRC.tcl
+place_pins -hor_layers M4 -ver_layers M5 -min_distance 10 -min_distance_in_tracks
+Found 0 macro blocks.
+[INFO PPL-0001] Number of available slots 6252
+[INFO PPL-0002] Number of I/O             2344
+[INFO PPL-0003] Number of I/O w/sink      2344
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 376460.34 um.
+Design area 113692 um^2 20% utilization.
+write_sdc -no_timestamp /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/3_2_place_iop.sdc
+write_db /work/run_miner_ab_n4_TC/results/asap7/sha256d_miner_ab_n4_asap7/base/3_2_place_iop.odb
+Elapsed time: 0:05.06[h:]min:sec. CPU time: user 4.00 sys 1.07 (100%). Peak memory: 1370880KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_2_place_iop          .odb          5        5     1.00     1338 89fe094164
+3_2_place_iop          .sdc                                       3eddef99bc

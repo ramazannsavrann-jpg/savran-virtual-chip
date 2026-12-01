@@ -1,0 +1,76 @@
+Found gzip magic in file `/OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib.gz', decompressing using zlib.
+Found gzip magic in file `/OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib.gz', decompressing using zlib.
+Found gzip magic in file `/OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib.gz', decompressing using zlib.
+Found gzip magic in file `/OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib.gz', decompressing using zlib.
+
+23. Printing statistics.
+
+=== sha256d_miner_ab ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+   984209        -   984209        - wires
+   986540        -   986540        - wire bits
+   171935        -   171935        - public wires
+   174266        -   174266        - public wire bits
+       13        -       13        - ports
+     2344        -     2344        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+   865713 1.12E+05   865713 1.12E+05 cells
+    12092 1.06E+03    12092 1.06E+03   AND2x2_ASAP7_75t_R
+    14529 1.27E+03    14529 1.27E+03   AND3x1_ASAP7_75t_R
+     2167  221.164     2167  221.164   AND4x1_ASAP7_75t_R
+        1    0.117        1    0.117   AND4x2_ASAP7_75t_R
+      314   36.625      314   36.625   AND5x1_ASAP7_75t_R
+      705  164.462      705  164.462   AO211x2_ASAP7_75t_R
+    23685 2.07E+03    23685 2.07E+03   AO21x1_ASAP7_75t_R
+     3093  450.959     3093  450.959   AO221x1_ASAP7_75t_R
+       15    2.624       15    2.624   AO222x2_ASAP7_75t_R
+     1447  189.875     1447  189.875   AO22x1_ASAP7_75t_R
+     1008  235.146     1008  235.146   AO31x2_ASAP7_75t_R
+      339   39.541      339   39.541   AO32x1_ASAP7_75t_R
+        1    0.146        1    0.146   AO33x2_ASAP7_75t_R
+      213   37.266      213   37.266   AOI211x1_ASAP7_75t_R
+     2661  310.379     2661  310.379   AOI21x1_ASAP7_75t_R
+      146   29.802      146   29.802   AOI221x1_ASAP7_75t_R
+       94   13.705       94   13.705   AOI22x1_ASAP7_75t_R
+     2628  191.581     2628  191.581   BUFx2_ASAP7_75t_R
+        4     0.35        4     0.35   BUFx3_ASAP7_75t_R
+        1    0.146        1    0.146   BUFx6f_ASAP7_75t_R
+   122694 3.58E+04   122694 3.58E+04   DFFHQNx1_ASAP7_75t_R
+    47005 9.59E+03    47005 9.59E+03   FAx1_ASAP7_75t_R
+    71643  9.4E+03    71643  9.4E+03   HAxp5_ASAP7_75t_R
+   251366  1.1E+04   251366  1.1E+04   INVx1_ASAP7_75t_R
+        9    0.525        9    0.525   INVx2_ASAP7_75t_R
+    14702 1.93E+03    14702 1.93E+03   MAJx2_ASAP7_75t_R
+    17303 1.51E+03    17303 1.51E+03   NAND2x1_ASAP7_75t_R
+      188   30.151      188   30.151   NAND3x1_ASAP7_75t_R
+     1612  141.018     1612  141.018   NOR2x1_ASAP7_75t_R
+      137   21.972      137   21.972   NOR3x1_ASAP7_75t_R
+     6073  708.355     6073  708.355   OA211x2_ASAP7_75t_R
+    88987 9.08E+03    88987 9.08E+03   OA21x2_ASAP7_75t_R
+       95   22.162       95   22.162   OA221x2_ASAP7_75t_R
+      558   97.628      558   97.628   OA222x2_ASAP7_75t_R
+      563   82.085      563   82.085   OA22x2_ASAP7_75t_R
+     2467  539.533     2467  539.533   OA31x2_ASAP7_75t_R
+        5    0.729        5    0.729   OA33x2_ASAP7_75t_R
+     1970  229.781     1970  229.781   OAI21x1_ASAP7_75t_R
+       25    3.645       25    3.645   OAI22x1_ASAP7_75t_R
+    11657 1.02E+03    11657 1.02E+03   OR2x2_ASAP7_75t_R
+    12435 1.09E+03    12435 1.09E+03   OR3x1_ASAP7_75t_R
+     2623  267.703     2623  267.703   OR4x1_ASAP7_75t_R
+     1015   118.39     1015   118.39   OR5x1_ASAP7_75t_R
+        1    0.044        1    0.044   TIEHIx1_ASAP7_75t_R
+        1    0.044        1    0.044   TIELOx1_ASAP7_75t_R
+       14    2.449       14    2.449   XNOR2x1_ASAP7_75t_R
+   105614 1.69E+04   105614 1.69E+04   XNOR2x2_ASAP7_75t_R
+    39808 6.38E+03    39808 6.38E+03   XOR2x2_ASAP7_75t_R
+
+   Chip area for module '\sha256d_miner_ab': 112314.070260
+     of which used for sequential elements: 35777.570400 (31.85%)
+

@@ -1,0 +1,12 @@
+violation type: Short
+	srcs: net:net266916 net:net181055
+	bbox = (6.6820, 256.7160) - (6.7190, 256.7340) on Layer M2
+violation type: Short
+	srcs: net:net1356 net:net181267
+	bbox = (7.5550, 138.2760) - (7.5920, 138.2940) on Layer M2
+violation type: Metal Spacing
+	srcs: net:VDD net:net231781
+	bbox = (6.8580, 255.1660) - (6.8730, 255.1670) on Layer M3
+violation type: Metal Spacing
+	srcs: net:VDD net:net266933
+	bbox = (6.8660, 255.1620) - (6.9700, 255.1680) on Layer M4
