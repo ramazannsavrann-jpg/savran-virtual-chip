@@ -28,7 +28,7 @@ found no measured tt low-VDD sky130 silicon data either).
    report come from the fixed libraries; libraries rebuilt by `run_sweep.sh` from the pinned commit give the same WNS.
 2. `eda/vdd/sta_corner.tcl`: OpenSTA with the corner `.lib`, the flow SDC, propagated clock and the extracted SPEF.
    Activity is either the ARGE-M5 zero-delay gate-level VCD, regenerated here (316/316 outputs correct, genesis nonce
-   seen), or vectorless 0.1.
+   seen), or vectorless 0.1. Gate-level result lines: `eda/vdd/logs/gate_sim_results.txt`.
 3. Achieved period = 18 ns − WNS. Energy per hash = power at the 18 ns SDC clock × 18 ns (ADR-009 Report A). This is
    the frequency-independent energy per cycle, since leakage is < 0.01 %. Throughput and density use the achieved period.
 
@@ -82,7 +82,8 @@ RPS=4 uses the ARGE-M5 netlist and VCD (18 ns).
 - **Electrical limits at low voltage (disclosed, audit F5)**: at 1.28 V the tt-sized netlist has 12,022 max-slew and
   3,178 max-cap violations (RPS=4). The worst slew is 34.5 ns against the 5 ns table limit, ×6.9 beyond the
   characterised range. At tt the counts are 457 / 113, from the auditor's run (`eda/vdd/logs/audit_*`). RPS=2 at 1.28 V
-  has 9,713 / 2,700 (this run's counter). Where STA extrapolates beyond the tables, the 1.28 V numbers are less
+  has 9,713 / 2,700 (this run's counter). The counts are not comparable across corners: the SkyWater max-transition limit differs per
+  corner (1.5 / 5 / 10 / 10 / 5 ns from 1.76 V down to 1.28 V), so only the per-corner value is quoted. Where STA extrapolates beyond the tables, the 1.28 V numbers are less
   accurate; a slew-repaired run is needed before the low-voltage figures are used as design targets.
 - **Hold (measured by the auditor)**: register-to-register hold is met at 1.28 V (worst +0.60 ns). The input-port hold
   of −6.37 ns is an artefact of the SDC boundary (input delay 1 ns), not a register path.
