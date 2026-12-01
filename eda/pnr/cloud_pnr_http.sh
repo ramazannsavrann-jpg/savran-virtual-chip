@@ -5,6 +5,7 @@
 #   __SWAP_GB__  swap file size (0 = none)
 #   __TIMEOUT__  flow timeout in seconds (0 = no limit; founder rule 2026-12-01: no time limit)
 #   __TRACE__    clock period in ns for traced power on the final netlist (ARGE-M3 method), 0 = skip
+#   __AB_N__     0 = plain sha256d_miner; N > 0 = AsicBoost sha256d_miner_ab with N lanes (trace via eda/exp-ab1-tp)
 # No credential of any kind is on the server: the repo is public, so it is cloned over HTTPS, and results are
 # served read-only over HTTP (port 80, /pub only) for Claude to download and commit. Claude deletes the server via
 # the API. The server never mines; it only runs OpenROAD-flow-scripts.
@@ -59,10 +60,17 @@ if [ "__TRACE__" != "0" ] && [ -f $R/6_final.v ] && [ -f $R/6_final.spef ]; then
   mkdir -p eda/trace-power/out
   yosys -q -p "read_liberty -ignore_miss_func -ignore_miss_dir $LIB; proc; opt_clean; write_verilog -noattr eda/trace-power/out/cells_sim.v"
   TAG=pnr___CONFIG__
-  python3 eda/trace-power/run_trace_power.py --net $R/6_final.v --tag $TAG --period-ns __TRACE__ > $D/gate_sim_$TAG.log 2>&1
+  if [ __AB_N__ -gt 0 ]; then
+    TOP=sha256d_miner_ab
+    python3 eda/exp-ab1-tp/run_trace_ab.py --net $R/6_final.v --n __AB_N__ --tag $TAG --period-ns __TRACE__ \
+      --top $TOP --work /work/repo/eda/trace-power/out > $D/gate_sim_$TAG.log 2>&1
+  else
+    TOP=sha256d_miner
+    python3 eda/trace-power/run_trace_power.py --net $R/6_final.v --tag $TAG --period-ns __TRACE__ > $D/gate_sim_$TAG.log 2>&1
+  fi
   echo "gate_sim_exit=$?" >> $D/gate_sim_$TAG.log
   docker run --rm -v /work:/work -w /work/repo -e NET=$R/6_final.v -e SDC=$R/6_final.sdc -e SPEF=$R/6_final.spef \
-    -e VCD=eda/trace-power/out/sim_$TAG/trace.vcd -e SCOPE=tb_gate/dut/u $IMG \
+    -e TOP=$TOP -e VCD=eda/trace-power/out/sim_$TAG/trace.vcd -e SCOPE=tb_gate/dut/u $IMG \
     /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit eda/trace-power/trace_power.tcl > $D/sta_trace_$TAG.log 2>&1
   python3 eda/trace-power/vcd_activity.py eda/trace-power/out/sim_$TAG/trace.vcd $(python3 -c "print(int(float(\"__TRACE__\")*1000))") > $D/activity_$TAG.log 2>&1
   echo "trace_end=$(date -u +%FT%TZ)" >> $D/run_info.txt
