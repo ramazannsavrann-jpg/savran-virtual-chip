@@ -1,0 +1,20 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+read_liberty /work/run_miner_ab_n4_t9_u30/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/5_2_route.odb
+read_sdc /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/5_2_route.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+filler_placement "sky130_fd_sc_hd__fill_1 sky130_fd_sc_hd__fill_2 sky130_fd_sc_hd__fill_4 sky130_fd_sc_hd__fill_8"
+[INFO DPL-0001] Placed 2287433 filler instances.
+Took 13 seconds: filler_placement "sky130_fd_sc_hd__fill_1 sky130_fd_sc_hd__fill_2 sky130_fd_sc_hd__fill_4 sky130_fd_sc_hd__fill_8"
+Design area 9876698 um^2 41% utilization.
+write_sdc -no_timestamp /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/5_3_fillcell.sdc
+write_db /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/5_3_fillcell.odb
+Elapsed time: 0:30.33[h:]min:sec. CPU time: user 24.88 sys 5.44 (99%). Peak memory: 6291932KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_3_fillcell           .odb         30       30     1.00     6144 c88569f3d5
+5_3_fillcell           .sdc                                       7662e9aa1b
