@@ -1,0 +1,17 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+read_liberty /work/run_miner_ab_n4_t9_u30/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/5_route.odb
+Took 7 seconds: read_db /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/5_route.odb
+read_sdc /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/5_route.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+exec cp /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/5_route.sdc /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/6_1_fill.sdc
+exec cp /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/5_route.odb /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/6_1_fill.odb
+Elapsed time: 0:08.68[h:]min:sec. CPU time: user 4.96 sys 3.72 (99%). Peak memory: 3958628KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_1_fill               .odb          8        9     1.00     3865 c88569f3d5
+6_1_fill               .sdc                                       7662e9aa1b

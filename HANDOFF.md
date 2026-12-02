@@ -34,7 +34,16 @@ Yöntem: `python3 eda/cloud/hetzner.py create --name <ad> --type ccx33 --templat
 --set CONFIG=<config> --set SWAP_GB=<n> --set TIMEOUT=0 --set TRACE=<ns|0> --set AB_N=<0|N>` (asap7: `eda/asap7/cloud_asap7.sh`).
 İlerleme `http://<ip>/progress.txt`, bitince `DONE` (exit + sha256) ve `results.tar.gz`.
 
-AÇIK SUNUCU: 178475080 (ccx33, hel1) — ARGE-M6, 2026-12-01 09:23 UTC açıldı, dal `arge-m6`, config `miner_ab_n4_t9`.
+AÇIK SUNUCULAR (2026-12-02 05:30 UTC):
+- 178575475 (cpx62) — ARGE-M7 2. deneme (util 30), 2026-12-01 23:12 UTC, dal `arge-m7`, config `miner_ab_n4_rps4_t18_u30`.
+- 178608433 (ccx33) — DSE-1 AsicBoost noktaları + UTIL-1 (%36/%28 kaba yönlendirme), 2026-12-02 05:26 UTC, dal `dse-util`,
+  şablon `eda/cloud/cloud_dse_http.sh`.
+Silinenler (2026-12-01/02; `hetzner.py delete` her silmeyi API'den doğruladı):
+- 178475080 ccx33 ARGE-M6 1. deneme (util 40, ayrıntılı yönlendirmede ilerlemedi, kurucu kararıyla durduruldu): 09:23 → 19:11, ≈ 2,2 €
+- 178476943 cpx62 ARGE-M7 1. deneme (util 40, aynı nedenle durduruldu): 09:38 → 23:13, ≈ 2,8 €
+- 178549826 ccx33 ARGE-M6 2. deneme (util 30, bitti, sonuçlar arge-m6 dalında): 19:11 → 05:26, ≈ 2,3 €
+Ders: AsicBoost gibi kablo talebi yüksek tasarımlarda tam koşudan önce kaba yönlendirme taşmasına bakılır (UTIL-1);
+yerel çalışma ortamı sık yeniden başladığı için uzun işler yerelde değil sunucuda koşturulur.
 Silinenler (2026-11-30/12-01, toplam ≈ 4,7 €):
 - 178410642 ccx33 ARGE-M5: 22:26 → 03:17, ≈ 4 sa 50 dk ≈ 1,1 €
 - 178409799 cpx62 ASAP7-3 1. deneme + boşta bekleme: 22:17 → 06:36, ≈ 8 sa 18 dk ≈ 1,7 €

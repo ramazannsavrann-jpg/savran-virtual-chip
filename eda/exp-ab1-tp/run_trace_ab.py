@@ -33,6 +33,8 @@ def main() -> int:
     ap.add_argument("--win", type=int, default=150)
     ap.add_argument("--start", type=int, default=jc.GENESIS_NONCE - 200)
     ap.add_argument("--work", default="/tmp/ab1tp")
+    ap.add_argument("--period-ns", type=float, default=5.0, help="clock period; must equal the SDC clock for power")
+    ap.add_argument("--top", default="sha256d_miner", help="module name in the netlist (PNR netlist: sha256d_miner_ab)")
     a = ap.parse_args()
 
     work = os.path.join(a.work, f"sim_{a.tag}")
@@ -51,10 +53,10 @@ def main() -> int:
 
     wrap = os.path.join(work, "wrap.v")
     with open(wrap, "w") as fh:
-        subprocess.run([sys.executable, os.path.join(TP, "make_wrapper.py"), a.net], check=True, stdout=fh)
+        subprocess.run([sys.executable, os.path.join(TP, "make_wrapper.py"), a.net, a.top], check=True, stdout=fh)
     t0 = time.time()
     subprocess.run(["iverilog", "-g2012", "-o", os.path.join(work, "sim.vvp"), "-s", "tb_gate",
-                    f"-Ptb_gate.N={a.n}", f"-Ptb_gate.FILL={a.fill}", f"-Ptb_gate.WIN={a.win}",
+                    f"-Ptb_gate.N={a.n}", f"-Ptb_gate.FILL={a.fill}", f"-Ptb_gate.WIN={a.win}", f"-Ptb_gate.HALF={a.period_ns / 2}",
                     os.path.join(HERE, "tb_gate_ab.sv"), os.path.join(TP, "out", "cells_sim.v"), wrap,
                     os.path.abspath(a.net)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     t1 = time.time()

@@ -1,0 +1,66 @@
+start=2026-12-01T09:25:40Z
+now=2026-12-01T19:09:45Z
+8
+               total        used        free      shared  buff/cache   available
+Mem:           31335       26399        4724           4         628        4935
+Swap:          65535           1       65534
+ 19:09:45 up  9:45,  0 user,  load average: 3.01, 3.44, 3.59
+total 704
+drwxr-xr-x 2 root root   4096 Dec  1 11:31 .
+drwxr-xr-x 3 root root   4096 Dec  1 09:25 ..
+-rw-r--r-- 1 root root  17084 Dec  1 09:25 1_1_yosys_canonicalize.log
+-rw-r--r-- 1 root root  20414 Dec  1 09:41 1_2_yosys.log
+-rw-r--r-- 1 root root    764 Dec  1 09:41 1_synth.json
+-rw-r--r-- 1 root root   1680 Dec  1 09:41 1_synth.log
+-rw-r--r-- 1 root root   2053 Dec  1 09:43 2_1_floorplan.json
+-rw-r--r-- 1 root root  85847 Dec  1 09:43 2_1_floorplan.log
+-rw-r--r-- 1 root root     92 Dec  1 09:43 2_2_floorplan_macro.json
+-rw-r--r-- 1 root root   1367 Dec  1 09:43 2_2_floorplan_macro.log
+-rw-r--r-- 1 root root     92 Dec  1 09:44 2_3_floorplan_tapcell.json
+-rw-r--r-- 1 root root   1383 Dec  1 09:44 2_3_floorplan_tapcell.log
+-rw-r--r-- 1 root root    159 Dec  1 09:44 2_4_floorplan_pdn.json
+-rw-r--r-- 1 root root   1574 Dec  1 09:44 2_4_floorplan_pdn.log
+-rw-r--r-- 1 root root    242 Dec  1 09:46 3_1_place_gp_skip_io.json
+-rw-r--r-- 1 root root   8458 Dec  1 09:46 3_1_place_gp_skip_io.log
+-rw-r--r-- 1 root root    157 Dec  1 09:46 3_2_place_iop.json
+-rw-r--r-- 1 root root   1781 Dec  1 09:46 3_2_place_iop.log
+-rw-r--r-- 1 root root   2250 Dec  1 09:58 3_3_place_gp.json
+-rw-r--r-- 1 root root  23666 Dec  1 09:58 3_3_place_gp.log
+-rw-r--r-- 1 root root   1956 Dec  1 10:01 3_4_place_resized.json
+-rw-r--r-- 1 root root  70393 Dec  1 10:01 3_4_place_resized.log
+-rw-r--r-- 1 root root   3180 Dec  1 10:09 3_5_place_dp.json
+-rw-r--r-- 1 root root   7039 Dec  1 10:09 3_5_place_dp.log
+-rw-r--r-- 1 root root   2395 Dec  1 10:25 4_1_cts.json
+-rw-r--r-- 1 root root 125139 Dec  1 10:25 4_1_cts.log
+-rw-r--r-- 1 root root   5471 Dec  1 10:16 4_rsz_lec_check.log
+-rw-r--r-- 1 root root   6493 Dec  1 10:16 4_rsz_lec.log
+-rw-r--r-- 1 root root   6227 Dec  1 11:31 5_1_grt.json
+-rw-r--r-- 1 root root 185912 Dec  1 11:31 5_1_grt.log
+-rw-r--r-- 1 root root  34279 Dec  1 18:52 5_2_route.tmp.log
+-rw-r--r-- 1 root root    667 Dec  1 09:41 write_binary_libs.log
+
+Total wire length on LAYER met4 = 4718720 um.
+Total wire length on LAYER met5 = 26622 um.
+Total number of vias = 6501038.
+Up-via summary (total 6501038):
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1    2723197
+           met1    3094884
+           met2     527511
+           met3     153448
+           met4       1998
+--------------------------
+               6501038
+
+
+[INFO DRT-0195] Start 10th optimization iteration.
+    Completing 10% with 86765 violations.
+    elapsed time = 00:00:00, memory = 25398.71 (MB).
+    Completing 20% with 86765 violations.
+    elapsed time = 00:00:01, memory = 25593.04 (MB).
+    Completing 30% with 86220 violations.
+    elapsed time = 00:34:18, memory = 25436.63 (MB).
+    Completing 40% with 86220 violations.
+    elapsed time = 00:34:18, memory = 25436.63 (MB).

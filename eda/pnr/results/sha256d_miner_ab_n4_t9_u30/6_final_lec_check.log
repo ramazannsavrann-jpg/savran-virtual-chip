@@ -1,0 +1,143 @@
+[2026-12-02 03:02:19.799] [miter_logger] [info] MiterStrategy::run starting
+[2026-12-02 03:02:19.799] [miter_logger] [info] Collecting POs for design 0: sha256d_miner_ab
+
+[2026-12-02 03:17:16.309] [miter_logger] [info] Collected 124877 PIs for design 0
+
+[2026-12-02 03:17:16.310] [miter_logger] [info] Collected 245553 POs for design 0
+
+[2026-12-02 03:17:16.317] [miter_logger] [info] design 0 PI summary by model/term (124877 total terminals, 12 unique rows):
+| Model                    | Term        |  Count |
+|--------------------------|-------------|--------|
+| sky130_fd_sc_hd__dfxtp_1 | Q           | 122694 |
+| sha256d_miner_ab         | mid         |   1024 |
+| sha256d_miner_ab         | st3         |   1024 |
+| sha256d_miner_ab         | nonce_start |     32 |
+| sha256d_miner_ab         | w16         |     32 |
+| sha256d_miner_ab         | w17         |     32 |
+| sha256d_miner_ab         | w2          |     32 |
+| sky130_fd_sc_hd__conb_1  | HI          |      2 |
+| sky130_fd_sc_hd__conb_1  | LO          |      2 |
+| sha256d_miner_ab         | clk         |      1 |
+| sha256d_miner_ab         | rst_n       |      1 |
+| sha256d_miner_ab         | run         |      1 |
+
+[2026-12-02 03:17:16.327] [miter_logger] [info] design 0 PO summary by model/term (245553 total terminals, 6 unique rows):
+| Model                    | Term      |  Count |
+|--------------------------|-----------|--------|
+| sky130_fd_sc_hd__dfxtp_1 | CLK       | 122694 |
+| sky130_fd_sc_hd__dfxtp_1 | D         | 122694 |
+| sha256d_miner_ab         | h7_out    |    128 |
+| sha256d_miner_ab         | nonce_out |     32 |
+| sha256d_miner_ab         | found     |      4 |
+| sha256d_miner_ab         | out_valid |      1 |
+
+[2026-12-02 03:17:16.560] [miter_logger] [info] Collecting POs for design 1: sha256d_miner_ab
+
+[2026-12-02 03:17:26.276] [miter_logger] [info] size of common inputs: 124873
+[2026-12-02 03:17:26.276] [miter_logger] [info] size of diff0 inputs: 0
+[2026-12-02 03:17:26.276] [miter_logger] [info] size of diff1 inputs: 0
+[2026-12-02 03:17:26.313] [miter_logger] [info] Collected 124921 PIs for design 1
+
+[2026-12-02 03:17:26.313] [miter_logger] [info] Collected 245553 POs for design 1
+
+[2026-12-02 03:17:26.318] [miter_logger] [info] design 1 PI summary by model/term (124921 total terminals, 14 unique rows):
+| Model                    | Term        |  Count |
+|--------------------------|-------------|--------|
+| sky130_fd_sc_hd__dfxtp_1 | Q           | 120119 |
+| sky130_fd_sc_hd__dfxtp_2 | Q           |   2003 |
+| sha256d_miner_ab         | mid         |   1024 |
+| sha256d_miner_ab         | st3         |   1024 |
+| sky130_fd_sc_hd__dfxtp_4 | Q           |    572 |
+| sha256d_miner_ab         | nonce_start |     32 |
+| sha256d_miner_ab         | w16         |     32 |
+| sha256d_miner_ab         | w17         |     32 |
+| sha256d_miner_ab         | w2          |     32 |
+| sky130_fd_sc_hd__conb_1  | HI          |     24 |
+| sky130_fd_sc_hd__conb_1  | LO          |     24 |
+| sha256d_miner_ab         | clk         |      1 |
+| sha256d_miner_ab         | rst_n       |      1 |
+| sha256d_miner_ab         | run         |      1 |
+
+[2026-12-02 03:17:26.327] [miter_logger] [info] design 1 PO summary by model/term (245553 total terminals, 10 unique rows):
+| Model                    | Term      |  Count |
+|--------------------------|-----------|--------|
+| sky130_fd_sc_hd__dfxtp_1 | CLK       | 120119 |
+| sky130_fd_sc_hd__dfxtp_1 | D         | 120119 |
+| sky130_fd_sc_hd__dfxtp_2 | CLK       |   2003 |
+| sky130_fd_sc_hd__dfxtp_2 | D         |   2003 |
+| sky130_fd_sc_hd__dfxtp_4 | CLK       |    572 |
+| sky130_fd_sc_hd__dfxtp_4 | D         |    572 |
+| sha256d_miner_ab         | h7_out    |    128 |
+| sha256d_miner_ab         | nonce_out |     32 |
+| sha256d_miner_ab         | found     |      4 |
+| sha256d_miner_ab         | out_valid |      1 |
+
+[2026-12-02 03:17:26.332] [miter_logger] [info] normalizeInputs: starting
+[2026-12-02 03:17:26.607] [miter_logger] [info] diff0 input: 1350823.183.0.
+[2026-12-02 03:17:26.609] [miter_logger] [info] diff0 input: 1350823.182.0.
+[2026-12-02 03:17:26.615] [miter_logger] [info] diff0 input: 1350822.183.0.
+[2026-12-02 03:17:26.621] [miter_logger] [info] diff0 input: 1350822.182.0.
+[2026-12-02 03:17:26.629] [miter_logger] [info] diff1 input: 1699053.182.0.
+[2026-12-02 03:17:26.633] [miter_logger] [info] diff1 input: 1699044.183.0.
+[2026-12-02 03:17:26.637] [miter_logger] [info] diff1 input: 1699056.183.0.
+[2026-12-02 03:17:26.638] [miter_logger] [info] diff1 input: 1699055.183.0.
+[2026-12-02 03:17:26.638] [miter_logger] [info] diff1 input: 1699042.182.0.
+[2026-12-02 03:17:26.639] [miter_logger] [info] diff1 input: 1699054.182.0.
+[2026-12-02 03:17:26.644] [miter_logger] [info] diff1 input: 1699047.183.0.
+[2026-12-02 03:17:26.644] [miter_logger] [info] diff1 input: 1699035.182.0.
+[2026-12-02 03:17:26.646] [miter_logger] [info] diff1 input: 1699047.182.0.
+[2026-12-02 03:17:26.646] [miter_logger] [info] diff1 input: 1699043.182.0.
+[2026-12-02 03:17:26.646] [miter_logger] [info] diff1 input: 1699049.182.0.
+[2026-12-02 03:17:26.647] [miter_logger] [info] diff1 input: 1699044.182.0.
+[2026-12-02 03:17:26.648] [miter_logger] [info] diff1 input: 1699053.183.0.
+[2026-12-02 03:17:26.648] [miter_logger] [info] diff1 input: 1699052.183.0.
+[2026-12-02 03:17:26.649] [miter_logger] [info] diff1 input: 1699037.182.0.
+[2026-12-02 03:17:26.652] [miter_logger] [info] diff1 input: 1699050.182.0.
+[2026-12-02 03:17:26.653] [miter_logger] [info] diff1 input: 1699058.182.0.
+[2026-12-02 03:17:26.654] [miter_logger] [info] diff1 input: 1699038.183.0.
+[2026-12-02 03:17:26.655] [miter_logger] [info] diff1 input: 1699048.182.0.
+[2026-12-02 03:17:26.658] [miter_logger] [info] diff1 input: 1699048.183.0.
+[2026-12-02 03:17:26.659] [miter_logger] [info] diff1 input: 1699041.183.0.
+[2026-12-02 03:17:26.661] [miter_logger] [info] diff1 input: 1699052.182.0.
+[2026-12-02 03:17:26.661] [miter_logger] [info] diff1 input: 1699039.182.0.
+[2026-12-02 03:17:26.662] [miter_logger] [info] diff1 input: 1699046.182.0.
+[2026-12-02 03:17:26.662] [miter_logger] [info] diff1 input: 1699055.182.0.
+[2026-12-02 03:17:26.663] [miter_logger] [info] diff1 input: 1699037.183.0.
+[2026-12-02 03:17:26.663] [miter_logger] [info] diff1 input: 1699042.183.0.
+[2026-12-02 03:17:26.663] [miter_logger] [info] diff1 input: 1699045.183.0.
+[2026-12-02 03:17:26.664] [miter_logger] [info] diff1 input: 1699054.183.0.
+[2026-12-02 03:17:26.665] [miter_logger] [info] diff1 input: 1699049.183.0.
+[2026-12-02 03:17:26.665] [miter_logger] [info] diff1 input: 1699057.182.0.
+[2026-12-02 03:17:26.668] [miter_logger] [info] diff1 input: 1699045.182.0.
+[2026-12-02 03:17:26.668] [miter_logger] [info] diff1 input: 1699046.183.0.
+[2026-12-02 03:17:26.669] [miter_logger] [info] diff1 input: 1699040.183.0.
+[2026-12-02 03:17:26.669] [miter_logger] [info] diff1 input: 1699057.183.0.
+[2026-12-02 03:17:26.670] [miter_logger] [info] diff1 input: 1699051.183.0.
+[2026-12-02 03:17:26.670] [miter_logger] [info] diff1 input: 1699035.183.0.
+[2026-12-02 03:17:26.673] [miter_logger] [info] diff1 input: 1699039.183.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699036.183.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699056.182.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699058.183.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699051.182.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699041.182.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699038.182.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699050.183.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699040.182.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699043.183.0.
+[2026-12-02 03:17:26.675] [miter_logger] [info] diff1 input: 1699036.182.0.
+[2026-12-02 03:17:26.725] [miter_logger] [info] size of common inputs: 124873
+[2026-12-02 03:17:26.725] [miter_logger] [info] size of diff0 inputs: 4
+[2026-12-02 03:17:26.725] [miter_logger] [info] size of diff1 inputs: 48
+[2026-12-02 03:17:26.785] [miter_logger] [info] normalizeOutputs: starting
+[2026-12-02 03:17:27.490] [miter_logger] [info] size of common outputs: 245553
+[2026-12-02 03:17:27.490] [miter_logger] [info] size of diff0 outputs: 0
+[2026-12-02 03:17:27.490] [miter_logger] [info] size of diff1 outputs: 0
+[2026-12-02 03:17:27.578] [miter_logger] [info] size of PIs in circuit 0: 124877
+[2026-12-02 03:17:27.579] [miter_logger] [info] size of PIs in circuit 1: 124921
+[2026-12-02 03:17:27.579] [miter_logger] [info] size of POs in circuit 0: 245553
+[2026-12-02 03:17:27.579] [miter_logger] [info] size of POs in circuit 1: 245553
+[2026-12-02 03:29:33.400] [miter_logger] [info] Building miter expression
+[2026-12-02 03:29:33.437] [miter_logger] [info] Finished building miter expression
+[2026-12-02 03:29:35.265] [miter_logger] [info] Starting solver
+[2026-12-02 03:32:31.505] [miter_logger] [info] SAT solver finished: UNSAT
+[2026-12-02 03:32:31.505] [miter_logger] [info] Circuits are IDENTICAL

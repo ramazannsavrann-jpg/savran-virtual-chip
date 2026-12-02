@@ -1,4 +1,5 @@
-"""Bus wrapper for a netlist written with `splitnets -ports` (ports like \\nonce_start[3]). Module name: miner_w."""
+"""Bus wrapper for a netlist written with `splitnets -ports` (ports like \\nonce_start[3]). Module name: miner_w.
+Usage: make_wrapper.py <netlist.v> [top]   (top defaults to sha256d_miner)"""
 import re
 import sys
 from collections import defaultdict
@@ -25,4 +26,4 @@ for d, hi, name in busdecl:
 ports = []
 for b, (d, hi) in buses.items():
     ports.append(f"  {d} wire {'[' + str(hi) + ':0] ' if hi >= 0 else ''}{b}")
-print("module miner_w(\n" + ",\n".join(ports) + "\n);\n  sha256d_miner u (\n" + ",\n".join(conns) + "\n  );\nendmodule")
+print("module miner_w(\n" + ",\n".join(ports) + "\n);\n  " + (sys.argv[2] if len(sys.argv) > 2 else "sha256d_miner") + " u (\n" + ",\n".join(conns) + "\n  );\nendmodule")
