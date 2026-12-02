@@ -23,15 +23,14 @@ yosys -q -s $O/$TAG.ys
 [ -f eda/trace-power/out/cells_sim.v ] || { mkdir -p eda/trace-power/out; yosys -q -p "read_liberty -ignore_miss_func -ignore_miss_dir $LIB; proc; opt_clean; write_verilog -noattr eda/trace-power/out/cells_sim.v"; }
 if [ "$F" = miner ]; then
   python3 eda/trace-power/run_trace_power.py --net $NET --tag dse_$TAG > $O/gate_$TAG.log 2>&1 && G=1 || G=0
-  VCD=eda/trace-power/out/sim_dse_$TAG/trace.vcd
+  VCD=$PWD/eda/trace-power/out/sim_dse_$TAG/trace.vcd   # absolute path in both branches
 else
   python3 eda/exp-ab1-tp/run_trace_ab.py --net $NET --n $N --tag dse_$TAG --work $O > $O/gate_$TAG.log 2>&1 && G=1 || G=0
   VCD=$O/sim_dse_$TAG/trace.vcd
 fi
 echo "GATE_OK $G"
-docker run --rm -v $PWD:$PWD -v $O:$O -w $PWD -e NET=$NET -e VCD=$PWD/$VCD -e SCOPE=tb_gate/dut/u $IMG \
+docker run --rm -v $PWD:$PWD -v $O:$O -w $PWD -e NET=$NET -e VCD=$VCD -e SCOPE=tb_gate/dut/u $IMG \
   /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit eda/trace-power/trace_power.tcl > $O/sta_$TAG.log 2>&1 || true
-[ "$F" = ab ] && VCD=${VCD#$PWD/}
 P=$(awk '/RESULT_TRACED/{f=1} f&&/^Total/{print $5; exit}' $O/sta_$TAG.log)
 echo "TRACED_POWER_W ${P:-none}"
-rm -f $PWD/$VCD $O/sim_dse_$TAG/trace.vcd 2>/dev/null || true
+rm -f $VCD 2>/dev/null || true   # VCDs are GB-sized; power is already in sta_$TAG.log
