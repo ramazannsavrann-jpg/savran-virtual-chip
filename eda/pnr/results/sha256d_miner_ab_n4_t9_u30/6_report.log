@@ -1,0 +1,96 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+read_liberty /work/run_miner_ab_n4_t9_u30/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/6_1_fill.odb
+Took 7 seconds: read_db /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/6_1_fill.odb
+read_sdc /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/6_1_fill.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+write_sdc -no_timestamp /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/6_final.sdc
+write_db /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/6_final.odb
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 30:42.58[h:]min:sec. CPU time: user 1417.53 sys 242.07 (90%). Peak memory: 31416900KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation sha256d_miner_ab (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 3456761 rc segments
+[INFO RCX-0439] Coupling Cap extraction sha256d_miner_ab ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 4% of 7517337 wires extracted
+[INFO RCX-0442] 14% of 7517337 wires extracted
+[INFO RCX-0442] 20% of 7517337 wires extracted
+[INFO RCX-0442] 25% of 7517337 wires extracted
+[INFO RCX-0442] 31% of 7517337 wires extracted
+[INFO RCX-0442] 36% of 7517337 wires extracted
+[INFO RCX-0442] 41% of 7517337 wires extracted
+[INFO RCX-0442] 47% of 7517337 wires extracted
+[INFO RCX-0442] 55% of 7517337 wires extracted
+[INFO RCX-0442] 63% of 7517337 wires extracted
+[INFO RCX-0442] 72% of 7517337 wires extracted
+[INFO RCX-0442] 76% of 7517337 wires extracted
+[INFO RCX-0442] 85% of 7517337 wires extracted
+[INFO RCX-0442] 94% of 7517337 wires extracted
+[INFO RCX-0442] 100% of 7517337 wires extracted
+[INFO RCX-0045] Extract 1007920 nets, 4464643 rsegs, 4464643 caps, 8776293 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0042] 200000 nets finished
+[INFO RCX-0042] 300000 nets finished
+[INFO RCX-0042] 400000 nets finished
+[INFO RCX-0042] 500000 nets finished
+[INFO RCX-0042] 600000 nets finished
+[INFO RCX-0042] 700000 nets finished
+[INFO RCX-0042] 800000 nets finished
+[INFO RCX-0042] 900000 nets finished
+[INFO RCX-0042] 1000000 nets finished
+[INFO RCX-0443] 1007920 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 3.08e+00 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 2.50e-05 V
+Worstcase IR drop: 4.57e-04 V
+Percentage drop  : 0.03 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 3.08e+00 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 4.97e-04 V
+Average voltage  : 2.49e-05 V
+Average IR drop  : 2.49e-05 V
+Worstcase IR drop: 4.97e-04 V
+Percentage drop  : 0.03 %
+######################################
+Cell type report:                         Count          Area
+  Fill cell                             2287433   14128891.98
+  Tap cell                               320032     400424.04
+  Antenna cell                            26006      65077.41
+  Clock buffer                            17769     385861.32
+  Timing Repair Buffer                   211543    1696577.15
+  Inverter                                39274     148139.58
+  Clock inverter                           8073     110173.16
+  Sequential cell                        122694    2460888.94
+  Multi-Input combinational cell         499639    4609555.93
+  Total                                 3532463   24005589.51
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 9876698 um^2 41% utilization.
+Elapsed time: 45:03.01[h:]min:sec. CPU time: user 2494.80 sys 298.84 (103%). Peak memory: 31416900KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                          1842     1660     0.90    30680 N/A

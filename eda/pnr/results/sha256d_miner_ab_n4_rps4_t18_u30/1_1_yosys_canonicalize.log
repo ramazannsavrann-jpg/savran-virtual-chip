@@ -1,0 +1,90 @@
+Yosys 0.68+post (git sha1 UNKNOWN, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
+Using ABC speed script.
+1. Executing Liberty frontend: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+2. Executing Liberty frontend: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+3. Executing Verilog-2005 frontend: /work/repo/sha256-virtual-asic/rtl/sha256d_miner.sv
+4. Executing Verilog-2005 frontend: /work/repo/sha256-virtual-asic/rtl/sha256d_miner_ab.sv
+5. Executing Verilog-2005 frontend: /OpenROAD-flow-scripts/flow/platforms/sky130hd/cells_clkgate_hd.v
+6. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256d_miner_ab'.
+7. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256d_miner_ab'.
+8. Executing HIERARCHY pass (managing design hierarchy).
+9. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256d_miner_ab'.
+9.1. Analyzing design hierarchy..
+9.2. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.3. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.4. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.5. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.6. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.7. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.8. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.9. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.10. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.11. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.12. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.13. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.14. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.15. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.16. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.17. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.18. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.19. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.20. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.21. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.22. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.23. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.24. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.25. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.26. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.27. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.28. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.29. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.30. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.31. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.32. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.33. Executing AST frontend in derive mode using pre-parsed AST for module `\sha256_rounds_m'.
+9.34. Analyzing design hierarchy..
+9.35. Analyzing design hierarchy..
+9.36. Analyzing design hierarchy..
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Warning: Ignoring module $paramod$961e39dbb6c1c8051aeaa8d92b32e3aeda785353\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$e34ee71fe2f792babc02ba257b37a229ab2a1ad7\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$c212f8707abff9fe41e21eafed3cf803555a468a\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$c4fa8e83008692eb56acf06fc3f0c68551cc20bf\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$2b0454d61920a2c4ecaf93dc4da9b04dc4a9d0cd\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$d9579d0b8b8bccbbee772d32c49c5d294f158db2\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$50e25884db9cbac7dc33fef8255487d7094bdfbb\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$ced2ec3c76d684aba5b4dd932b29a83e4503ba24\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$f94f99125d0022ef42640d9d98bd1be76e1b1dc6\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$7d51a6a1e2115b34b856c5abeb56a006d2915380\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$3fb492358690720465f309c52abdd74f121b2853\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$89d2831b2755a5864053981fbfc805b048163d23\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$b8fe3f3749a7c1f87a63ad99bb520910b1c0a8df\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$1f8e4f229c4bdafb6a0bf46c0de69ddabbce9aaf\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$9b5eeda0aa8bf6e50232621505613be76e01ff20\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$523e5a4cb749c5c95b60de1671343eab69e28f02\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$f8fcd0449f20e46e2238395fd94db9efacb4ea52\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$e23fe111a8f5e3297ba229e1f3b6f915cfdb5b54\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$8c16bafb831ac73d31611228e1a90c6ef2d39a41\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$9f1ea3364d89d570707f5d901dfd182dd6502881\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$8f17b13e9779b7bc11eb24ec03aa52c691a2e398\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$3f97f3ee943073aa0583261979d4437e33e1570e\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$1c2a207d476abdf82ba6890a8b4731efe5f77c7c\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$216ad7a182ab1739393c151e318b4d8dae396842\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$20debf240917066a5419a23ed1c3a118f0f852b6\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$24c895c57560cb676b6d3b87d3abfcd8d4d21a88\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$f44ac0fd2c3eb44735af36ce4bee8daee9c056f0\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$3acf7cfeb1d42812e14b30c4f2e8b02d9a2fd453\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$1bf9941ba17e23dca266dfc8ca054f4d59989cea\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module sha256d_miner_ab because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$717d24b4a39f9c4f69f33be71b8f50be708e0e95\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$7172828e5faa560ce31a6be4d10093d80e8d6ffc\sha256_rounds_m because it contains processes (run 'proc' command first).
+Warning: Ignoring module $paramod$244705f375e16bb3c26f54aec3c9d6420e2e90d9\sha256_rounds_m because it contains processes (run 'proc' command first).
+11. Executing RTLIL backend.
+Warnings: 33 unique messages, 33 total
+End of script. Logfile hash: 2e73e654df, time: 1.73s, user: 1.54s, system: 0.11s, MEM: 98.68 MB peak
+Yosys 0.68+post (git sha1 UNKNOWN, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
+Time spent: 46% 2x chparam (0 sec), 41% 1x hierarchy (0 sec), ...
+Elapsed time: 0:01.78[h:]min:sec. CPU time: user 1.65 sys 0.13 (99%). Peak memory: 101284KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        1        2     1.00       98 df34ee6d61

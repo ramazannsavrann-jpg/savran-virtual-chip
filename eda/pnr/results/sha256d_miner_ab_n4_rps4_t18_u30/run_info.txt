@@ -1,0 +1,10 @@
+start=2026-12-01T23:14:25Z
+end=2026-12-02T06:15:44Z
+exit=0
+commit=17087237ef3b9ab419420a9ed9270dd4bfef9bb1
+16
+max_used_plus_swap_MB=37147
+               total        used        free      shared  buff/cache   available
+Mem:           31331         861       11314           3       19620       30470
+Swap:          65535          98       65437
+trace_end=2026-12-02T09:05:12Z
