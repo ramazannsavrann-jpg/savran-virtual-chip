@@ -8,7 +8,7 @@ Biçim: `kod | sohbet | durum | başlangıç | not`
 | Kod | Sohbet | Durum | Başlangıç | Not |
 |---|---|---|---|---|
 | EXP-JC1b | gece döngüsü / ana çip sohbeti | sırada | 2026-11-28 | HANDOFF 7. bölüm |
-| EXP-AB1 PNR = ARGE-M6: AsicBoost N=4 RPS=2 sky130 PNR (9 ns, RPS=2 ile aynı hedef) + izli güç | ana çip sohbeti → 2026-11-30 Hetzner sohbeti | denetimde: PNR:sky130 util 30, izli 6,84 nJ/hash (RPS=2'ye göre −%13,9), 31,3 MH/s/mm² (+%9,8), kapı 1144/1144; 1. deneme util 40 sıkıştı, durduruldu (≈ 2,2 €), 2. deneme ≈ 2,3 € | 2026-11-28 | yalnız eda/pnr/miner_ab_n4_t9, eda/trace-power, eda/exp-ab1-tp, eda/pnr/cloud_pnr_http.sh, eda/cloud/hetzner.py + docs |
+| EXP-AB1 PNR = ARGE-M6: AsicBoost N=4 RPS=2 sky130 PNR (9 ns, RPS=2 ile aynı hedef) + izli güç | ana çip sohbeti → 2026-11-30 Hetzner sohbeti | denetimde: PNR:sky130 util 30, izli 6,84 nJ/hash (RPS=2'ye göre −%13,8), hücre alanı yoğunluğu 31,3 MH/s/mm² (+%9,8), çekirdek alanı yoğunluğu −%16 (util 30/40), kapı 1144/1144; 1. deneme util 40 sıkıştı, durduruldu (≈ 2,2 €), 2. deneme ≈ 2,3 € | 2026-11-28 | yalnız eda/pnr/miner_ab_n4_t9, eda/trace-power, eda/exp-ab1-tp, eda/pnr/cloud_pnr_http.sh, eda/cloud/hetzner.py + docs |
 | ARGE-M1 ölçüm sözleşmesi (ADR-009) | tartışma-masası sohbeti | bitti | 2026-11-28 | Ar-Ge masası #1 kararı |
 | ARGE-M2 izli güç akışı (VCD) SYNTH | tartışma-masası sohbeti | bitti | 2026-11-28 | docs/benchmarks/2026-11-28-arge-m2-traced-power.md |
 | ARGE-M3 izli güç PNR (RPS=2 eşit sıkılık) | tartışma-masası sohbeti | bitti | 2026-11-28 | config eda/pnr/miner_rps2_t9 (9,0 ns); cloud_pnr.sh artık 6_final.v/.spef saklıyor; Hetzner token bu sohbette verilmeli |
