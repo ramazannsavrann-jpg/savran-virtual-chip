@@ -6,7 +6,8 @@ read_lef $P/lef/sky130_fd_sc_hd.tlef
 read_lef $P/lef/sky130_fd_sc_hd_merged.lef
 read_liberty $P/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
 read_verilog $::env(NET)
-link_design sha256d_miner
+# TOP: design name (default sha256d_miner; the AsicBoost PNR netlist is sha256d_miner_ab).
+if {[info exists ::env(TOP)]} { link_design $::env(TOP) } else { link_design sha256d_miner }
 if {[info exists ::env(SDC)]} {
   # PNR netlist (ARGE-M3): the flow's own SDC (target clock), propagated clock tree, extracted parasitics.
   read_sdc $::env(SDC)

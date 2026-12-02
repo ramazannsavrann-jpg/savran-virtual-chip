@@ -8,7 +8,7 @@ Biçim: `kod | sohbet | durum | başlangıç | not`
 | Kod | Sohbet | Durum | Başlangıç | Not |
 |---|---|---|---|---|
 | EXP-JC1b | gece döngüsü / ana çip sohbeti | sırada | 2026-11-28 | HANDOFF 7. bölüm |
-| EXP-AB1 PNR | ana çip sohbeti | sırada | 2026-11-28 | RPS=2 N=4 PNR + güç |
+| EXP-AB1 PNR = ARGE-M6: AsicBoost N=4 RPS=2 sky130 PNR (9 ns, RPS=2 ile aynı hedef) + izli güç | ana çip sohbeti → 2026-11-30 Hetzner sohbeti | devam (Hetzner ccx33, sınırsız süre) | 2026-11-28 | yalnız eda/pnr/miner_ab_n4_t9, eda/trace-power, eda/exp-ab1-tp, eda/pnr/cloud_pnr_http.sh, eda/cloud/hetzner.py + docs |
 | ARGE-M1 ölçüm sözleşmesi (ADR-009) | tartışma-masası sohbeti | bitti | 2026-11-28 | Ar-Ge masası #1 kararı |
 | ARGE-M2 izli güç akışı (VCD) SYNTH | tartışma-masası sohbeti | bitti | 2026-11-28 | docs/benchmarks/2026-11-28-arge-m2-traced-power.md |
 | ARGE-M3 izli güç PNR (RPS=2 eşit sıkılık) | tartışma-masası sohbeti | bitti | 2026-11-28 | config eda/pnr/miner_rps2_t9 (9,0 ns); cloud_pnr.sh artık 6_final.v/.spef saklıyor; Hetzner token bu sohbette verilmeli |
@@ -25,3 +25,4 @@ Biçim: `kod | sohbet | durum | başlangıç | not`
 | ARGE-M5 RPS=4 eşit sıkılık PNR (18 ns) + izli güç | tartışma-masası sohbeti → 2026-11-30 Hetzner sohbeti | bitti (izli 5,98 nJ/hash PNR:sky130, yoğunluk 18,2 MH/s/mm²; denetim: düzeltmelerle onay) | 2026-11-28 | docs/benchmarks/2026-12-01-arge-m5-rps4-equal-tightness-pnr.md; Hetzner ccx33 ≈4 sa 50 dk ≈1,1 €, sunucu silindi |
 | EXP-JC1b jc'siz hk_fix (HKFIX=0), ABC buffer'sız gecikme kıyası | gece Ar-Ge döngüsü 2026-11-29 | bitti (aday, tutulmadı: gecikme eşit, alan -%1,02) | 2026-11-29 | yalnız rtl/sha256d_miner_jc.sv (HKFIX parametresi, varsayılan 1 = JC1), test seçeneği, eda/exp-jc1b/; bulutsuz |
 | EQ-1 Madenci aşamalarının biçimsel eşdeğerliği (175 aşama, FIPS referansı) | 2026-11-30 Hetzner sohbeti | bitti (175/175 ispat, 6 mutant beklendiği gibi, hashlib çapası; denetim onaylı) | 2026-12-01 | yalnız formal/eq1 + docs |
+| VDD-1 Voltaj taraması (ss_n40C 1,28–1,76 V, RPS=4 izli + RPS=2) + LATCH-1 kütüphane analizi | 2026-11-30 Hetzner sohbeti | bitti, denetim onaylı (izli: RPS=4 −%52,9, RPS=2 −%54,3; latch beklemede) | 2026-12-01 | yalnız eda/vdd + docs; bulut yok |
