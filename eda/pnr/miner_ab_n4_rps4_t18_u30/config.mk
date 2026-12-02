@@ -10,4 +10,4 @@ export VERILOG_TOP_PARAMS = N 4 RPS 4
 export SDC_FILE      = /work/repo/eda/pnr/miner_ab_n4_rps4_t18_u30/constraint.sdc
 export CORE_UTILIZATION = 30
 export PLACE_DENSITY = 0.45
-# ARGE-M7 run 2 (2026-12-01): run 1 (util 40) stalled at ~15.7k violations after 16 detailed-route iterations (eda/pnr/results/sha256d_miner_ab_n4_rps4_t18_u40_stopped/). Util 30 / density 0.45 as ARGE-M6 run 2 (global route overflow ~0 at util 30).
+# ARGE-M7 run 2 (2026-12-01): run 1 (util 40) was still at ~15.7k violations after 16 detailed-route iterations (falling slowly) when stopped (eda/pnr/results/sha256d_miner_ab_n4_rps4_t18_u40_stopped/). Util 30 / density 0.45 as ARGE-M6 run 2 (global route overflow ~0 at util 30).
