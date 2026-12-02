@@ -34,7 +34,7 @@ AsicBoost lane sharing (ARGE-M6).
 | | RPS=4, ARGE-M5 (util 40) | **AsicBoost N=4 RPS=4 (util 30)** | Change |
 |---|---|---|---|
 | Target / achieved period | 18.0 / 23.97 ns | 18.0 / **25.29 ns** (WNS −7.29 ns) | |
-| Clock tightness (target ÷ achieved) | 0.751 | 0.712 | **−5.2 % (just outside ADR-009 ±5 %)** |
+| Clock tightness (target ÷ achieved) | 0.751 | 0.712 | **−5.2 % (outside ADR-009 ±5 %)** |
 | Hashes per clock (SIM) | 1 | 4 | |
 | Throughput | 41.7 MH/s | **158.2 MH/s** | ×3.79 |
 | Flip-flops (synthesis) | 20,328 | 62,955 (15,739 per hash) | −22.6 % per hash |
@@ -72,7 +72,7 @@ Energy: 1.17 W × 18 ns ÷ 4 = 5.27 nJ. Mean switching activity is 0.415 per 18 
 - Voltage scaling (VDD-1) was measured on the RPS=4 netlist, not on this one; applying it here is a class-D estimate.
 
 ## Confounders
-1. **Clock tightness 0.712 vs 0.751 = −5.2 %**, just outside the ADR-009 ±5 % band. AsicBoost N=4 RPS=4 is the more
+1. **Clock tightness 0.712 vs 0.751 = −5.2 %**, outside the ADR-009 ±5 % band. AsicBoost N=4 RPS=4 is the more
    over-constrained design, which costs it some timing-repair area and power, so the gap likely favours the baseline.
    It is still outside the contract. A run at a target of ≈ 19 ns (tightness ≥ 0.713) would turn the comparison into
    an ADR-009 result (not run; Hetzner paused by the founder).
