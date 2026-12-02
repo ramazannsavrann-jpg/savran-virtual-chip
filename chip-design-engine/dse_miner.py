@@ -38,7 +38,8 @@ def functional(fam, r, n):
         cmd = [sys.executable, os.path.join(TESTS, "run_miner_tests.py"), "--rps", str(r)]
     else:
         cmd = [sys.executable, os.path.join(TESTS, "run_miner_ab_tests.py"), "--n", str(n), "--rps", str(r)]
-    return subprocess.run(cmd, capture_output=True, text=True).returncode == 0
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    return r.returncode == 0, (r.stdout + r.stderr)[-600:]
 
 
 def synth(fam, r, n):
@@ -75,8 +76,12 @@ def evaluate(fam, r, n, do_traced, cache):
     rec = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "id": f"DSE-1:{key}", "parent_id": "DSE-1",
            "arch": "sha256d_miner" if fam == "miner" else "sha256d_miner_ab", "params": {"RPS": r, "N": n},
            "mutation_type": "parameter (RPS x AsicBoost N)", "hypothesis": "energy/density Pareto over RPS and lane sharing"}
-    if not functional(fam, r, n):
-        rec.update(functional_status="FAILED_FUNCTIONAL", failure_reason="RTL simulation vs golden model failed")
+    ok, tail = functional(fam, r, n)
+    if not ok:
+        # Keep the tool output: a failed test can be a design bug or a broken environment (e.g. no C++ compiler for
+        # Verilator); the two must not be confused in the design memory.
+        rec.update(functional_status="FAILED_FUNCTIONAL", failure_reason="RTL simulation vs golden model failed",
+                   failure_output_tail=tail)
         return rec
     rec["functional_status"] = "FUNCTIONAL (SIM)"
     s = synth(fam, r, n)

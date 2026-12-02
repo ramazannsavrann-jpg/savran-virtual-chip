@@ -11,7 +11,8 @@ export HOME=/root
 mkdir -p /work/pub /work/out
 ( cd /work/pub && python3 -m http.server 80 ) &
 if [ __SWAP_GB__ -gt 0 ]; then fallocate -l __SWAP_GB__G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile; fi
-apt-get update -q && apt-get install -y -q docker.io git yosys iverilog verilator python3-pytest
+apt-get update -q && apt-get install -y -q docker.io git yosys iverilog verilator build-essential python3-pytest
+verilator --version; g++ --version | head -1
 cd /work && git clone --depth 1 --branch __REF__ https://github.com/ramazannsavrann-jpg/savran-virtual-chip.git repo
 IMG=openroad/orfs@sha256:b7be8a1b7be792eface91b4df4a737bee93ec15136a77a03ed0bdf1416905510
 docker pull $IMG

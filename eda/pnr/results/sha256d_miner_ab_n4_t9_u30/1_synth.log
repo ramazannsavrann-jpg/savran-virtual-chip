@@ -1,0 +1,23 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+read_liberty /work/run_miner_ab_n4_t9_u30/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+link_design sha256d_miner_ab
+Took 14 seconds: link_design sha256d_miner_ab
+read_sdc /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/1_2_yosys.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+eliminate_dead_logic
+Removed 0 unused instances and 0 unused nets.
+Design area 7205601 um^2 100% utilization.
+write_sdc -no_timestamp /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/1_synth.sdc
+write_db /work/run_miner_ab_n4_t9_u30/results/sky130hd/sha256d_miner_ab_n4_t9_u30/base/1_synth.odb
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 0:20.41[h:]min:sec. CPU time: user 18.90 sys 1.51 (99%). Peak memory: 2157420KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_synth                .odb         20       20     1.00     2106 28d959331c
+1_synth                .sdc                                       a5d3110b4d

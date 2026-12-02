@@ -53,7 +53,7 @@ cp $RUN/logs/sky130hd/$NICK/base/*.log $D/ 2>/dev/null
 R=$RUN/results/sky130hd/$NICK/base
 for f in 6_final.v 6_final.sdc 6_final.spef; do [ -f $R/$f ] && gzip -c $R/$f > $D/$f.gz; done
 tail -200 /work/run.log > $D/flow_tail.log
-{ echo "start=$START"; echo "end=$(date -u +%FT%TZ)"; echo "exit=$RC"; echo "commit=$(git -C /work/repo rev-parse HEAD)"; nproc;
+{ echo "start=$START"; echo "end=$(date -u +%FT%TZ)"; echo "exit=$RC"; echo "commit=$(git -C /work/repo rev-parse HEAD)"; echo "trace_ns=__TRACE__ ab_n=__AB_N__"; nproc;
   echo "max_used_plus_swap_MB=$(sort -n /work/mem.txt | tail -1)"; free -m; } > $D/run_info.txt
 # Traced power on the placed design (ARGE-M3 method): zero-delay gate-level nonce scan of 6_final.v (Icarus) checked
 # against the golden model, then OpenSTA with the flow SDC, propagated clock and extracted SPEF.
