@@ -10,7 +10,7 @@ Templates put no credential on the server (public repo cloned over HTTPS, result
   hetzner.py delete --id 123   (waits until the API no longer lists the server)
 
 Rules (founder, 2026-12-01): at most 3 servers at once, no time limit; delete a server only when its results are
-in the repo or it failed for good; total spend <= 10 EUR/day; never mining.
+in the repo or it failed for good; total spend <= 20 EUR/day (raised from 10 EUR on 2026-12-01); never mining.
 """
 import argparse
 import json
@@ -21,7 +21,7 @@ import urllib.error
 import urllib.request
 
 API = "https://api.hetzner.cloud/v1"
-MAX_SERVERS = 3  # founder rule 2026-12-01: at most 3 at once, no time limit, daily spend <= 10 EUR
+MAX_SERVERS = 3  # founder rule 2026-12-01: at most 3 at once, no time limit, daily spend <= 20 EUR
 
 
 def call(method, path, body=None):

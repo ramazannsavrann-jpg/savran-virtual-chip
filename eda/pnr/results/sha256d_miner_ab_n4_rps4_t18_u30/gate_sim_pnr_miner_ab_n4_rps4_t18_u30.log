@@ -1,0 +1,2 @@
+GATE_SIM pnr_miner_ab_n4_rps4_t18_u30: nonces=316 lane_outputs=1264 ok=1264 bad=0 gaps=0 genesis_lane0_seen=True found_flag_errors=0 compile=61s run=8725s vcd=2677MB
+gate_sim_exit=0
