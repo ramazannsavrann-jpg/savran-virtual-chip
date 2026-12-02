@@ -1,0 +1,27 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+read_liberty /work/run_u28/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /work/run_u28/results/sky130hd/sha256d_miner_ab_n4_t9_u28/base/3_1_place_gp_skip_io.odb
+read_sdc /work/run_u28/results/sky130hd/sha256d_miner_ab_n4_t9_u28/base/3_1_place_gp_skip_io.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+place_pins -hor_layers met3 -ver_layers met2
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 18484
+[INFO PPL-0002] Number of I/O             2344
+[INFO PPL-0003] Number of I/O w/sink      2344
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 3036384.25 um.
+Design area 7656335 um^2 30% utilization.
+write_sdc -no_timestamp /work/run_u28/results/sky130hd/sha256d_miner_ab_n4_t9_u28/base/3_2_place_iop.sdc
+write_db /work/run_u28/results/sky130hd/sha256d_miner_ab_n4_t9_u28/base/3_2_place_iop.odb
+Elapsed time: 0:03.92[h:]min:sec. CPU time: user 2.56 sys 1.35 (99%). Peak memory: 1454464KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_2_place_iop          .odb          3        4     1.00     1420 6f055b8393
+3_2_place_iop          .sdc                                       a5d3110b4d
