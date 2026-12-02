@@ -19,7 +19,8 @@ else
        s#eda/exp-ab1-tp/stat_ab_n$N.txt#$O/stat_$TAG.txt#" eda/exp-ab1-tp/net_ab.ys > $O/$TAG.ys
 fi
 grep -q "$NET" $O/$TAG.ys || { echo "netlist path not substituted"; exit 2; }
-yosys -q -s $O/$TAG.ys
+# Reuse an existing netlist (e.g. synthesised by an earlier run) so only simulation + power are repeated.
+if [ -s "$NET" ] && [ -n "${REUSE_NET:-}" ]; then echo "REUSED_NETLIST $NET"; else yosys -q -s $O/$TAG.ys; fi
 [ -f eda/trace-power/out/cells_sim.v ] || { mkdir -p eda/trace-power/out; yosys -q -p "read_liberty -ignore_miss_func -ignore_miss_dir $LIB; proc; opt_clean; write_verilog -noattr eda/trace-power/out/cells_sim.v"; }
 if [ "$F" = miner ]; then
   python3 eda/trace-power/run_trace_power.py --net $NET --tag dse_$TAG > $O/gate_$TAG.log 2>&1 && G=1 || G=0

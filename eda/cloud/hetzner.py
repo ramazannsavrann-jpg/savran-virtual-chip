@@ -59,7 +59,7 @@ def cmd_create(a):
     for kv in a.set:
         k, v = kv.split("=", 1)
         ud = ud.replace(f"__{k}__", v)
-    left = [t for t in ("__REF__", "__CONFIG__", "__RESULTS__", "__SWAP_GB__", "__TIMEOUT__", "__NICK__", "__TRACE__", "__AB_N__", "__POINTS__", "__UTILS__") if t in ud]
+    left = [t for t in ("__REF__", "__CONFIG__", "__RESULTS__", "__SWAP_GB__", "__TIMEOUT__", "__NICK__", "__TRACE__", "__AB_N__", "__POINTS__", "__UTILS__", "__NETREF__") if t in ud]
     if left:
         sys.exit(f"unfilled placeholders: {left}")
     r = call("POST", "/servers", {"name": a.name, "server_type": a.type, "location": a.location,
