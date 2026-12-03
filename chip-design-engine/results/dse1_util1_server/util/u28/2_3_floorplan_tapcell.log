@@ -1,0 +1,18 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+read_liberty /work/run_u28/objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1795469365-ed1652ed.blib
+read_db /work/run_u28/results/sky130hd/sha256d_miner_ab_n4_t9_u28/base/2_2_floorplan_macro.odb
+read_sdc /work/run_u28/results/sky130hd/sha256d_miner_ab_n4_t9_u28/base/2_2_floorplan_macro.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[INFO TAP-0005] Inserted 342411 tapcells.
+Design area 7656335 um^2 30% utilization.
+write_sdc -no_timestamp /work/run_u28/results/sky130hd/sha256d_miner_ab_n4_t9_u28/base/2_3_floorplan_tapcell.sdc
+write_db /work/run_u28/results/sky130hd/sha256d_miner_ab_n4_t9_u28/base/2_3_floorplan_tapcell.odb
+Elapsed time: 0:03.22[h:]min:sec. CPU time: user 2.06 sys 1.15 (99%). Peak memory: 1197440KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_3_floorplan_tapcell  .odb          3        3     1.00     1169 4f01de4294
+2_3_floorplan_tapcell  .sdc                                       a5d3110b4d
