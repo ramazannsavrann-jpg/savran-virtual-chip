@@ -29,7 +29,7 @@ Son güncelleme: 2026-12-03 (Hetzner sohbeti kapanışı; yarın yeni hesap deva
 - ARGE-M6: AsicBoost N=4 RPS=2, 6,84 nJ/hash.
 - ARGE-M7: AsicBoost N=4 RPS=4, **5,27 nJ/hash** (PNR:sky130, izli, tt 1,80 V'ta en düşük; ARGE-M5 kıyası ADR-009 ±%5 dışı, gösterge).
 
-**Main'e girmeyi bekleyen (bu PR ile girer):** DSE-1 motoru + sonuçları + UTIL-1, rapor
+**Main'e girmeyi bekleyen: açık PR #37 (dal `dse-util`):** DSE-1 motoru + sonuçları + UTIL-1, rapor
 `docs/benchmarks/2026-12-02-dse1-util1-results.md` — **henüz denetlenmedi**. Yeni hesabın ilk işi independent-auditor.
 
 **Önemli bulgular (sıradaki işlerin girdisi):**
