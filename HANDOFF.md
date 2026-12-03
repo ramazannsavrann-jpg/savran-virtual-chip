@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-12-01 09:30 UTC (Hetzner sohbeti: ARGE-M5 ve ASAP7-3 bitti, ARGE-M6 sunucuda).
+Son güncelleme: 2026-12-03 (Hetzner sohbeti kapanışı; yarın yeni hesap devam edecek).
 
 > **DEPO AÇIK (public) KALACAK — kurucu kararı 2026-12-01.** (2026-11-28'de Actions dakikası için açılmıştı; "1 Aralık'ta gizli yap" notu bu kararla İPTAL.)
 > Açık depo olduğu için hiçbir anahtar, token ya da şifre dosyaya, commit'e veya loga ASLA yazılmaz (Hetzner token yalnız ortam değişkeni `HCLOUD_TOKEN`). Deploy key YÖNTEMİ BIRAKILDI (2026-12-01): sunucuya hiçbir kimlik bilgisi
@@ -14,6 +14,46 @@ Son güncelleme: 2026-12-01 09:30 UTC (Hetzner sohbeti: ARGE-M5 ve ASAP7-3 bitti
 
 ---
 
+
+## YENİ HESAP İÇİN BAŞLANGIÇ (2026-12-03) — önce bunu oku
+**Durum:** Hiç Hetzner sunucusu açık değil (son silme 2026-12-02 12:46, API'den doğrulandı). Zamanlı kontrol yok.
+**Kurucu kararları (2026-12-02):**
+- Hetzner ölçümleri DURDURULDU (haftalık Claude kullanım kotası). Kurucu açıkça izin vermeden yeni sunucu açılmaz.
+- Kota azken sunucu açık bırakılmaz: kota bitince sunucuyu silecek kimse kalmaz, fatura işler.
+- Günlük harcama sınırı 20 € (2026-12-01); bütçe sıfırdan başlar; ücretli donanım/hizmet yalnız kurucu onayıyla (ADR-010).
+- Bildirimler ve adım açıklamaları Türkçe.
+
+**Bu sohbette biten işler (hepsi main'de, denetlendi):**
+- ARGE-M5, ASAP7-3, EQ-1 (175 aşamanın biçimsel ispatı), VDD-1 (voltaj taraması), CI-AB.
+- Teknik denetim + envanter + yol haritası + ADR-010 (motor önce; ML-KEM-768 ilk ticari hedef).
+- ARGE-M6: AsicBoost N=4 RPS=2, 6,84 nJ/hash.
+- ARGE-M7: AsicBoost N=4 RPS=4, **5,27 nJ/hash** (PNR:sky130, izli, tt 1,80 V'ta en düşük; ARGE-M5 kıyası ADR-009 ±%5 dışı, gösterge).
+
+**Main'e girmeyi bekleyen (bu PR ile girer):** DSE-1 motoru + sonuçları + UTIL-1, rapor
+`docs/benchmarks/2026-12-02-dse1-util1-results.md` — **henüz denetlenmedi**. Yeni hesabın ilk işi independent-auditor.
+
+**Önemli bulgular (sıradaki işlerin girdisi):**
+- AsicBoost kazancı RPS arttıkça azalıyor (−%19 → −%12, SYNTH).
+- AsicBoost N=4 RPS=6 = 2,09 nJ (SYNTH): en iyi aday.
+- Voltaj 1,76→1,28 V (ss_n40C) −%53 enerji ama yoğunluk ÷4,8.
+- AsicBoost sky130'da util ≤ %33 ile yönlendirilebiliyor (%36'da kaba yönlendirme taşması 2.896).
+
+**Ortam dersleri:**
+- Yerel çalışma ortamı sık yeniden başlıyor; uzun işler yerelde bitmez.
+- Arka plan izleyicileri ölür; dockerd ve swap yeniden açılmalı.
+- Sunucu şablonları ara sonuçları `/pub/partial.tar.gz` ile yayınlar.
+- Yeni bulut imajında `build-essential` gerekir (Verilator için).
+- AsicBoost gibi kablo yoğun tasarımda önce `make grt` taşmasına bakılır (UTIL-1).
+
+**SIRADAKİ (öncelik sırası, Hetzner gerektirmeyenler önce):**
+1. DSE-1/UTIL-1 raporunu independent-auditor'a denetlet, düzelt, birleştir.
+2. Motor iyileştirmesi (yerel, ücretsiz):
+   - `dse_miner.py` design_memory'deki ölçülmüş noktaları yeniden ölçmesin (önbellek);
+   - sıkışıklık filtresi (make grt taşması) motora girsin;
+   - yol haritası §3 motor ölçütleri (üretim payı, hipervolüm, vekil model hatası) SHA-256d verisiyle hesaplansın.
+3. Aralık sonu Aşama 0 kapanışı (yol haritası §4): üretim kontrollerinden temiz "son çekirdek" adayı AsicBoost N=4 + RPS=4
+   veya RPS=6, util ≤ %33. Hetzner gerektirir → kurucu onayı.
+4. Ocak: motorun iş yükü sözleşmesi + Keccak üreteci (ML-KEM-768 hazırlığı).
 
 ## ANA YÖN (kurucu kararı 2026-12-01, her sohbet/hesap) — önce bunu oku
 `docs/decisions/ADR-010-engine-first-pqc.md` + `docs/plans/2026-12-01-master-roadmap.md`:
@@ -34,11 +74,11 @@ Yöntem: `python3 eda/cloud/hetzner.py create --name <ad> --type ccx33 --templat
 --set CONFIG=<config> --set SWAP_GB=<n> --set TIMEOUT=0 --set TRACE=<ns|0> --set AB_N=<0|N>` (asap7: `eda/asap7/cloud_asap7.sh`).
 İlerleme `http://<ip>/progress.txt`, bitince `DONE` (exit + sha256) ve `results.tar.gz`.
 
-AÇIK SUNUCULAR (2026-12-02 05:30 UTC):
-- 178575475 (cpx62) — ARGE-M7 2. deneme (util 30), 2026-12-01 23:12 UTC, dal `arge-m7`, config `miner_ab_n4_rps4_t18_u30`.
-- 178608433 (ccx33) — DSE-1 AsicBoost noktaları + UTIL-1 (%36/%28 kaba yönlendirme), 2026-12-02 05:26 UTC, dal `dse-util`,
-  şablon `eda/cloud/cloud_dse_http.sh`.
+AÇIK SUNUCU YOK (2026-12-02 12:46 UTC'den beri).
 Silinenler (2026-12-01/02; `hetzner.py delete` her silmeyi API'den doğruladı):
+- 178609579 ccx33 DSE-1/UTIL-1: 05:37 → 09:41, ≈ 0,9 €
+- 178640431 ccx33 DSE-1 izli güç (3 nokta): 09:44 → 12:46, ≈ 0,7 €
+- 178575475 cpx62 ARGE-M7 2. deneme (util 30): 23:12 → 09:19, ≈ 2,1 €
 - 178475080 ccx33 ARGE-M6 1. deneme (util 40, ayrıntılı yönlendirmede ilerlemedi, kurucu kararıyla durduruldu): 09:23 → 19:11, ≈ 2,2 €
 - 178476943 cpx62 ARGE-M7 1. deneme (util 40, aynı nedenle durduruldu): 09:38 → 23:13, ≈ 2,8 €
 - 178549826 ccx33 ARGE-M6 2. deneme (util 30, bitti, sonuçlar arge-m6 dalında): 19:11 → 05:26, ≈ 2,3 €
