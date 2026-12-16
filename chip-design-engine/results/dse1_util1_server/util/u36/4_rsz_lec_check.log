@@ -1,0 +1,97 @@
+[2026-12-02 06:33:55.754] [miter_logger] [info] MiterStrategy::run starting
+[2026-12-02 06:33:55.754] [miter_logger] [info] Collecting POs for design 0: sha256d_miner_ab
+
+[2026-12-02 06:33:58.250] [miter_logger] [info] Collected 124921 PIs for design 0
+
+[2026-12-02 06:33:58.250] [miter_logger] [info] Collected 245553 POs for design 0
+
+[2026-12-02 06:33:58.255] [miter_logger] [info] design 0 PI summary by model/term (124921 total terminals, 14 unique rows):
+| Model                    | Term        |  Count |
+|--------------------------|-------------|--------|
+| sky130_fd_sc_hd__dfxtp_1 | Q           | 120635 |
+| sky130_fd_sc_hd__dfxtp_2 | Q           |   1565 |
+| sha256d_miner_ab         | mid         |   1024 |
+| sha256d_miner_ab         | st3         |   1024 |
+| sky130_fd_sc_hd__dfxtp_4 | Q           |    494 |
+| sha256d_miner_ab         | nonce_start |     32 |
+| sha256d_miner_ab         | w16         |     32 |
+| sha256d_miner_ab         | w17         |     32 |
+| sha256d_miner_ab         | w2          |     32 |
+| sky130_fd_sc_hd__conb_1  | HI          |     24 |
+| sky130_fd_sc_hd__conb_1  | LO          |     24 |
+| sha256d_miner_ab         | clk         |      1 |
+| sha256d_miner_ab         | rst_n       |      1 |
+| sha256d_miner_ab         | run         |      1 |
+
+[2026-12-02 06:33:58.265] [miter_logger] [info] design 0 PO summary by model/term (245553 total terminals, 10 unique rows):
+| Model                    | Term      |  Count |
+|--------------------------|-----------|--------|
+| sky130_fd_sc_hd__dfxtp_1 | CLK       | 120635 |
+| sky130_fd_sc_hd__dfxtp_1 | D         | 120635 |
+| sky130_fd_sc_hd__dfxtp_2 | CLK       |   1565 |
+| sky130_fd_sc_hd__dfxtp_2 | D         |   1565 |
+| sky130_fd_sc_hd__dfxtp_4 | CLK       |    494 |
+| sky130_fd_sc_hd__dfxtp_4 | D         |    494 |
+| sha256d_miner_ab         | h7_out    |    128 |
+| sha256d_miner_ab         | nonce_out |     32 |
+| sha256d_miner_ab         | found     |      4 |
+| sha256d_miner_ab         | out_valid |      1 |
+
+[2026-12-02 06:33:58.306] [miter_logger] [info] Collecting POs for design 1: sha256d_miner_ab
+
+[2026-12-02 06:34:01.116] [miter_logger] [info] size of common inputs: 124873
+[2026-12-02 06:34:01.116] [miter_logger] [info] size of diff0 inputs: 0
+[2026-12-02 06:34:01.116] [miter_logger] [info] size of diff1 inputs: 0
+[2026-12-02 06:34:01.179] [miter_logger] [info] Collected 124921 PIs for design 1
+
+[2026-12-02 06:34:01.180] [miter_logger] [info] Collected 245553 POs for design 1
+
+[2026-12-02 06:34:01.184] [miter_logger] [info] design 1 PI summary by model/term (124921 total terminals, 14 unique rows):
+| Model                    | Term        |  Count |
+|--------------------------|-------------|--------|
+| sky130_fd_sc_hd__dfxtp_1 | Q           | 120558 |
+| sky130_fd_sc_hd__dfxtp_2 | Q           |   1594 |
+| sha256d_miner_ab         | mid         |   1024 |
+| sha256d_miner_ab         | st3         |   1024 |
+| sky130_fd_sc_hd__dfxtp_4 | Q           |    542 |
+| sha256d_miner_ab         | nonce_start |     32 |
+| sha256d_miner_ab         | w16         |     32 |
+| sha256d_miner_ab         | w17         |     32 |
+| sha256d_miner_ab         | w2          |     32 |
+| sky130_fd_sc_hd__conb_1  | HI          |     24 |
+| sky130_fd_sc_hd__conb_1  | LO          |     24 |
+| sha256d_miner_ab         | clk         |      1 |
+| sha256d_miner_ab         | rst_n       |      1 |
+| sha256d_miner_ab         | run         |      1 |
+
+[2026-12-02 06:34:01.194] [miter_logger] [info] design 1 PO summary by model/term (245553 total terminals, 10 unique rows):
+| Model                    | Term      |  Count |
+|--------------------------|-----------|--------|
+| sky130_fd_sc_hd__dfxtp_1 | CLK       | 120558 |
+| sky130_fd_sc_hd__dfxtp_1 | D         | 120558 |
+| sky130_fd_sc_hd__dfxtp_2 | CLK       |   1594 |
+| sky130_fd_sc_hd__dfxtp_2 | D         |   1594 |
+| sky130_fd_sc_hd__dfxtp_4 | CLK       |    542 |
+| sky130_fd_sc_hd__dfxtp_4 | D         |    542 |
+| sha256d_miner_ab         | h7_out    |    128 |
+| sha256d_miner_ab         | nonce_out |     32 |
+| sha256d_miner_ab         | found     |      4 |
+| sha256d_miner_ab         | out_valid |      1 |
+
+[2026-12-02 06:34:01.199] [miter_logger] [info] normalizeInputs: starting
+[2026-12-02 06:34:01.762] [miter_logger] [info] size of common inputs: 124921
+[2026-12-02 06:34:01.762] [miter_logger] [info] size of diff0 inputs: 0
+[2026-12-02 06:34:01.762] [miter_logger] [info] size of diff1 inputs: 0
+[2026-12-02 06:34:01.854] [miter_logger] [info] normalizeOutputs: starting
+[2026-12-02 06:34:02.912] [miter_logger] [info] size of common outputs: 245553
+[2026-12-02 06:34:02.912] [miter_logger] [info] size of diff0 outputs: 0
+[2026-12-02 06:34:02.912] [miter_logger] [info] size of diff1 outputs: 0
+[2026-12-02 06:34:03.055] [miter_logger] [info] size of PIs in circuit 0: 124921
+[2026-12-02 06:34:03.055] [miter_logger] [info] size of PIs in circuit 1: 124921
+[2026-12-02 06:34:03.055] [miter_logger] [info] size of POs in circuit 0: 245553
+[2026-12-02 06:34:03.055] [miter_logger] [info] size of POs in circuit 1: 245553
+[2026-12-02 06:34:12.331] [miter_logger] [info] Building miter expression
+[2026-12-02 06:34:12.363] [miter_logger] [info] Finished building miter expression
+[2026-12-02 06:34:13.487] [miter_logger] [info] Starting solver
+[2026-12-02 06:35:38.990] [miter_logger] [info] SAT solver finished: UNSAT
+[2026-12-02 06:35:38.990] [miter_logger] [info] Circuits are IDENTICAL

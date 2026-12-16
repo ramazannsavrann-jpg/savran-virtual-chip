@@ -1,0 +1,2 @@
+{"id": "DSE-1:ab:3:2", "functional_status": "FUNCTIONAL (SIM)", "sky130_area_um2": 3227201.391999, "density_mhps_mm2": 53.55018511713815, "energy_nj": null, "failure_reason": null}
+{"id": "DSE-1:ab:3:4", "functional_status": "FUNCTIONAL (SIM)", "sky130_area_um2": 6125994.064019, "density_mhps_mm2": 56.05088467367043, "energy_nj": null, "failure_reason": null}

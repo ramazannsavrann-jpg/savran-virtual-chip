@@ -1,0 +1,1 @@
+GATE_SIM dse_ab_r6_n4: nonces=326 lane_outputs=1304 ok=1304 bad=0 gaps=0 genesis_lane0_seen=True found_flag_errors=0 compile=122s run=10367s vcd=2269MB

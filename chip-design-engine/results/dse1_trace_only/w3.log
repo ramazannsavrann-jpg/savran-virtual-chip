@@ -1,0 +1,23 @@
+++ echo ab:6:4
+++ tr , ' '
++ for p in $(echo $g | tr ',' ' ')
++ F=ab
+++ echo ab:6:4
+++ cut -d: -f2
++ R=6
+++ echo ab:6:4
+++ cut -d: -f3
++ N=4
++ O=/work/out/w3
++ mkdir -p /work/out/w3
++ gunzip -c /work/nets/net_ab_r6_n4.v.gz
+++ date -u +%T
++ echo 'POINT ab:6:4 start 09:46:38'
+POINT ab:6:4 start 09:46:38
++ REUSE_NET=1
++ DSE_OUT=/work/out/w3
++ bash chip-design-engine/eval_traced.sh ab 6 4
++ sed 's/^/ab:6:4 /'
+ab:6:4 REUSED_NETLIST /work/out/w3/net_ab_r6_n4.v
+ab:6:4 GATE_OK 1
+ab:6:4 TRACED_POWER_W 1.67e+00
