@@ -1,9 +1,11 @@
 # DSE-1 and UTIL-1: first engine sweep over the Miner Core family, and the AsicBoost routability limit
 
-Date: 2026-12-02. Status: **not yet audited** (next session: independent-auditor before using these numbers in claims).
+Date: 2026-12-02. Status: **audited 2026-12-16, approved with fixes** (`docs/audits/2026-12-16-DSE-1-UTIL-1.md`).
 Engine: `chip-design-engine/dse_miner.py` + `eval_traced.sh` (cascade SIM → SYNTH → gate-level nonce scan → traced
 OpenSTA power, 5 ns clock, ADR-009 Report A). Label: **SYNTH:sky130** (Yosys + ABC `-D 5000`, no wires, no clock tree,
-tt_025C_1v80); energy = traced power × 5 ns ÷ hashes per clock. Raw data: `chip-design-engine/design_memory.jsonl`,
+tt_025C_1v80); energy = traced power × 5 ns ÷ hashes per clock. Raw data: `chip-design-engine/design_memory.jsonl` (plain miner points;
+the AsicBoost N=4 traced powers are only in `results/dse1_trace_only/w*.log` and `sta_ab_r*_n4.log`, RESULT_TRACED:
+3.49 / 2.10 / 1.67 W for RPS 1 / 3 / 6, × 5 ns ÷ 4 hashes per clock),
 `chip-design-engine/results/dse1_util1_server/`, `chip-design-engine/results/dse1_trace_only/`.
 
 ## DSE-1 results (SYNTH:sky130, traced; every point FUNCTIONAL in RTL and at gate level against the golden model)
@@ -36,13 +38,20 @@ tt_025C_1v80); energy = traced power × 5 ns ÷ hashes per clock. Raw data: `chi
 | Util | Routing resource usage | Wire overflow | Via overflow | Detailed route |
 |---|---|---|---|---|
 | 30 % | 37.4 % | 4.3 | 0.25 | converged to 0 (ARGE-M6 run 2) |
-| 33 % | 40.7 % | 2.9 | 0.18 | not run |
+| 33 % ² | 40.7 % | 2.9 | 0.18 | not run |
 | 36 % | 44.4 % | **2,896** | **203** | not run |
 | 40 % | (run 1, map not saved) | — | — | had not converged after 10 iterations (stopped) |
 
-There is a sharp routability cliff between 33 % and 36 %. Pick ≤ 33 % for AsicBoost N=4 on sky130hd. The 28 % run is
+Utilisation values are the configured targets (`CORE_UTILIZATION`). The placer reported 29.7 % for the 28 % run and
+38.2 % for the 36 % run (`GPL-0019`), so measured placement utilisation is about 2 points above the label.
+
+² The 33 % row has **no saved record** in the repo (no `util/u33` log); it was read on the server before the server was
+deleted. Treat it as unverified (class D). With saved records, 30 % routes cleanly (overflow 4.3, ARGE-M6 run 2,
+`eda/pnr/results/sha256d_miner_ab_n4_t9_u30/5_1_grt.log`) and 36 % overflows (2,896, `util/u36/5_1_grt.log`). So the
+routability limit lies between 30 % and 36 %; 33 % is the likely edge but no saved record shows it. Pick ≤ 30 % for
+AsicBoost N=4 on sky130hd until a 33 % `make grt` is rerun and saved. The 28 % run is
 partial (stopped with the server). The engine should run `make grt` and reject points with overflow above ≈ 10
-before committing to detailed route; this is the first congestion filter, and its threshold is calibrated on 2 points.
+before committing to detailed route; this is the first congestion filter, and its threshold is calibrated on 2 saved points (30 % and 36 %).
 
 ## Cost
 - DSE/UTIL server 178609579 ≈ 4 h (≈ 0.9 €); first DSE server (no compiler) ≈ 0.05 €.

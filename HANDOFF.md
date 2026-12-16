@@ -4,7 +4,7 @@
 > kaldığı yeri bulmak içindir. Her çalışma oturumunun sonunda güncellenir.
 > Yeni oturum: önce bu dosyayı, sonra `CLAUDE.md` dosyasını oku, sonra "SIRADAKİ ADIM" bölümünden devam et.
 
-Son güncelleme: 2026-12-03 (Hetzner sohbeti kapanışı; yarın yeni hesap devam edecek).
+Son güncelleme: 2026-12-16 (PR #37 denetimi ve birleştirme; sunucu açılmadı, açık sunucu yok).
 
 > **DEPO AÇIK (public) KALACAK — kurucu kararı 2026-12-01.** (2026-11-28'de Actions dakikası için açılmıştı; "1 Aralık'ta gizli yap" notu bu kararla İPTAL.)
 > Açık depo olduğu için hiçbir anahtar, token ya da şifre dosyaya, commit'e veya loga ASLA yazılmaz (Hetzner token yalnız ortam değişkeni `HCLOUD_TOKEN`). Deploy key YÖNTEMİ BIRAKILDI (2026-12-01): sunucuya hiçbir kimlik bilgisi
@@ -29,14 +29,14 @@ Son güncelleme: 2026-12-03 (Hetzner sohbeti kapanışı; yarın yeni hesap deva
 - ARGE-M6: AsicBoost N=4 RPS=2, 6,84 nJ/hash.
 - ARGE-M7: AsicBoost N=4 RPS=4, **5,27 nJ/hash** (PNR:sky130, izli, tt 1,80 V'ta en düşük; ARGE-M5 kıyası ADR-009 ±%5 dışı, gösterge).
 
-**Main'e girmeyi bekleyen: açık PR #37 (dal `dse-util`):** DSE-1 motoru + sonuçları + UTIL-1, rapor
-`docs/benchmarks/2026-12-02-dse1-util1-results.md` — **henüz denetlenmedi**. Yeni hesabın ilk işi independent-auditor.
+**PR #37 (dal `dse-util`) 2026-12-16'da denetlenip birleştirildi:** DSE-1 motoru + sonuçları + UTIL-1, rapor
+`docs/benchmarks/2026-12-02-dse1-util1-results.md` — denetim: `docs/audits/2026-12-16-DSE-1-UTIL-1.md`.
 
 **Önemli bulgular (sıradaki işlerin girdisi):**
 - AsicBoost kazancı RPS arttıkça azalıyor (−%19 → −%12, SYNTH).
 - AsicBoost N=4 RPS=6 = 2,09 nJ (SYNTH): en iyi aday.
 - Voltaj 1,76→1,28 V (ss_n40C) −%53 enerji ama yoğunluk ÷4,8.
-- AsicBoost sky130'da util ≤ %33 ile yönlendirilebiliyor (%36'da kaba yönlendirme taşması 2.896).
+- AsicBoost sky130'da util %30 kayıtla temiz (%36'da kaba yönlendirme taşması 2.896); %33 ölçümünün kaydı yok (denetim 2026-12-16).
 
 **Ortam dersleri:**
 - Yerel çalışma ortamı sık yeniden başlıyor; uzun işler yerelde bitmez.
@@ -46,13 +46,13 @@ Son güncelleme: 2026-12-03 (Hetzner sohbeti kapanışı; yarın yeni hesap deva
 - AsicBoost gibi kablo yoğun tasarımda önce `make grt` taşmasına bakılır (UTIL-1).
 
 **SIRADAKİ (öncelik sırası, Hetzner gerektirmeyenler önce):**
-1. DSE-1/UTIL-1 raporunu independent-auditor'a denetlet, düzelt, birleştir.
+1. ✓ DSE-1/UTIL-1 denetlendi, düzeltildi, birleştirildi (2026-12-16, `docs/audits/2026-12-16-DSE-1-UTIL-1.md`).
 2. Motor iyileştirmesi (yerel, ücretsiz):
    - `dse_miner.py` design_memory'deki ölçülmüş noktaları yeniden ölçmesin (önbellek);
    - sıkışıklık filtresi (make grt taşması) motora girsin;
    - yol haritası §3 motor ölçütleri (üretim payı, hipervolüm, vekil model hatası) SHA-256d verisiyle hesaplansın.
 3. Aralık sonu Aşama 0 kapanışı (yol haritası §4): üretim kontrollerinden temiz "son çekirdek" adayı AsicBoost N=4 + RPS=4
-   veya RPS=6, util ≤ %33. Hetzner gerektirir → kurucu onayı.
+   veya RPS=6, util ≤ %30 (%33 kaydı yok; önce `make grt` ile yeniden ölç). Hetzner gerektirir → kurucu onayı.
 4. Ocak: motorun iş yükü sözleşmesi + Keccak üreteci (ML-KEM-768 hazırlığı).
 
 ## ANA YÖN (kurucu kararı 2026-12-01, her sohbet/hesap) — önce bunu oku
