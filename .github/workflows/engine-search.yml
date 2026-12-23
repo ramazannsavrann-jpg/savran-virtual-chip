@@ -9,9 +9,11 @@ on:
     paths: [".github/workflows/engine-search.yml"]
   workflow_dispatch:
     inputs:
-      hours: {description: "search hours (max 5)", default: "5"}
+      hours: {description: "search hours (0.1 to 5)", default: "5"}
   schedule:
     - cron: "17 1 * * *"   # once a day, 01:17 UTC
+permissions:
+  contents: read
 concurrency:
   group: engine-v2-search
   cancel-in-progress: false
@@ -34,22 +36,28 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq yosys iverilog && pip install numpy
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq yosys iverilog verilator && pip install numpy
       - name: restore design memory from the engine-memory branch
+        id: restore
         run: |
-          if git fetch -q --depth 1 origin engine-memory; then
+          set -e
+          if git ls-remote --exit-code --heads origin engine-memory >/dev/null; then
+            git fetch -q --depth 1 origin engine-memory   # the branch exists: a failed fetch stops the run
             rm -rf chip-design-engine/v2/memory
             git checkout FETCH_HEAD -- chip-design-engine/v2/memory
           fi
       - name: search (plain Python, no language model)
+        env:
+          HOURS_IN: ${{ github.event.inputs.hours || '5' }}
         run: |
           cd chip-design-engine/v2
-          H="${{ github.event.inputs.hours || '5' }}"
-          timeout -k 300 19800 python3 engine.py --hours "$H" --workers 3 --timeout 900 --max-lanes 16 \
+          H=$(python3 -c "import os; print(min(5.0, max(0.1, float(os.environ['HOURS_IN']))))" 2>/dev/null || echo 5)
+          timeout -k 300 19200 python3 engine.py --hours "$H" --workers 3 --timeout 900 --max-lanes 16 \
             --seed "${{ github.run_id }}" --run-tag "gh-${{ github.run_id }}" || true
           python3 -c "import engine, report, reducer_lib; report.write(engine.load(), reducer_lib.Library(engine.LIB))"
           head -c 60000 memory/REPORT.md >> "$GITHUB_STEP_SUMMARY"
       - name: save design memory to the engine-memory branch
+        if: always() && steps.restore.outcome == 'success'
         run: |
           set -e
           cp -r chip-design-engine/v2/memory /tmp/memory
@@ -62,9 +70,8 @@ jobs:
             git -C /tmp/mw checkout -q --orphan engine-memory
             git -C /tmp/mw rm -rqf .
           fi
-          rm -rf /tmp/mw/chip-design-engine/v2/memory
-          mkdir -p /tmp/mw/chip-design-engine/v2
-          cp -r /tmp/memory /tmp/mw/chip-design-engine/v2/memory
+          mkdir -p /tmp/mw/chip-design-engine/v2/memory
+          cp -r /tmp/memory/. /tmp/mw/chip-design-engine/v2/memory/   # merge: never drops files already saved
           cd /tmp/mw
           git add -A chip-design-engine/v2/memory
           git commit -qm "engine v2 search run ${{ github.run_id }}" || exit 0

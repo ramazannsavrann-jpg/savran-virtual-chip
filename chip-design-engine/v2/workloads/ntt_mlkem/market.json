@@ -5,7 +5,9 @@
   "Published numbers, not re-measured by SAVRAN. Each row keeps its platform, tool flow and function.",
   "function FNTT = forward NTT only (same function as engine v2). FNTT+INTT = the competitor also does the inverse (it does more work; a win against it is not same-function).",
   "FPGA rows are post-place-and-route Vivado numbers; SAVRAN xc7 numbers are Yosys synthesis counts. Same-condition only after both run through the same flow.",
-  "Cycles are architecture properties and compare directly; LUT/FF/DSP compare only approximately across tools."
+  "Cycles are architecture properties and compare directly; LUT/FF/DSP compare only approximately across tools.",
+  "design_paper_identified=false: the design's own paper is not identified (only a secondary table): shown, but never counted in `beats`.",
+  "Rows without BRAM may hold the coefficients in LUTs/FFs, so their LUT counts include storage; engine numbers exclude it."
  ],
  "fpga": [
   {
@@ -20,7 +22,9 @@
    "mhz": 182,
    "cycles": 232,
    "butterflies": 4,
-   "source": "https://pqshield.com/wp-content/uploads/2024/10/High-Performance-NTT-Hardware-Accelerator-to-Support-ML-KEM-and-ML-DSA.pdf (Table, ref [23]); also Sonbul et al. 2025 Table 2 ref [22]"
+   "source": "https://pqshield.com/wp-content/uploads/2024/10/High-Performance-NTT-Hardware-Accelerator-to-Support-ML-KEM-and-ML-DSA.pdf (Table, ref [23]); also Sonbul et al. 2025 Table 2 ref [22]",
+   "design_paper_identified": true,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "yaman21-16bu",
@@ -34,7 +38,9 @@
    "mhz": 172,
    "cycles": 69,
    "butterflies": 16,
-   "source": "Sonbul, Rashid, Jaffar, Preprints.org 2025 (Table 2, ref [22]) https://www.preprints.org/frontend/manuscript/6aa82e1d65a78e259759d8cc262cc8b8/download_pub"
+   "source": "Sonbul, Rashid, Jaffar, Preprints.org 2025 (Table 2, ref [22]) https://www.preprints.org/frontend/manuscript/6aa82e1d65a78e259759d8cc262cc8b8/download_pub",
+   "design_paper_identified": true,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "zhang21-iscas",
@@ -49,7 +55,9 @@
    "cycles": 490,
    "butterflies": 2,
    "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/; also Sonbul et al. 2025 ref [16]",
-   "bram": "4"
+   "bram": "4",
+   "design_paper_identified": true,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "sonbul25-ref25",
@@ -62,7 +70,9 @@
    "mhz": 174,
    "cycles": 922,
    "butterflies": 1,
-   "source": "Sonbul et al. 2025 Table 2 (secondary source)"
+   "source": "Sonbul et al. 2025 Table 2 (secondary source)",
+   "design_paper_identified": false,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "sonbul25-ref27",
@@ -75,7 +85,9 @@
    "mhz": 250,
    "cycles": 1154,
    "butterflies": 1,
-   "source": "Sonbul et al. 2025 Table 2 (secondary source)"
+   "source": "Sonbul et al. 2025 Table 2 (secondary source)",
+   "design_paper_identified": false,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "sonbul25-ref23-64bu",
@@ -88,7 +100,9 @@
    "mhz": 210,
    "cycles": 85,
    "butterflies": 64,
-   "source": "Sonbul et al. 2025 Table 2 (secondary source)"
+   "source": "Sonbul et al. 2025 Table 2 (secondary source)",
+   "design_paper_identified": false,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "sonbul25-this",
@@ -102,7 +116,9 @@
    "mhz": 249,
    "cycles": 898,
    "butterflies": 1,
-   "source": "Sonbul et al. 2025 Table 2"
+   "source": "Sonbul et al. 2025 Table 2",
+   "design_paper_identified": true,
+   "numbers_from": "primary (the design paper itself)"
   },
   {
    "id": "pqshield-ashes24",
@@ -117,7 +133,9 @@
    "cycles": 254,
    "cycles_8_vectors": 1154,
    "butterflies": 8,
-   "source": "https://pqshield.com/wp-content/uploads/2024/10/High-Performance-NTT-Hardware-Accelerator-to-Support-ML-KEM-and-ML-DSA.pdf"
+   "source": "https://pqshield.com/wp-content/uploads/2024/10/High-Performance-NTT-Hardware-Accelerator-to-Support-ML-KEM-and-ML-DSA.pdf",
+   "design_paper_identified": true,
+   "numbers_from": "primary (the design paper itself)"
   },
   {
    "id": "nguyen22",
@@ -130,7 +148,9 @@
    "bram": "1",
    "mhz": 237,
    "cycles": 446,
-   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/"
+   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/",
+   "design_paper_identified": true,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "ye22-tcas2",
@@ -143,7 +163,9 @@
    "bram": "0.5",
    "mhz": 235,
    "cycles": 556,
-   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/"
+   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/",
+   "design_paper_identified": true,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "bishehniasar21-arith",
@@ -156,7 +178,9 @@
    "bram": "2",
    "mhz": 222,
    "cycles": 324,
-   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/"
+   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/",
+   "design_paper_identified": true,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "itabashi22-dsd",
@@ -169,7 +193,9 @@
    "bram": "1.5",
    "mhz": 208,
    "cycles": 902,
-   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/"
+   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/",
+   "design_paper_identified": true,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "sun24",
@@ -182,7 +208,9 @@
    "bram": "10.5",
    "mhz": 278,
    "cycles": 306,
-   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/"
+   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/",
+   "design_paper_identified": true,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "javeed25-tcas2",
@@ -195,7 +223,9 @@
    "bram": "0",
    "mhz": 307.5,
    "cycles": 2016,
-   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/"
+   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/",
+   "design_paper_identified": true,
+   "numbers_from": "secondary (comparison table of another paper; primary paper not re-checked)"
   },
   {
    "id": "waris25-c",
@@ -208,7 +238,9 @@
    "bram": "0",
    "mhz": 153,
    "cycles": 270,
-   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/"
+   "source": "Waris, Aziz, Khan, Elrabaa, PLOS ONE 2025, Table 2 (doi 10.1371/journal.pone.0333301) https://pmc.ncbi.nlm.nih.gov/articles/PMC12604810/",
+   "design_paper_identified": true,
+   "numbers_from": "primary (the design paper itself)"
   }
  ],
  "asic": [

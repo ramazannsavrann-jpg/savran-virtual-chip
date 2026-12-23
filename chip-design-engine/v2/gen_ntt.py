@@ -271,9 +271,8 @@ def generate(g) -> dict:
         if pr:
             w(f"  reg [11:0] t{k}_r; reg [11:0] u{k}_r; always @(posedge clk) begin t{k}_r <= {prev_t}; u{k}_r <= {prev_u}; end")
             prev_t, prev_u = f"t{k}_r", f"u{k}_r"
-        w(f"  wire [12:0] s{k}_c = {prev_u} + {prev_t};")
-        w(f"  wire [11:0] e{k}_c = (s{k}_c >= 13'd{Q}) ? (s{k}_c - 13'd{Q}) : s{k}_c[11:0];")
-        w(f"  wire [11:0] f{k}_c = ({prev_u} >= {prev_t}) ? ({prev_u} - {prev_t}) : ({prev_u} + 12'd{Q} - {prev_t});")
+        for ln in addsub_lines(k, prev_u, prev_t):
+            w(ln)
         oe, of = f"e{k}_c", f"f{k}_c"
         if pa:
             w(f"  reg [11:0] e{k}_q, f{k}_q; always @(posedge clk) begin e{k}_q <= {oe}; f{k}_q <= {of}; end")
@@ -282,6 +281,13 @@ def generate(g) -> dict:
     w("endmodule")
     return {"verilog": "\n".join(o) + "\n", "lat": LAT, "gaps": gaps, "pred_cycles": A.predicted_cycles(g),
             "scale": scale, "nbanks": NPB, "aw": nl, "W": W}
+
+
+def addsub_lines(k, u, t):
+    """Butterfly modular add/sub (e = u + t mod q, f = u - t mod q). Exhaustively checked by rtlcheck.addsub()."""
+    return [f"  wire [12:0] s{k}_c = {u} + {t};",
+            f"  wire [11:0] e{k}_c = (s{k}_c >= 13'd{Q}) ? (s{k}_c - 13'd{Q}) : s{k}_c[11:0];",
+            f"  wire [11:0] f{k}_c = ({u} >= {t}) ? ({u} - {t}) : ({u} + 12'd{Q} - {t});"]
 
 
 TB = r"""

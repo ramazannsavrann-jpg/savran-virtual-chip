@@ -36,6 +36,7 @@ import gen_ntt  # noqa: E402
 import market  # noqa: E402
 import operators as OPS  # noqa: E402
 import reducer_lib  # noqa: E402
+import rtlcheck  # noqa: E402
 import verify  # noqa: E402
 
 MEMDIR = os.path.join(HERE, "memory")
@@ -46,19 +47,39 @@ OBJ = ("latency_ns", "logic_kGE", "xc7_lut")  # all minimised
 
 
 # ---------------------------------------------------------------- evaluation (worker process)
-def evaluate(genome, timeout_s):
+def provenance(run_tag):
+    """Code revision and tool versions, stored in every record so results from different versions stay apart."""
+    import hashlib
+    import subprocess
+
+    def out(cmd):
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=30, cwd=HERE)
+            return (r.stdout.strip().splitlines() or ["unknown"])[0][:80]
+        except Exception:
+            return "unknown"
+    lib = cost.rs.ensure_lib()
+    return {"run": run_tag, "git": out(["git", "rev-parse", "--short", "HEAD"]),
+            "yosys": out(["yosys", "-V"]), "iverilog": out(["iverilog", "-V"]),
+            "verilator": out(["verilator", "--version"]),
+            "sky130_lib_sha256": hashlib.sha256(open(lib, "rb").read()).hexdigest()[:16]}
+
+
+def evaluate(genome, timeout_s, vector_seed=2026):
     cost.TIMEOUT = timeout_s
     t0 = time.time()
     rec = {"static": {"pred_cycles": A.predicted_cycles(genome), "gaps": A.gaps(genome),
                       "routing_dynamic_bits": A.routing_dynamic_bits(genome), "address_terms": A.address_terms(genome),
                       "lat": A.lat(genome)}}
     try:
-        v = verify.simulate(genome, n_random=4)
+        rec["vector_seed"] = vector_seed
+        v = verify.simulate(genome, n_random=4, seed=vector_seed)
         rec["t_sim_s"] = round(time.time() - t0, 1)
         if not v["ok"]:
             rec.update(status="FAILED_FUNCTIONAL", failure_reason=v["reason"][:500])
             return rec
-        rec["functional"] = f"FUNCTIONAL (SIM, {v['vectors']} vectors vs FIPS 203 golden NTT)"
+        rec["functional"] = (f"FUNCTIONAL (SIM, {v['vectors']} vectors vs FIPS 203 golden NTT, a test not a proof; "
+                             f"reducer and add/sub RTL exhaustively checked)")
         rec["cycles_sim"] = v["cycles_sim"]
         verilog = gen_ntt.generate(genome)["verilog"]
         t1 = time.time()
@@ -187,7 +208,14 @@ def main():
                 if fh.read(1) != b"\n":
                     fh.write(b"\n")
     rng = random.Random(a.seed)
+    if not rtlcheck.available():
+        sys.exit("engine: Verilator is required for the exhaustive RTL checks (apt-get install verilator)")
+    ok, why = rtlcheck.addsub()
+    print(json.dumps({"addsub_check": why}), flush=True)
+    if not ok:
+        sys.exit("engine: butterfly add/sub RTL failed its exhaustive check: " + why)
     lib = reducer_lib.Library(LIB)
+    prov = provenance(a.run_tag)
     mem = load()
     seen = {r["sig"] for r in mem}
     bandit = Bandit(list(OPS.OPERATORS))
@@ -236,7 +264,7 @@ def main():
                     g, meta = propose()
                 except Exception as e:
                     g, meta = None, {"operator": "error", "parents": [], "error": str(e)[-200:]}
-                base = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "origin": "engine", **meta}
+                base = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "origin": "engine", "prov": prov, **meta}
                 if g is None:
                     if meta["operator"] in bandit.n:
                         bandit.update(meta["operator"], 0.0)
@@ -261,7 +289,7 @@ def main():
                            "surrogate_pred": pred, "reward": 0.0})
                     bandit.update(meta["operator"], 0.0) if meta["operator"] in bandit.n else None
                     continue
-                fut = ex.submit(evaluate, g, a.timeout)
+                fut = ex.submit(evaluate, g, a.timeout, rng.randrange(1, 2**31))
                 running[fut] = (g, sig, base, pred)
             if not running:
                 break

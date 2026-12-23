@@ -1,6 +1,7 @@
 """Library of verified modular-reduction circuits (known + engine-invented), persisted as JSONL.
-A recipe enters only after the exhaustive proof in reduction.exhaustive_check; it is then
-synthesised alone (sky130 area/delay, xc7 LUT/DSP) so the engine can prefer cheap circuits."""
+A recipe enters only after two exhaustive checks over all 11,075,585 products: the recipe proof in
+reduction.exhaustive_check and the emitted RTL in rtlcheck.reducer (Verilator). It is then synthesised alone
+(sky130 area/delay, xc7 LUT/DSP) so the engine can prefer cheap circuits."""
 from __future__ import annotations
 
 import json
@@ -11,6 +12,7 @@ import time
 
 import cost
 import reduction as R
+import rtlcheck
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -46,16 +48,32 @@ class Library:
         for name, k in R.KNOWN.items():
             if name not in self.items:
                 self.add(name, [list(s) for s in R.complete(k["steps"])], k["origin"])
+        if rtlcheck.available():  # records written before the RTL check existed (or without Verilator): check now
+            for name, r in list(self.items.items()):
+                if r.get("recipe_ok", r.get("ok")) and r.get("rtl_ok") is None:
+                    rtl_ok, rtl_why = rtlcheck.reducer(r["steps"])
+                    rec = {**r, "recipe_ok": True, "rtl_ok": rtl_ok, "rtl_proof": rtl_why, "ok": bool(rtl_ok),
+                           "rtl_checked": time.strftime("%Y-%m-%dT%H:%M:%S")}
+                    if rtl_ok and "red_kGE" not in rec:
+                        rec.update(_unit_cost(r["steps"]))
+                    self._write(rec)
 
-    def add(self, name, steps, origin):
-        ok, why, _ = R.exhaustive_check([tuple(s) for s in steps])
-        rec = {"name": name, "steps": steps, "origin": origin, "proof": why, "ok": ok,
-               "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
-        if ok:
-            rec.update(_unit_cost(steps))
+    def _write(self, rec):
         with open(self.path, "a") as fh:
             fh.write(json.dumps(rec) + "\n")
-        self.items[name] = rec
+        self.items[rec["name"]] = rec
+
+    def add(self, name, steps, origin):
+        recipe_ok, why, _ = R.exhaustive_check([tuple(s) for s in steps])
+        rtl_ok, rtl_why = None, "not run (Verilator missing)"
+        if recipe_ok and rtlcheck.available():
+            rtl_ok, rtl_why = rtlcheck.reducer(steps)
+        ok = bool(recipe_ok and rtl_ok)
+        rec = {"name": name, "steps": steps, "origin": origin, "proof": why, "recipe_ok": recipe_ok,
+               "rtl_ok": rtl_ok, "rtl_proof": rtl_why, "ok": ok, "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        if ok:
+            rec.update(_unit_cost(steps))
+        self._write(rec)
         return ok
 
     def names(self):

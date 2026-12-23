@@ -23,7 +23,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "sha256-virtual-asic", "synth"))
-import run_synth_sky130 as rs  # noqa: E402  (reuses the project's pinned liberty download)
+import run_synth_sky130 as rs  # noqa: E402  (reuses the project's liberty download; the URL is not pinned to a
+#                                       commit, so the engine records the file's sha256 in every design record)
 
 NAND2_UM2 = 3.7536
 DFF_UM2 = 20.0192  # sky130_fd_sc_hd__dfxtp_1
