@@ -1,6 +1,6 @@
 # ADR-012: Engine v2 generates architectures itself; success is measured against the market
 
-Status: accepted 2026-12-23 (founder's instruction in the project thread; implementation by Claude, audit pending).
+Status: accepted 2026-12-23 (founder's instruction in the project thread; implementation by Claude; independent audit: see `docs/audits/`).
 Refines ADR-010 and roadmap §3. SHA-256d is closed (ADR-011).
 
 ## Context
@@ -32,10 +32,15 @@ The founder did not name the workload; ADR-010 names ML-KEM-768, so engine v2 st
      place-and-route on the same FPGA family, including fmax. Only M3 allows the word "better than the market".
 5. **Labels.** cycles = SIM; LUT/FF/DSP = SYNTH:xc7-yosys (Yosys synth_xilinx, not Vivado, no P&R, fmax not measured);
    delay/kGE = SYNTH:sky130 (Yosys + ABC, no placement). Coefficient storage is excluded from logic, as in the papers.
-6. **Continuous running without a model.** `run_search.sh` runs anywhere; `ci/engine-search.yml` is a ready GitHub
-   Actions workflow that keeps the memory on an `engine-memory` branch. Where it runs is the founder's decision
-   (decision card 2026-12-23): GitHub (free on the public repo, relaxes the CLAUDE.md compute rule for this job only),
-   Hetzner (~9 EUR/month + VAT), or not continuously.
+6. **Continuous running without a model.** `run_search.sh` runs anywhere. Founder decision (decision card,
+   2026-12-23 16:56 UTC): GitHub, once a day for 5 hours. `.github/workflows/engine-search.yml` runs the search on a
+   standard runner (public repository: no minutes billed), resumes from and saves to the `engine-memory` branch
+   (one memory file per run, so no file outgrows git hosting limits), and writes the report to the run summary.
+   This is the only heavy job allowed on GitHub (CLAUDE.md compute rules). Rejected for now: a Hetzner server
+   (~9 EUR/month + VAT), not running continuously.
+   Known limits: GitHub disables scheduled workflows in public repositories after 60 days without repository
+   activity (re-enable with one tap in the Actions tab); the memory is loaded whole at start, so it needs
+   compaction once it passes roughly 100,000 records.
 
 ## Consequences and limits
 - Today's comparison is not same-condition: Yosys vs Vivado P&R counts, forward-only vs NTT+INTT, no FPGA fmax.

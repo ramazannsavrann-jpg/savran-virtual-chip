@@ -87,6 +87,29 @@ def op_routing(g, rng, lib):
     return None
 
 
+def op_sparsify(g, rng, lib):
+    """Greedy: accept GF(2) moves on T or one layer's schedule that keep the design valid and reduce the
+    number of XOR literals in address, routing and twiddle-index logic (towards plain bit permutations)."""
+    c = copy.deepcopy(g)
+    best = A.address_terms(c)
+    start = best
+    for _ in range(60):
+        cand = copy.deepcopy(c)
+        if rng.random() < 0.3:
+            cand["T"] = gf2.elementary_mutation(c["T"], rng)
+            if not (A.t_admissible(cand) and all(A.layer_conflicts(cand, L) == 0 for L in range(A.LAYERS))):
+                continue
+        else:
+            L = rng.randrange(A.LAYERS)
+            cand["S"][L] = gf2.elementary_mutation(c["S"][L], rng)
+            if A.layer_conflicts(cand, L):
+                continue
+        t = A.address_terms(cand)
+        if t < best:
+            c, best = cand, t
+    return c if best < start else None
+
+
 def op_reduction(g, rng, lib):
     """Swap the modular-reduction circuit for another verified one from the library."""
     names = [n for n in lib.names() if lib.steps(n) != g["red"]]
@@ -155,6 +178,6 @@ def op_crossover(g, rng, lib, other=None):
 
 OPERATORS = {
     "lanes": op_lanes, "schedule": op_schedule, "hazard": op_hazard, "bankmap": op_bankmap,
-    "routing": op_routing, "reduction": op_reduction, "invent_reduction": op_invent_reduction,
+    "routing": op_routing, "sparsify": op_sparsify, "reduction": op_reduction, "invent_reduction": op_invent_reduction,
     "pipeline": op_pipeline, "gap": op_gap, "style": op_style, "crossover": op_crossover,
 }

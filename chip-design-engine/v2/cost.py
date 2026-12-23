@@ -41,9 +41,15 @@ endmodule
 
 
 def _yosys(script, work):
-    r = subprocess.run(["yosys", "-q", "-s", script], cwd=work, capture_output=True, text=True, timeout=TIMEOUT)
-    if r.returncode:
-        raise RuntimeError("yosys failed: " + (r.stderr or r.stdout)[-600:])
+    for attempt in range(2):
+        r = subprocess.run(["yosys", "-q", "-s", script], cwd=work, capture_output=True, text=True, timeout=TIMEOUT)
+        if r.returncode == 0:
+            return
+        if r.returncode > 0:
+            break  # a real Yosys error: do not retry
+        # negative return code = Yosys was killed by a signal (e.g. an outside kill or the OOM killer):
+        # retry once, then report it as such
+    raise RuntimeError(f"yosys failed (rc={r.returncode}): " + ((r.stderr or "") + (r.stdout or ""))[-600:])
 
 
 def _abc_area_delay(src, top, params="", target_ps=5000):

@@ -11,7 +11,8 @@ Loop (all decisions by this code):
      children it predicts to be clearly dominated (with exploration, and its errors are recorded);
   4. cascade: RTL generation -> Icarus simulation vs the FIPS 203 golden model (FUNCTIONAL + exact cycles)
      -> Yosys xc7 (LUT/FF/DSP) -> Yosys/ABC sky130 (logic kGE, delay);
-  5. every outcome, including failures and timeouts, is appended to memory/designs.jsonl;
+  5. every outcome, including failures and timeouts, is appended to memory/designs/<run>.jsonl (one file per run,
+     so no single file outgrows git hosting limits; the engine reads all of them on start);
   6. reports (report.py) compare the front with published designs (market.py).
 """
 from __future__ import annotations
@@ -38,7 +39,8 @@ import reducer_lib  # noqa: E402
 import verify  # noqa: E402
 
 MEMDIR = os.path.join(HERE, "memory")
-MEM = os.path.join(MEMDIR, "designs.jsonl")
+MEM = os.path.join(MEMDIR, "designs.jsonl")  # legacy single file (first local runs); still read
+DESIGNS = os.path.join(MEMDIR, "designs")    # one JSONL file per run
 LIB = os.path.join(MEMDIR, "reducers.jsonl")
 OBJ = ("latency_ns", "logic_kGE", "xc7_lut")  # all minimised
 
@@ -48,7 +50,8 @@ def evaluate(genome, timeout_s):
     cost.TIMEOUT = timeout_s
     t0 = time.time()
     rec = {"static": {"pred_cycles": A.predicted_cycles(genome), "gaps": A.gaps(genome),
-                      "routing_dynamic_bits": A.routing_dynamic_bits(genome), "lat": A.lat(genome)}}
+                      "routing_dynamic_bits": A.routing_dynamic_bits(genome), "address_terms": A.address_terms(genome),
+                      "lat": A.lat(genome)}}
     try:
         v = verify.simulate(genome, n_random=4)
         rec["t_sim_s"] = round(time.time() - t0, 1)
@@ -94,7 +97,9 @@ def features(g, lib):
     if not red:
         red = next((x for x in lib.items.values() if x["steps"] == g["red"]), {})
     p = A.p_of(g)
-    return [1.0, g["P"], p, *g["pipe"], A.routing_dynamic_bits(g) / max(1, 2 * g["P"]),
+    return [1.0, g["P"], p, *g["pipe"], A.routing_dynamic_bits(g) / max(1, 2 * g["P"]), A.address_terms(g) / 100,
+            g.get("W", 1), g.get("carry", 0), 1.0 if g.get("xbar") == "mux" else 0.0,
+            1.0 if g.get("zrom") == "table" else 0.0,
             g["P"] * red.get("red_kGE", 1.0), g["P"] * red.get("red_lut", 100), g["P"] * red.get("red_dsp", 1),
             math.log(A.predicted_cycles(g)), red.get("red_delay_ps", 3000) / 1000]
 
@@ -138,10 +143,27 @@ class Bandit:
 
 
 # ---------------------------------------------------------------- main loop
-def load(path):
+def memory_files():
+    files = [MEM] if os.path.exists(MEM) else []
+    if os.path.isdir(DESIGNS):
+        files += sorted(os.path.join(DESIGNS, f) for f in os.listdir(DESIGNS) if f.endswith(".jsonl"))
+    return files
+
+
+def load(path=None):
+    """All design records: one file if `path` is given, else every memory file."""
+    if path is None:
+        return [r for f in memory_files() for r in load(f)]
     if not os.path.exists(path):
         return []
-    return [json.loads(l) for l in open(path) if l.strip()]
+    out = []
+    for l in open(path):
+        if l.strip():
+            try:
+                out.append(json.loads(l))
+            except json.JSONDecodeError:
+                pass  # a line cut short when a run was killed mid-write
+    return out
 
 
 def main():
@@ -153,11 +175,20 @@ def main():
     ap.add_argument("--timeout", type=int, default=1500, help="seconds per Yosys call")
     ap.add_argument("--max-lanes", type=int, default=16)
     ap.add_argument("--report-every", type=int, default=10)
+    ap.add_argument("--run-tag", default=time.strftime("%Y%m%d-%H%M%S", time.gmtime()),
+                    help="name of this run's memory file under memory/designs/")
     a = ap.parse_args()
-    os.makedirs(MEMDIR, exist_ok=True)
+    os.makedirs(DESIGNS, exist_ok=True)
+    run_file = os.path.join(DESIGNS, f"run-{a.run_tag}.jsonl")
+    for path in memory_files() + [LIB]:  # a killed run can leave a half-written last line: end it so new records stay whole
+        if os.path.exists(path) and os.path.getsize(path):
+            with open(path, "rb+") as fh:
+                fh.seek(-1, os.SEEK_END)
+                if fh.read(1) != b"\n":
+                    fh.write(b"\n")
     rng = random.Random(a.seed)
     lib = reducer_lib.Library(LIB)
-    mem = load(MEM)
+    mem = load()
     seen = {r["sig"] for r in mem}
     bandit = Bandit(list(OPS.OPERATORS))
     for r in mem:  # resume: rebuild operator statistics from the memory
@@ -173,7 +204,7 @@ def main():
     evals = 0
 
     def write(rec):
-        with open(MEM, "a") as fh:
+        with open(run_file, "a") as fh:
             fh.write(json.dumps(rec) + "\n")
         mem.append(rec)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the engine v2 search on any Linux machine (local, a server, or a CI runner). No language model is used.
 #   ./run_search.sh HOURS WORKERS        e.g. ./run_search.sh 5 3      (HOURS=0: until stopped)
-# Results append to memory/designs.jsonl; memory/REPORT.md is rewritten every 10 evaluations.
+# Results append to memory/designs/run-<time>.jsonl (one file per run); memory/REPORT.md is rewritten every 10 evaluations.
 set -euo pipefail
 cd "$(dirname "$0")"
 HOURS="${1:-1}"

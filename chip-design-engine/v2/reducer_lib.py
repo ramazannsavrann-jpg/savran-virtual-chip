@@ -38,7 +38,10 @@ class Library:
         if os.path.exists(path):
             for ln in open(path):
                 if ln.strip():
-                    r = json.loads(ln)
+                    try:
+                        r = json.loads(ln)
+                    except json.JSONDecodeError:
+                        continue  # a line cut short when a run was killed mid-write
                     self.items[r["name"]] = r
         for name, k in R.KNOWN.items():
             if name not in self.items:

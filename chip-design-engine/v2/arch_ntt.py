@@ -120,6 +120,26 @@ def routing_dynamic_bits(g):
     return n
 
 
+def address_terms(g):
+    """Static proxy for address/routing/twiddle-index logic: total number of cycle-bit literals in the affine
+    (bank, row, twiddle-index) functions over all layers and lanes. Bit permutations score low, dense XOR maps high."""
+    P = g["P"]
+    p = p_of(g)
+    cw = 7 - p
+    n = 0
+    for L in range(LAYERS):
+        for k in range(P):
+            for s in (0, 1):
+                a0 = addr(g, L, 0, k, s)
+                f0 = gf2.apply(g["T"], a0)
+                for t in range(cw):
+                    n += bin(gf2.apply(g["T"], addr(g, L, 1 << t, k, s)) ^ f0).count("1")
+            b0 = gf2.apply(g["S"][L], k) >> (7 - L)
+            for t in range(cw):
+                n += bin((gf2.apply(g["S"][L], ((1 << t) << p) | k) >> (7 - L)) ^ b0).count("1")
+    return n
+
+
 def valid(g):
     W = g.get("W", 1)
     if W & (W - 1) or not 1 <= W <= 2 * g["P"]:
@@ -247,14 +267,22 @@ def random_genome(rng: random.Random, P=None, red=None, W=None):
     P = P or rng.choice([1, 2, 4, 8, 16, 32])
     W = W or rng.choice([w for w in (1, 2, 4) if w <= 2 * P])
     for _ in range(400):
-        g = {"P": P, "W": W, "T": gf2.random_invertible(8, rng), "S": [gf2.identity(7) for _ in range(LAYERS)],
+        sparse = rng.random() < 0.5
+        T0 = gf2.identity(8)
+        if sparse:
+            rng.shuffle(T0)
+            for _x in range(rng.randint(0, 3)):
+                T0 = gf2.elementary_mutation(T0, rng)
+        else:
+            T0 = gf2.random_invertible(8, rng)
+        g = {"P": P, "W": W, "T": T0, "S": [gf2.identity(7) for _ in range(LAYERS)],
              "red": red, "pipe": [rng.randint(0, 1) for _ in range(3)], "gap": rng.choice(["min", "safe"]),
              "carry": rng.randint(0, 1), "xbar": rng.choice(["andor", "mux"]),
              "zrom": rng.choice(["case", "table"])}
         for _t in range(5000):
             if t_admissible(g):
                 break
-            g["T"] = gf2.random_invertible(8, rng)
+            g["T"] = gf2.elementary_mutation(g["T"], rng) if sparse and _t < 2000 else gf2.random_invertible(8, rng)
         else:
             continue
         ps = rng.random() < 0.5
