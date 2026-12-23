@@ -6,7 +6,17 @@
 
 Kural güncellemesi (2026-12-22): `CLAUDE.md` içindeki uzun protokol kısaltıldı, iş kapsamı ve test kuralları eklendi; koda dokunulmadı.
 
-Son güncelleme: 2026-12-16 (PR #37 denetimi ve birleştirme; sunucu açılmadı, açık sunucu yok).
+Son güncelleme: 2026-12-23 (SHA-256d kapatıldı; sunucu açılmadı, açık sunucu yok).
+
+## SHA-256d KAPANDI (2026-12-23, kurucu kararı) — önce bunu oku
+- Kurucu: "256'yı kapat. Yeni mimarileri kendisi üretecek hale getirelim, sürekli kendi araştırsın. Başarı ölçütü bizim
+  bulduğumuz şey olmamalı, piyasayla yarış olmalı."
+- Kapanış raporu ve açık işler: `docs/decisions/ADR-011-sha256d-closure.md`. Aşama 0 ölçütlerinden 1 ve 4 tamam, 2 ve 5
+  kısmen, 3 (sign-off temiz çekirdek) yapılmadı; açık işler orada yazılı, yalnız kurucu kararıyla yeniden açılır.
+- Son çekirdek: AsicBoost N=4 RPS=4, 5,27 nJ/hash (PNR:sky130, izli). Kod, testler, ispatlar silinmedi; CI aynen çalışıyor.
+- Yeni SHA-256d deneyi, PNR veya sunucu açılmaz. SHA-256d verisi motorun ilk karşılaştırma setidir.
+- SIRADAKİ İŞ: kendi kendine mimari üreten keşif motoru (ayrı iş parçacığında yürüyor). Aşağıdaki eski "SIRADAKİ"
+  listelerindeki SHA-256d maddeleri bu kararla kapandı.
 
 > **DEPO AÇIK (public) KALACAK — kurucu kararı 2026-12-01.** (2026-11-28'de Actions dakikası için açılmıştı; "1 Aralık'ta gizli yap" notu bu kararla İPTAL.)
 > Açık depo olduğu için hiçbir anahtar, token ya da şifre dosyaya, commit'e veya loga ASLA yazılmaz (Hetzner token yalnız ortam değişkeni `HCLOUD_TOKEN`). Deploy key YÖNTEMİ BIRAKILDI (2026-12-01): sunucuya hiçbir kimlik bilgisi
