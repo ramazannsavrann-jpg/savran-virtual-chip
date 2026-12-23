@@ -1,0 +1,56 @@
+# Ready-to-enable GitHub Actions workflow for the engine v2 search (copy to .github/workflows/ only after the
+# founder approves: CLAUDE.md compute rule). Public repository + standard runner = no Actions minutes billed.
+# The design memory lives on the `engine-memory` branch, so main stays clean and every run resumes from the last.
+name: engine-v2-search
+on:
+  push:
+    paths: ["chip-design-engine/v2/**"]
+  workflow_dispatch:
+    inputs:
+      hours: {description: "search hours (max 5.5)", default: "5"}
+  schedule:
+    - cron: "17 1 * * *"   # once a day
+concurrency:
+  group: engine-v2-search
+  cancel-in-progress: false
+jobs:
+  smoke:  # light, the only thing that runs on push
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pytest numpy && python -m pytest -q chip-design-engine/v2/tests
+  search:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq yosys iverilog && pip install numpy
+      - name: restore design memory
+        run: |
+          if git fetch -q origin engine-memory; then
+            git checkout FETCH_HEAD -- chip-design-engine/v2/memory || true
+          fi
+      - name: search (no language model in the loop)
+        run: |
+          cd chip-design-engine/v2
+          timeout 20000 python3 engine.py --hours "${{ github.event.inputs.hours || '5' }}" --workers 3 \
+            --timeout 900 --max-lanes 16 --seed "${{ github.run_id }}" || true
+      - name: save design memory to the engine-memory branch
+        run: |
+          git config user.name "savran-engine"
+          git config user.email "savran-engine@users.noreply.github.com"
+          cp -r chip-design-engine/v2/memory /tmp/memory
+          git fetch -q origin engine-memory && git checkout -q -B engine-memory FETCH_HEAD || git checkout -q --orphan engine-memory
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p chip-design-engine/v2 && rm -rf chip-design-engine/v2/memory && cp -r /tmp/memory chip-design-engine/v2/memory
+          git add chip-design-engine/v2/memory
+          git commit -qm "engine v2 search run ${{ github.run_id }}" || exit 0
+          git push -q origin engine-memory

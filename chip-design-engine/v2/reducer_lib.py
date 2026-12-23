@@ -1,0 +1,83 @@
+"""Library of verified modular-reduction circuits (known + engine-invented), persisted as JSONL.
+A recipe enters only after the exhaustive proof in reduction.exhaustive_check; it is then
+synthesised alone (sky130 area/delay, xc7 LUT/DSP) so the engine can prefer cheap circuits."""
+from __future__ import annotations
+
+import json
+import os
+import random
+import tempfile
+import time
+
+import cost
+import reduction as R
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _unit_cost(steps):
+    v = R.verilog_module("ntt_red", [tuple(s) for s in steps])
+    top = "module ntt_top(input clk, input [23:0] x, output reg [11:0] y); wire [11:0] w; ntt_red r(.x(x), .y(w));" \
+          " always @(posedge clk) y <= w; endmodule\n"
+    src = v + top
+    out = {}
+    try:
+        s = cost.sky130(src, 0, 1)
+        out.update(red_kGE=s["logic_kGE"], red_delay_ps=s["delay_ps"])
+        x = cost.xc7(src)
+        out.update(red_lut=x["lut"], red_dsp=x["dsp"])
+    except Exception as e:  # recorded, never hidden
+        out["cost_error"] = str(e)[-300:]
+    return out
+
+
+class Library:
+    def __init__(self, path):
+        self.path = path
+        self.items = {}
+        if os.path.exists(path):
+            for ln in open(path):
+                if ln.strip():
+                    r = json.loads(ln)
+                    self.items[r["name"]] = r
+        for name, k in R.KNOWN.items():
+            if name not in self.items:
+                self.add(name, [list(s) for s in R.complete(k["steps"])], k["origin"])
+
+    def add(self, name, steps, origin):
+        ok, why, _ = R.exhaustive_check([tuple(s) for s in steps])
+        rec = {"name": name, "steps": steps, "origin": origin, "proof": why, "ok": ok,
+               "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        if ok:
+            rec.update(_unit_cost(steps))
+        with open(self.path, "a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        self.items[name] = rec
+        return ok
+
+    def names(self):
+        return [n for n, r in self.items.items() if r.get("ok") and "red_kGE" in r]
+
+    def steps(self, name):
+        return [list(s) for s in self.items[name]["steps"]]
+
+    def pick(self, rng, exclude=None):
+        """Prefer reducers on the (kGE, delay, LUT, DSP) Pareto front, keep some exploration."""
+        names = [n for n in self.names() if self.items[n]["steps"] != exclude] or self.names()
+        if rng.random() < 0.3:
+            return rng.choice(names)
+        key = lambda n: (self.items[n]["red_kGE"], self.items[n]["red_delay_ps"] or 1e9,
+                         self.items[n]["red_lut"], self.items[n]["red_dsp"])
+        front = [n for n in names if not any(
+            all(a <= b for a, b in zip(key(m), key(n))) and key(m) != key(n) for m in names)]
+        return rng.choice(front)
+
+    def invent(self, rng: random.Random):
+        steps = R.random_fold_recipe(rng)
+        if steps is None:
+            return None
+        steps = [list(s) for s in steps]
+        if any(r["steps"] == steps for r in self.items.values()):
+            return None
+        name = f"fold-{len(self.items):04d}"
+        return name if self.add(name, steps, "engine-invented: random fold sequence + automatic csub chain") else None
