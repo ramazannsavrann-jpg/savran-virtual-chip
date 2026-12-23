@@ -3,7 +3,8 @@
 sky130  : Yosys 0.33 + ABC on sky130_fd_sc_hd tt_025C_1v80. Coefficient banks are replaced by a
           registered timing stub (registered SRAM model, zero access time) whose own area is subtracted,
           so `logic_um2` is logic only, as in the literature (logic kGE + SRAM reported separately).
-          Delay = ABC static timing of the mapped netlist, no placement/wires.   Label SYNTH:sky130.
+          Delay = ABC static timing of the mapped netlist (map -D 5000; topo; stime), no buffering of
+          high-fanout nets (ABC `buffer` fails on this library), no placement/wires.   Label SYNTH:sky130.
           `storage_ff_um2` = the same banks built from flip-flops (no SRAM macro in this flow).
 xc7     : Yosys synth_xilinx -family xc7, banks black-boxed (BRAM/LUTRAM counted separately as banks).
           LUT/FF/DSP counts from Yosys, not Vivado; fmax not measured.  Label SYNTH:xc7-yosys.
@@ -79,7 +80,7 @@ def sky130(verilog, nbanks, aw, target_ps=5000):
         _yosys("s.ys", w)
         stat = open(os.path.join(w, "stat.txt")).read()
         abc = subprocess.run(["yosys-abc", "-c", f"read_lib -w {lib}; read_blif t.blif; strash; "
-                              f"map -D {target_ps}; buffer; topo; stime"], cwd=w, capture_output=True, text=True,
+                              f"map -D {target_ps}; topo; stime"], cwd=w, capture_output=True, text=True,
                              timeout=3600)
         clean = re.sub(r"\x1b\[[0-9;]*m", "", abc.stdout)
     total = _area(stat)

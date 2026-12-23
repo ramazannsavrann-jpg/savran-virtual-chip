@@ -1,0 +1,48 @@
+{
+  "workload": "ML-KEM (FIPS 203) forward NTT, n=256, q=3329, 7 layers",
+  "collected": "2026-12-23",
+  "rules": [
+    "Published numbers, not re-measured by SAVRAN. Each row keeps its platform, tool flow and function.",
+    "function FNTT = forward NTT only (same function as engine v2). FNTT+INTT = the competitor also does the inverse (it does more work; a win against it is not same-function).",
+    "FPGA rows are post-place-and-route Vivado numbers; SAVRAN xc7 numbers are Yosys synthesis counts. Same-condition only after both run through the same flow.",
+    "Cycles are architecture properties and compare directly; LUT/FF/DSP compare only approximately across tools."
+  ],
+  "fpga": [
+    {"id": "yaman21-4bu", "who": "Yaman, Mert, Ozturk, Savas (DATE 2021)", "function": "FNTT+INTT", "device": "Artix-7",
+     "lut": 2543, "ff": 792, "dsp": 4, "bram36": 4.5, "mhz": 182, "cycles": 232, "butterflies": 4,
+     "source": "https://pqshield.com/wp-content/uploads/2024/10/High-Performance-NTT-Hardware-Accelerator-to-Support-ML-KEM-and-ML-DSA.pdf (Table, ref [23]); also Sonbul et al. 2025 Table 2 ref [22]"},
+    {"id": "yaman21-16bu", "who": "Yaman et al. (DATE 2021), 16 butterflies", "function": "FNTT+INTT", "device": "Artix-7",
+     "lut": 9508, "ff": 2684, "dsp": null, "bram36": null, "mhz": 172, "cycles": 69, "butterflies": 16,
+     "source": "Sonbul, Rashid, Jaffar, Preprints.org 2025 (Table 2, ref [22]) https://www.preprints.org/frontend/manuscript/6aa82e1d65a78e259759d8cc262cc8b8/download_pub"},
+    {"id": "sonbul25-ref16", "who": "ref [16] in Sonbul et al. 2025 (2021)", "function": "FNTT+INTT", "device": "Artix-7",
+     "lut": 609, "ff": 640, "dsp": 2, "bram18": 4, "mhz": 257, "cycles": 490, "butterflies": 2,
+     "source": "Sonbul et al. 2025 Table 2 (secondary source; primary paper not yet read)"},
+    {"id": "sonbul25-ref25", "who": "ref [25] in Sonbul et al. 2025 (2022)", "function": "FNTT", "device": "Virtex-7",
+     "lut": 2128, "ff": 1144, "dsp": 8, "mhz": 174, "cycles": 922, "butterflies": 1,
+     "source": "Sonbul et al. 2025 Table 2 (secondary source)"},
+    {"id": "sonbul25-ref27", "who": "ref [27] in Sonbul et al. 2025 (2024)", "function": "FNTT", "device": "Virtex-7",
+     "lut": 2018, "ff": 1829, "dsp": null, "mhz": 250, "cycles": 1154, "butterflies": 1,
+     "source": "Sonbul et al. 2025 Table 2 (secondary source)"},
+    {"id": "sonbul25-ref23-64bu", "who": "ref [23] in Sonbul et al. 2025 (2024), 64 butterflies", "function": "FNTT", "device": "Artix-7",
+     "lut": 18296, "ff": 12134, "dsp": null, "mhz": 210, "cycles": 85, "butterflies": 64,
+     "source": "Sonbul et al. 2025 Table 2 (secondary source)"},
+    {"id": "sonbul25-this", "who": "Sonbul, Rashid, Jaffar (Preprints 2025, not peer reviewed)", "function": "FNTT+INTT", "device": "Artix-7",
+     "lut": 6841, "ff": 6982, "dsp": 0, "bram36": 0, "mhz": 249, "cycles": 898, "butterflies": 1,
+     "source": "Sonbul et al. 2025 Table 2"},
+    {"id": "pqshield-ashes24", "who": "Kundi, Bermudo Mera, Strub, Hutter (PQShield, ASHES 2024)", "function": "FNTT ML-KEM+ML-DSA unified",
+     "device": "Zynq UltraScale+ xck26", "lut": 3821, "ff": 2970, "dsp": 20, "bram36": 5, "mhz": 322, "cycles": 254,
+     "cycles_8_vectors": 1154, "butterflies": 8,
+     "source": "https://pqshield.com/wp-content/uploads/2024/10/High-Performance-NTT-Hardware-Accelerator-to-Support-ML-KEM-and-ML-DSA.pdf"}
+  ],
+  "asic": [
+    {"id": "bishehniasar21", "who": "Bisheh-Niasar, Azarderakhsh, Mozaffari-Kermani (TCAS-I 2021)", "node": "TSMC 65 nm",
+     "function": "full Kyber; NTT 474 cycles, INTT 602", "logic_kGE_full_kem": 93, "sram_kB": 22, "mhz": 200, "ntt_cycles": 474,
+     "source": "https://par.nsf.gov/servlets/purl/10337497"},
+    {"id": "xin-28nm", "who": "Xin et al. (cited in Bisheh-Niasar 2021)", "node": "28 nm", "function": "full Kyber",
+     "logic_kGE_full_kem": 979, "mhz": 300, "ntt_cycles": 41, "source": "https://par.nsf.gov/servlets/purl/10337497 (Table 4/5)"},
+    {"id": "caliptra-adams-bridge", "who": "CHIPS Alliance Caliptra Adams Bridge (open RTL, industry)", "node": "5 nm area figure",
+     "function": "full ML-KEM/ML-DSA; NTT 2x2 butterflies, Barrett k=24 mu=5039",
+     "mlkem768_cycles": {"keygen": 6685, "encaps": 7975, "decaps": 11144}, "mhz": "400-600",
+     "source": "https://chipsalliance.github.io/caliptra-web/docs/2.1/hardware/adams_bridge_mlkem.html"}
+  ]
+}
