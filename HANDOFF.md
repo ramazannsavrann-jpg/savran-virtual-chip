@@ -6,7 +6,32 @@
 
 Kural güncellemesi (2026-12-22): `CLAUDE.md` içindeki uzun protokol kısaltıldı, iş kapsamı ve test kuralları eklendi; koda dokunulmadı.
 
-Son güncelleme: 2026-12-23 (SHA-256d kapatıldı; sunucu açılmadı, açık sunucu yok).
+Son güncelleme: 2026-12-23 akşam (motor v2 kuruldu, GitHub'da günlük koşu; sunucu açılmadı, açık sunucu yok).
+
+## MOTOR v2: KENDİ MİMARİSİNİ ÜRETEN ARAMA (2026-12-23) — önce bunu oku
+- Kurucu: "Yeni mimarileri kendisi üretsin, sürekli kendi araştırsın; başarı ölçütü piyasayla yarış olsun." Yarış
+  alanını kurucu söylemedi; Claude ML-KEM ileri NTT'yi seçti (ADR-010'daki sıradaki hedef) ve kurucuya söyledi.
+- Karar kaydı: `docs/decisions/ADR-012-engine-v2-market-race.md`. Denetim: `docs/audits/2026-12-23-ENGINE-V2.md`
+  (değişikliklerle onay; 4 zorunlu düzeltme yapıldı). Kod: `chip-design-engine/v2/` (README orada).
+- Döngüde dil modeli YOK (kurucunun şartı: Claude kullanımı harcanmayacak). Motor genomu üretir, statik denetler,
+  Verilog üretir, Icarus ile FIPS 203'e karşı dener, Yosys ile maliyetler, piyasa tablosuyla karşılaştırır, öğrenir.
+- **Sürekli koşu (kurucu kararı, karar kartı 2026-12-23):** `.github/workflows/engine-search.yml`, her gün 01:17 UTC,
+  5 saat. Elle başlatma: GitHub > Actions > engine-v2-search > Run workflow. Hafıza `engine-memory` dalında
+  (`chip-design-engine/v2/memory/REPORT.md` canlı sonuç; her koşunun özet sayfası da raporu gösterir). `main`'deki
+  `memory/` yalnız ilk yerel koşunun tohumu. CLAUDE.md'de tek onaylı ağır GitHub işi budur. Ücretli sunucu yok.
+- Sınırlar: GitHub, açık depoda 60 gün etkinlik olmazsa zamanlı iş akışını kapatır (Actions sekmesinden tek dokunuşla
+  açılır). Hafıza ~100.000 kayıtta sıkıştırma ister. pmc.ncbi.nlm.nih.gov bu ortamdan erişilemiyor: piyasa satırları
+  birincil makalelerle yeniden karşılaştırılmadı.
+- İlk sonuç (yerel koşu, 158 kayıt): en iyi tasarım LUT×çevrimde piyasa liderinin (Itabashi 2022) **1,284 katı**,
+  3 DSP'ye karşı 1. M1 kapısı geçilmedi. SIM + SYNTH:xc7-yosys, aynı koşul değil, sınıf C.
+- SIRADAKİ (motorun yeteneği büyütülecek; her biri yeni gen/operatör):
+  1. Sabit çarpanları kaydır-topla ile yapan gen (DSP 3 → 1 hedefi; liderin farkı burada).
+  2. Paylaşılan adres sayaçları / daha ucuz kontrol (LUT'ların çoğu kontrol ve adreste, indirgeyici ~16 LUT).
+  3. Ters NTT üretimi (M2 kapısı: rakipler ileri+ters yapıyor).
+  4. Radix-4 / birleşik katmanlar, katmanlar arası tembel indirgeme, akışlı (SDF/MDC) boru hattı mimarileri.
+  5. Aynı koşul (M3): rakip açık RTL'si varsa aynı akıştan geçir; FPGA P&R ve fmax.
+  6. Önerilen küçük işler: liberty dosyasını sabit commit adresine bağla, testbench'e "done'dan sonra yazma yok"
+     kontrolü, BRAM18 eşdeğeri ve DSP'yi sayan ölçüt, Itabashi birincil makalesini yeniden oku.
 
 ## SHA-256d KAPANDI (2026-12-23, kurucu kararı) — önce bunu oku
 - Kurucu: "256'yı kapat. Yeni mimarileri kendisi üretecek hale getirelim, sürekli kendi araştırsın. Başarı ölçütü bizim

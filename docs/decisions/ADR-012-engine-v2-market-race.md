@@ -47,3 +47,16 @@ The founder did not name the workload; ADR-010 names ML-KEM-768, so engine v2 st
 - Engine-generated means "not written by a human in this repository"; novelty against the literature is not claimed.
 - Not yet in the space: radix-4 / merged layers, lazy reduction across layers, streaming (SDF/MDC) pipelines, the
   inverse NTT, Keccak. They are the next operators/generators.
+
+## First result (2026-12-23 local run, 158 records; audit `docs/audits/2026-12-23-ENGINE-V2.md`)
+- 147 designs EVALUATED (FUNCTIONAL on 10 vectors each, SIM cycles = static model), 10 filtered by the surrogate,
+  1 tool error (Yosys killed by an outside signal; now retried once and reported with its return code).
+- Best by LUT x cycles: 79b23e22, P=1, mux crossbar, twiddle table, Montgomery reducer: 917 SIM cycles,
+  346 LUT / 86 FF / 3 DSP (SYNTH:xc7-yosys) = **1.284x the market leader**, 3 DSP vs 1. Gate M1 not reached.
+  Research class C. The engine improved its own best from 1.495x to 1.284x in about 30 minutes of search.
+- Indicative only (more work done by the competitors, different tool): some P=2/P=4 designs are no worse on every
+  reported axis than ye22-tcas2 (FNTT+INTT) and pqshield-ashes24 (unified ML-KEM+ML-DSA). Not a market win.
+- Where the LUTs go (ablation on the P=1 design): the reducer is ~16 LUT; the rest is control, address and twiddle
+  logic and the crossbar. The 3 DSPs come from the data multiplier plus two constant multipliers in the reducer, which
+  Yosys maps to DSPs; the leader uses 1. Next generator genes: constant multipliers as shift-add, shared address
+  counters, and the inverse NTT (gate M2).

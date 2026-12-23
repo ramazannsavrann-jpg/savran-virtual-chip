@@ -1,0 +1,5296 @@
+[
+ {
+  "time": "2026-12-23T17:04:14",
+  "origin": "engine",
+  "operator": "schedule",
+  "parents": [
+   "3013d78502b09949"
+  ],
+  "sig": "0d3cb8f475323bc1",
+  "genome": {
+   "P": 8,
+   "W": 4,
+   "T": [
+    98,
+    109,
+    239,
+    18,
+    8,
+    124,
+    200,
+    181
+   ],
+   "S": [
+    [
+     37,
+     102,
+     42,
+     32,
+     123,
+     17,
+     77
+    ],
+    [
+     54,
+     74,
+     81,
+     32,
+     84,
+     125,
+     94
+    ],
+    [
+     22,
+     89,
+     59,
+     56,
+     39,
+     110,
+     38
+    ],
+    [
+     96,
+     124,
+     105,
+     80,
+     78,
+     67,
+     99
+    ],
+    [
+     104,
+     109,
+     4,
+     74,
+     49,
+     8,
+     40
+    ],
+    [
+     89,
+     111,
+     80,
+     22,
+     19,
+     40,
+     56
+    ],
+    [
+     33,
+     54,
+     80,
+     52,
+     58,
+     72,
+     16
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 118,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   "routing_dynamic_bits": 432,
+   "address_terms": 2224,
+   "lat": 3
+  },
+  "t_sim_s": 9.5,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 118,
+  "xc7": {
+   "lut": 6839,
+   "ff": 437,
+   "dsp": 24,
+   "carry4": 152,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 73.5,
+  "sky130": {
+   "logic_um2": 178217.2,
+   "logic_kGE": 47.479,
+   "logic_ff": 629,
+   "delay_ps": 11578.55,
+   "fmax_est_mhz": 86.36660030832877,
+   "storage_ff_um2": 126926.7,
+   "storage_ff_kGE": 33.815,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 64.6,
+  "latency_ns": 1366.3,
+  "status": "EVALUATED",
+  "t_total_s": 148.2,
+  "surrogate_pred": [
+   1667.8143017590435,
+   48.342970306470576,
+   6688.046541836082
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 3.265,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.221,
+   0.018,
+   -0.022
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T16:59:44",
+  "origin": "engine",
+  "operator": "hazard",
+  "parents": [
+   "69f903b7b90b8a66"
+  ],
+  "sig": "3013d78502b09949",
+  "genome": {
+   "P": 8,
+   "W": 4,
+   "T": [
+    98,
+    109,
+    239,
+    18,
+    8,
+    124,
+    200,
+    181
+   ],
+   "S": [
+    [
+     37,
+     102,
+     42,
+     32,
+     123,
+     17,
+     77
+    ],
+    [
+     54,
+     74,
+     81,
+     32,
+     84,
+     125,
+     94
+    ],
+    [
+     22,
+     89,
+     59,
+     56,
+     39,
+     110,
+     38
+    ],
+    [
+     96,
+     124,
+     105,
+     80,
+     78,
+     67,
+     99
+    ],
+    [
+     56,
+     61,
+     4,
+     26,
+     97,
+     8,
+     40
+    ],
+    [
+     89,
+     111,
+     80,
+     22,
+     19,
+     40,
+     56
+    ],
+    [
+     33,
+     54,
+     80,
+     52,
+     58,
+     72,
+     16
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 118,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   "routing_dynamic_bits": 432,
+   "address_terms": 2224,
+   "lat": 3
+  },
+  "t_sim_s": 9.2,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 118,
+  "xc7": {
+   "lut": 6832,
+   "ff": 437,
+   "dsp": 24,
+   "carry4": 152,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 83.4,
+  "sky130": {
+   "logic_um2": 177865.6,
+   "logic_kGE": 47.385,
+   "logic_ff": 629,
+   "delay_ps": 11579.65,
+   "fmax_est_mhz": 86.35839597915309,
+   "storage_ff_um2": 126926.7,
+   "storage_ff_kGE": 33.815,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 65.7,
+  "latency_ns": 1366.4,
+  "status": "EVALUATED",
+  "t_total_s": 159.1,
+  "surrogate_pred": [
+   1560.4066039949682,
+   47.88822146232099,
+   6674.951616151091
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 3.262,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.142,
+   0.011,
+   -0.023
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T16:56:16",
+  "origin": "engine",
+  "operator": "gap",
+  "parents": [
+   "db5c6c8edb5466c5"
+  ],
+  "sig": "69f903b7b90b8a66",
+  "genome": {
+   "P": 8,
+   "W": 4,
+   "T": [
+    98,
+    109,
+    239,
+    18,
+    8,
+    124,
+    200,
+    181
+   ],
+   "S": [
+    [
+     37,
+     102,
+     42,
+     32,
+     123,
+     17,
+     77
+    ],
+    [
+     114,
+     45,
+     19,
+     66,
+     55,
+     94,
+     24
+    ],
+    [
+     22,
+     89,
+     59,
+     56,
+     39,
+     110,
+     38
+    ],
+    [
+     96,
+     124,
+     105,
+     80,
+     78,
+     67,
+     99
+    ],
+    [
+     56,
+     61,
+     4,
+     26,
+     97,
+     8,
+     40
+    ],
+    [
+     89,
+     111,
+     80,
+     22,
+     19,
+     40,
+     56
+    ],
+    [
+     33,
+     54,
+     80,
+     52,
+     58,
+     72,
+     16
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 119,
+   "gaps": [
+    2,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "routing_dynamic_bits": 432,
+   "address_terms": 2232,
+   "lat": 3
+  },
+  "t_sim_s": 7.3,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 119,
+  "xc7": {
+   "lut": 6991,
+   "ff": 437,
+   "dsp": 24,
+   "carry4": 152,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 61.1,
+  "sky130": {
+   "logic_um2": 175256.8,
+   "logic_kGE": 46.69,
+   "logic_ff": 629,
+   "delay_ps": 11647.19,
+   "fmax_est_mhz": 85.85761887631266,
+   "storage_ff_um2": 126926.7,
+   "storage_ff_kGE": 33.815,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 57.2,
+  "latency_ns": 1386.0,
+  "status": "EVALUATED",
+  "t_total_s": 126.1,
+  "surrogate_pred": [
+   1847.6610459272981,
+   49.65840102311757,
+   6397.458306865515
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 3.366,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.333,
+   0.064,
+   -0.085
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:16:04",
+  "origin": "engine",
+  "operator": "schedule",
+  "parents": [
+   "3013d78502b09949"
+  ],
+  "sig": "3420ca3453bcab4c",
+  "genome": {
+   "P": 8,
+   "W": 4,
+   "T": [
+    98,
+    109,
+    239,
+    18,
+    8,
+    124,
+    200,
+    181
+   ],
+   "S": [
+    [
+     37,
+     102,
+     42,
+     32,
+     123,
+     17,
+     77
+    ],
+    [
+     54,
+     74,
+     81,
+     32,
+     84,
+     125,
+     94
+    ],
+    [
+     22,
+     89,
+     59,
+     56,
+     39,
+     110,
+     38
+    ],
+    [
+     96,
+     124,
+     105,
+     80,
+     78,
+     67,
+     99
+    ],
+    [
+     56,
+     61,
+     4,
+     26,
+     97,
+     8,
+     40
+    ],
+    [
+     89,
+     111,
+     80,
+     22,
+     19,
+     40,
+     56
+    ],
+    [
+     33,
+     54,
+     80,
+     52,
+     58,
+     16,
+     72
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 119,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    2
+   ],
+   "routing_dynamic_bits": 432,
+   "address_terms": 2288,
+   "lat": 3
+  },
+  "t_sim_s": 9.3,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 119,
+  "xc7": {
+   "lut": 6825,
+   "ff": 437,
+   "dsp": 24,
+   "carry4": 152,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 79.3,
+  "sky130": {
+   "logic_um2": 176514.3,
+   "logic_kGE": 47.025,
+   "logic_ff": 629,
+   "delay_ps": 11652.04,
+   "fmax_est_mhz": 85.82188183356733,
+   "storage_ff_um2": 126926.7,
+   "storage_ff_kGE": 33.815,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 69.1,
+  "latency_ns": 1386.6,
+  "status": "EVALUATED",
+  "t_total_s": 158.4,
+  "surrogate_pred": [
+   1604.207087737645,
+   47.19318986515667,
+   6721.894096220821
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 3.286,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.157,
+   0.004,
+   -0.015
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:09:48",
+  "origin": "engine",
+  "operator": "hazard",
+  "parents": [
+   "8a169a2725e31a95"
+  ],
+  "sig": "9778242fa8d27df9",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    83,
+    1,
+    75,
+    187,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     50,
+     27,
+     126,
+     117,
+     17,
+     84
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     60,
+     111,
+     12,
+     7,
+     82,
+     53,
+     20
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 230,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 1016,
+   "lat": 3
+  },
+  "t_sim_s": 5.5,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 230,
+  "xc7": {
+   "lut": 2158,
+   "ff": 262,
+   "dsp": 12,
+   "carry4": 101,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 28.5,
+  "sky130": {
+   "logic_um2": 92942.9,
+   "logic_kGE": 24.761,
+   "logic_ff": 344,
+   "delay_ps": 7202.15,
+   "fmax_est_mhz": 138.8474275042869,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 32.9,
+  "latency_ns": 1656.5,
+  "status": "EVALUATED",
+  "t_total_s": 67.7,
+  "surrogate_pred": [
+   1790.7935687371003,
+   25.01897495379591,
+   2391.14372410765
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.008,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.081,
+   0.01,
+   0.108
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:19:45",
+  "origin": "engine",
+  "operator": "hazard",
+  "parents": [
+   "aecbad344b6eb5a6"
+  ],
+  "sig": "169ba26725181ec6",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    83,
+    1,
+    75,
+    187,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     50,
+     27,
+     126,
+     117,
+     17,
+     84
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     63,
+     110,
+     15,
+     6,
+     82,
+     52,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 230,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 1016,
+   "lat": 3
+  },
+  "t_sim_s": 5.0,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 230,
+  "xc7": {
+   "lut": 2044,
+   "ff": 275,
+   "dsp": 12,
+   "carry4": 101,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 30.1,
+  "sky130": {
+   "logic_um2": 92696.4,
+   "logic_kGE": 24.695,
+   "logic_ff": 344,
+   "delay_ps": 7247.99,
+   "fmax_est_mhz": 137.9692852777115,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 37.2,
+  "latency_ns": 1667.0,
+  "status": "EVALUATED",
+  "t_total_s": 73.1,
+  "surrogate_pred": [
+   1721.3261189831755,
+   24.818624342803933,
+   2324.3779936972564
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.902,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.033,
+   0.005,
+   0.137
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:14:25",
+  "origin": "engine",
+  "operator": "schedule",
+  "parents": [
+   "9778242fa8d27df9"
+  ],
+  "sig": "9a4e4344f5035722",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    83,
+    1,
+    75,
+    187,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     50,
+     27,
+     126,
+     117,
+     17,
+     84
+    ],
+    [
+     26,
+     102,
+     58,
+     73,
+     121,
+     9,
+     61
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     60,
+     111,
+     12,
+     7,
+     82,
+     53,
+     20
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 230,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 1016,
+   "lat": 3
+  },
+  "t_sim_s": 4.4,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 230,
+  "xc7": {
+   "lut": 2248,
+   "ff": 252,
+   "dsp": 12,
+   "carry4": 101,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 33.3,
+  "sky130": {
+   "logic_um2": 92590.1,
+   "logic_kGE": 24.667,
+   "logic_ff": 344,
+   "delay_ps": 7283.62,
+   "fmax_est_mhz": 137.29436736128463,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 32.7,
+  "latency_ns": 1675.2,
+  "status": "EVALUATED",
+  "t_total_s": 71.2,
+  "surrogate_pred": [
+   1759.695604566881,
+   24.913379956639158,
+   2361.023585667886
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.092,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.05,
+   0.01,
+   0.05
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:27:26",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "9778242fa8d27df9"
+  ],
+  "sig": "41bc91ccf5186a6c",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    209,
+    1,
+    201,
+    226,
+    4
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     50,
+     27,
+     126,
+     117,
+     17,
+     84
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     60,
+     111,
+     12,
+     7,
+     82,
+     53,
+     20
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 230,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 944,
+   "lat": 3
+  },
+  "t_sim_s": 6.7,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 230,
+  "xc7": {
+   "lut": 2168,
+   "ff": 249,
+   "dsp": 12,
+   "carry4": 101,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 43.1,
+  "sky130": {
+   "logic_um2": 91584.1,
+   "logic_kGE": 24.399,
+   "logic_ff": 344,
+   "delay_ps": 7356.96,
+   "fmax_est_mhz": 135.9257084447924,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 36.5,
+  "latency_ns": 1692.1,
+  "status": "EVALUATED",
+  "t_total_s": 87.2,
+  "surrogate_pred": [
+   1738.3274779673065,
+   24.942034190468174,
+   2364.558675268938
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.018,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.027,
+   0.022,
+   0.091
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:28:54",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "1e46adde2165a516"
+  ],
+  "sig": "51341fa9ab8031d6",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    55,
+    101,
+    187,
+    100,
+    96
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     84,
+     27,
+     126,
+     117,
+     17,
+     35
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     125,
+     41,
+     99,
+     59
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     63,
+     108,
+     13,
+     6,
+     82,
+     54,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 233,
+   "gaps": [
+    0,
+    3,
+    1,
+    1,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 960,
+   "lat": 3
+  },
+  "t_sim_s": 3.1,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 233,
+  "xc7": {
+   "lut": 2171,
+   "ff": 296,
+   "dsp": 12,
+   "carry4": 81,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 28.1,
+  "sky130": {
+   "logic_um2": 88439.9,
+   "logic_kGE": 23.561,
+   "logic_ff": 500,
+   "delay_ps": 7564.92,
+   "fmax_est_mhz": 132.1891044452552,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 28.3,
+  "latency_ns": 1762.6,
+  "status": "EVALUATED",
+  "t_total_s": 60.2,
+  "surrogate_pred": [
+   1907.0248301294275,
+   23.495113439902507,
+   2344.109215857497
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.047,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.082,
+   -0.003,
+   0.08
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:30:12",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "1e46adde2165a516"
+  ],
+  "sig": "4207f516823c7c1e",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    55,
+    101,
+    187,
+    100,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     84,
+     27,
+     126,
+     117,
+     17,
+     50
+    ],
+    [
+     26,
+     102,
+     90,
+     121,
+     41,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     99,
+     41,
+     59,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     63,
+     108,
+     13,
+     6,
+     82,
+     54,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 231,
+   "gaps": [
+    0,
+    1,
+    0,
+    2,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 88,
+   "address_terms": 968,
+   "lat": 3
+  },
+  "t_sim_s": 5.0,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 231,
+  "xc7": {
+   "lut": 2163,
+   "ff": 296,
+   "dsp": 12,
+   "carry4": 81,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 24.1,
+  "sky130": {
+   "logic_um2": 88912.8,
+   "logic_kGE": 23.687,
+   "logic_ff": 500,
+   "delay_ps": 7671.66,
+   "fmax_est_mhz": 130.3498851617512,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 26.2,
+  "latency_ns": 1772.2,
+  "status": "EVALUATED",
+  "t_total_s": 55.9,
+  "surrogate_pred": [
+   1887.2541847119885,
+   23.482085649235607,
+   2376.1800317394645
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.022,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.065,
+   -0.009,
+   0.099
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:19:13",
+  "origin": "engine",
+  "operator": "gap",
+  "parents": [
+   "4f6eeb9e6b35a479"
+  ],
+  "sig": "2c2067cfb066ded9",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    83,
+    1,
+    100,
+    187,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     84,
+     27,
+     126,
+     117,
+     17,
+     50
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     50,
+     22,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     63,
+     111,
+     14,
+     5,
+     81,
+     54,
+     22
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 232,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    2
+   ],
+   "routing_dynamic_bits": 88,
+   "address_terms": 1060,
+   "lat": 3
+  },
+  "t_sim_s": 4.6,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 232,
+  "xc7": {
+   "lut": 2448,
+   "ff": 296,
+   "dsp": 12,
+   "carry4": 81,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 28.6,
+  "sky130": {
+   "logic_um2": 88123.3,
+   "logic_kGE": 23.477,
+   "logic_ff": 500,
+   "delay_ps": 7656.47,
+   "fmax_est_mhz": 130.60849190292654,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 26.3,
+  "latency_ns": 1776.3,
+  "status": "EVALUATED",
+  "t_total_s": 60.2,
+  "surrogate_pred": [
+   1867.2140480967323,
+   23.272729366732055,
+   2350.8505853964502
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.298,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.051,
+   -0.009,
+   -0.04
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T16:58:52",
+  "origin": "engine",
+  "operator": "style",
+  "parents": [
+   "edb437d82bdde0f7"
+  ],
+  "sig": "8a169a2725e31a95",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    83,
+    1,
+    75,
+    187,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     50,
+     27,
+     126,
+     117,
+     17,
+     84
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     63,
+     111,
+     14,
+     5,
+     81,
+     54,
+     22
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "safe",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 245,
+   "gaps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 1016,
+   "lat": 3
+  },
+  "t_sim_s": 5.0,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 245,
+  "xc7": {
+   "lut": 2130,
+   "ff": 262,
+   "dsp": 12,
+   "carry4": 101,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 26.4,
+  "sky130": {
+   "logic_um2": 92284.8,
+   "logic_kGE": 24.586,
+   "logic_ff": 344,
+   "delay_ps": 7265.47,
+   "fmax_est_mhz": 137.63734486550766,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 29.2,
+  "latency_ns": 1780.0,
+  "status": "EVALUATED",
+  "t_total_s": 61.1,
+  "surrogate_pred": [
+   2160.620878093607,
+   25.793034227618808,
+   2742.697028338639
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.111,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.214,
+   0.049,
+   0.288
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T16:58:04",
+  "origin": "engine",
+  "operator": "style",
+  "parents": [
+   "baf7cf2f5329f834"
+  ],
+  "sig": "1e46adde2165a516",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    55,
+    101,
+    187,
+    100,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     84,
+     27,
+     126,
+     117,
+     17,
+     50
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     63,
+     108,
+     13,
+     6,
+     82,
+     54,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 230,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 1012,
+   "lat": 3
+  },
+  "t_sim_s": 4.6,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 230,
+  "xc7": {
+   "lut": 2435,
+   "ff": 296,
+   "dsp": 12,
+   "carry4": 81,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 22.1,
+  "sky130": {
+   "logic_um2": 88207.1,
+   "logic_kGE": 23.499,
+   "logic_ff": 500,
+   "delay_ps": 7779.62,
+   "fmax_est_mhz": 128.54098272152112,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 21.2,
+  "latency_ns": 1789.3,
+  "status": "EVALUATED",
+  "t_total_s": 48.5,
+  "surrogate_pred": [
+   1946.488448009027,
+   23.46309547941288,
+   2194.7541177641942
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.266,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.088,
+   -0.002,
+   -0.099
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:07:06",
+  "origin": "engine",
+  "operator": "style",
+  "parents": [
+   "5ac97a13e2fea694"
+  ],
+  "sig": "05cd56a953c719f6",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    55,
+    101,
+    181,
+    100,
+    14
+   ],
+   "S": [
+    [
+     20,
+     28,
+     73,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     84,
+     27,
+     126,
+     117,
+     17,
+     50
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     92,
+     115,
+     77,
+     91,
+     37,
+     11
+    ],
+    [
+     63,
+     108,
+     13,
+     6,
+     82,
+     54,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 230,
+   "gaps": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 88,
+   "address_terms": 948,
+   "lat": 3
+  },
+  "t_sim_s": 4.2,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 230,
+  "xc7": {
+   "lut": 2356,
+   "ff": 242,
+   "dsp": 12,
+   "carry4": 81,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 33.1,
+  "sky130": {
+   "logic_um2": 84940.3,
+   "logic_kGE": 22.629,
+   "logic_ff": 344,
+   "delay_ps": 7960.85,
+   "fmax_est_mhz": 125.61472707060175,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 29.1,
+  "latency_ns": 1831.0,
+  "status": "EVALUATED",
+  "t_total_s": 67.3,
+  "surrogate_pred": [
+   2015.694188141586,
+   23.528390750371337,
+   2458.7706809126958
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.193,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.101,
+   0.04,
+   0.044
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T16:58:19",
+  "origin": "engine",
+  "operator": "style",
+  "parents": [
+   "cd737ce79624c865"
+  ],
+  "sig": "42a32f69705cb47c",
+  "genome": {
+   "P": 4,
+   "W": 2,
+   "T": [
+    89,
+    124,
+    235,
+    55,
+    1,
+    187,
+    100,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     84,
+     27,
+     126,
+     117,
+     17,
+     50
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     63,
+     108,
+     13,
+     6,
+     82,
+     54,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 230,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 1004,
+   "lat": 3
+  },
+  "t_sim_s": 4.2,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 230,
+  "xc7": {
+   "lut": 1979,
+   "ff": 262,
+   "dsp": 12,
+   "carry4": 101,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 23.8,
+  "sky130": {
+   "logic_um2": 91413.9,
+   "logic_kGE": 24.354,
+   "logic_ff": 344,
+   "delay_ps": 7973.5,
+   "fmax_est_mhz": 125.41543864049665,
+   "storage_ff_um2": 124023.9,
+   "storage_ff_kGE": 33.041,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 27.4,
+  "latency_ns": 1833.9,
+  "status": "EVALUATED",
+  "t_total_s": 56.1,
+  "surrogate_pred": [
+   2362.407959512125,
+   26.733536663833032,
+   2597.6057336485756
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref27",
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.842,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.288,
+   0.098,
+   0.313
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:28:01",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "05cd56a953c719f6"
+  ],
+  "sig": "d7484ecf4f05d202",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    55,
+    101,
+    181,
+    1,
+    14
+   ],
+   "S": [
+    [
+     20,
+     28,
+     73,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     84,
+     27,
+     126,
+     117,
+     17,
+     50
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     91,
+     115,
+     77,
+     92,
+     37,
+     11
+    ],
+    [
+     63,
+     108,
+     13,
+     6,
+     82,
+     54,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 233,
+   "gaps": [
+    1,
+    1,
+    1,
+    0,
+    3,
+    0
+   ],
+   "routing_dynamic_bits": 88,
+   "address_terms": 920,
+   "lat": 3
+  },
+  "t_sim_s": 6.3,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 233,
+  "xc7": {
+   "lut": 2291,
+   "ff": 245,
+   "dsp": 12,
+   "carry4": 81,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 35.6,
+  "sky130": {
+   "logic_um2": 84836.4,
+   "logic_kGE": 22.601,
+   "logic_ff": 344,
+   "delay_ps": 7889.89,
+   "fmax_est_mhz": 126.7444793273417,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 27.9,
+  "latency_ns": 1838.3,
+  "status": "EVALUATED",
+  "t_total_s": 70.7,
+  "surrogate_pred": [
+   1937.6447774140988,
+   23.152982971860904,
+   2433.78529200029
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.16,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.054,
+   0.024,
+   0.062
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T16:55:41",
+  "origin": "engine",
+  "operator": "crossover",
+  "parents": [
+   "5fe0d63973459331",
+   "f51b256d740c7297"
+  ],
+  "sig": "baf7cf2f5329f834",
+  "genome": {
+   "P": 4,
+   "W": 2,
+   "T": [
+    89,
+    124,
+    235,
+    55,
+    101,
+    187,
+    100,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     84,
+     27,
+     126,
+     117,
+     17,
+     50
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     63,
+     108,
+     13,
+     6,
+     82,
+     54,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 230,
+   "gaps": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 1012,
+   "lat": 3
+  },
+  "t_sim_s": 3.7,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 230,
+  "xc7": {
+   "lut": 2024,
+   "ff": 296,
+   "dsp": 12,
+   "carry4": 81,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 19.6,
+  "sky130": {
+   "logic_um2": 86240.2,
+   "logic_kGE": 22.975,
+   "logic_ff": 500,
+   "delay_ps": 8719.69,
+   "fmax_est_mhz": 114.68297611497655,
+   "storage_ff_um2": 124023.9,
+   "storage_ff_kGE": 33.041,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 18.8,
+  "latency_ns": 2005.5,
+  "status": "EVALUATED",
+  "t_total_s": 42.7,
+  "surrogate_pred": [
+   2115.1533737433283,
+   23.265798512843865,
+   2088.617971353288
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.884,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.055,
+   0.013,
+   0.032
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:16:55",
+  "origin": "engine",
+  "operator": "reduction",
+  "parents": [
+   "8a169a2725e31a95"
+  ],
+  "sig": "08357622fe11e59a",
+  "genome": {
+   "P": 4,
+   "W": 1,
+   "T": [
+    89,
+    124,
+    235,
+    83,
+    1,
+    75,
+    187,
+    87
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     75,
+     50,
+     27,
+     126,
+     117,
+     17,
+     84
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     24,
+     22,
+     50,
+     59,
+     41,
+     99,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     63,
+     111,
+     14,
+     5,
+     81,
+     54,
+     22
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "safe",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 245,
+   "gaps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 1016,
+   "lat": 3
+  },
+  "t_sim_s": 5.3,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 245,
+  "xc7": {
+   "lut": 2403,
+   "ff": 254,
+   "dsp": 12,
+   "carry4": 153,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 30.0,
+  "sky130": {
+   "logic_um2": 78122.5,
+   "logic_kGE": 20.813,
+   "logic_ff": 344,
+   "delay_ps": 9572.02,
+   "fmax_est_mhz": 104.47115655838579,
+   "storage_ff_um2": 124379.3,
+   "storage_ff_kGE": 33.136,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 31.3,
+  "latency_ns": 2345.1,
+  "status": "EVALUATED",
+  "t_total_s": 67.8,
+  "surrogate_pred": [
+   2691.3203991055107,
+   20.665501254693712,
+   2489.363286339875
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.382,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.148,
+   -0.007,
+   0.036
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:01:30",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "363b7f49021328a9"
+  ],
+  "sig": "463f64b844758811",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    247,
+    254,
+    59,
+    114,
+    236,
+    155,
+    143,
+    57
+   ],
+   "S": [
+    [
+     18,
+     34,
+     92,
+     83,
+     122,
+     57,
+     111
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     90,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 36,
+   "address_terms": 590,
+   "lat": 3
+  },
+  "t_sim_s": 2.8,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 820,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 55,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 13.7,
+  "sky130": {
+   "logic_um2": 45842.7,
+   "logic_kGE": 12.213,
+   "logic_ff": 272,
+   "delay_ps": 6827.46,
+   "fmax_est_mhz": 146.46735389149111,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 13.4,
+  "latency_ns": 3099.7,
+  "status": "EVALUATED",
+  "t_total_s": 30.4,
+  "surrogate_pred": [
+   3199.769463593402,
+   11.674000040621186,
+   807.112611315878
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.506,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.032,
+   -0.044,
+   -0.016
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T16:46:41",
+  "origin": "engine",
+  "operator": "style",
+  "parents": [
+   "4357501dbcbfbaa5"
+  ],
+  "sig": "614667e697add542",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    47,
+    102,
+    248,
+    143,
+    155,
+    45
+   ],
+   "S": [
+    [
+     18,
+     34,
+     92,
+     83,
+     122,
+     111,
+     57
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 32,
+   "address_terms": 634,
+   "lat": 3
+  },
+  "t_sim_s": 1.9,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 799,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 54,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 12.8,
+  "sky130": {
+   "logic_um2": 45098.3,
+   "logic_kGE": 12.015,
+   "logic_ff": 272,
+   "delay_ps": 6908.48,
+   "fmax_est_mhz": 144.74964102089027,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 14.1,
+  "latency_ns": 3136.4,
+  "status": "EVALUATED",
+  "t_total_s": 29.4,
+  "surrogate_pred": [
+   2424.450632678402,
+   9.130681044383113,
+   285.8930411778137
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.468,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.227,
+   -0.24,
+   -0.642
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T16:47:11",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "614667e697add542"
+  ],
+  "sig": "363b7f49021328a9",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    59,
+    114,
+    236,
+    155,
+    143,
+    57
+   ],
+   "S": [
+    [
+     18,
+     34,
+     92,
+     83,
+     122,
+     57,
+     111
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 32,
+   "address_terms": 602,
+   "lat": 3
+  },
+  "t_sim_s": 3.1,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 793,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 54,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 13.4,
+  "sky130": {
+   "logic_um2": 45821.4,
+   "logic_kGE": 12.207,
+   "logic_ff": 272,
+   "delay_ps": 6920.99,
+   "fmax_est_mhz": 144.48799954919744,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 10.8,
+  "latency_ns": 3142.1,
+  "status": "EVALUATED",
+  "t_total_s": 27.8,
+  "surrogate_pred": [
+   2253.723665862305,
+   8.691780863003876,
+   185.5809466961202
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.457,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.283,
+   -0.288,
+   -0.766
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:14:00",
+  "origin": "engine",
+  "operator": "schedule",
+  "parents": [
+   "c1947a0d374f6187"
+  ],
+  "sig": "1801dd3e44e7fef7",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    59,
+    73,
+    236,
+    20,
+    143,
+    57
+   ],
+   "S": [
+    [
+     48,
+     34,
+     92,
+     27,
+     122,
+     113,
+     111
+    ],
+    [
+     110,
+     112,
+     62,
+     107,
+     42,
+     93,
+     83
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 32,
+   "address_terms": 582,
+   "lat": 3
+  },
+  "t_sim_s": 2.9,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 787,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 54,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 14.4,
+  "sky130": {
+   "logic_um2": 45850.2,
+   "logic_kGE": 12.215,
+   "logic_ff": 260,
+   "delay_ps": 6935.05,
+   "fmax_est_mhz": 144.19506708675496,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 14.3,
+  "latency_ns": 3148.5,
+  "status": "EVALUATED",
+  "t_total_s": 32.2,
+  "surrogate_pred": [
+   3187.3867977179,
+   11.734557591588809,
+   794.811471702507
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.446,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.012,
+   -0.039,
+   0.01
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:02:01",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "363b7f49021328a9"
+  ],
+  "sig": "ad8fc0ee6564a860",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    59,
+    73,
+    236,
+    20,
+    143,
+    57
+   ],
+   "S": [
+    [
+     48,
+     34,
+     92,
+     83,
+     122,
+     57,
+     111
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 32,
+   "address_terms": 582,
+   "lat": 3
+  },
+  "t_sim_s": 2.7,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 756,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 54,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 14.8,
+  "sky130": {
+   "logic_um2": 44415.1,
+   "logic_kGE": 11.833,
+   "logic_ff": 260,
+   "delay_ps": 6988.36,
+   "fmax_est_mhz": 143.09508954890705,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 13.4,
+  "latency_ns": 3172.7,
+  "status": "EVALUATED",
+  "t_total_s": 31.6,
+  "surrogate_pred": [
+   3153.4647357249164,
+   11.652409457613068,
+   796.7193611858145
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.389,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.006,
+   -0.015,
+   0.054
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:13:56",
+  "origin": "engine",
+  "operator": "bankmap",
+  "parents": [
+   "c1947a0d374f6187"
+  ],
+  "sig": "f416b2e1e3e20b02",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    59,
+    236,
+    73,
+    20,
+    143,
+    57
+   ],
+   "S": [
+    [
+     48,
+     34,
+     92,
+     27,
+     122,
+     113,
+     111
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 32,
+   "address_terms": 582,
+   "lat": 3
+  },
+  "t_sim_s": 3.1,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 752,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 54,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 12.5,
+  "sky130": {
+   "logic_um2": 45074.5,
+   "logic_kGE": 12.008,
+   "logic_ff": 260,
+   "delay_ps": 6988.32,
+   "fmax_est_mhz": 143.09590860178128,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 12.6,
+  "latency_ns": 3172.7,
+  "status": "EVALUATED",
+  "t_total_s": 29.0,
+  "surrogate_pred": [
+   3207.96264186684,
+   11.73344699515016,
+   795.366636906405
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.381,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.011,
+   -0.023,
+   0.058
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:06:42",
+  "origin": "engine",
+  "operator": "bankmap",
+  "parents": [
+   "2068562d3201f7d6"
+  ],
+  "sig": "59e29ae8c44e34c4",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    47,
+    102,
+    215,
+    143,
+    101,
+    45
+   ],
+   "S": [
+    [
+     18,
+     34,
+     92,
+     83,
+     122,
+     111,
+     57
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 32,
+   "address_terms": 618,
+   "lat": 3
+  },
+  "t_sim_s": 2.8,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 789,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 44,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 12.3,
+  "sky130": {
+   "logic_um2": 41563.6,
+   "logic_kGE": 11.073,
+   "logic_ff": 272,
+   "delay_ps": 7259.78,
+   "fmax_est_mhz": 137.74522092955985,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 11.4,
+  "latency_ns": 3295.9,
+  "status": "EVALUATED",
+  "t_total_s": 27.3,
+  "surrogate_pred": [
+   3430.809976581186,
+   11.320823107045186,
+   794.7485627920905
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.449,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.041,
+   0.022,
+   0.007
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:29:12",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "59e29ae8c44e34c4"
+  ],
+  "sig": "ae537587addb5cb6",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    47,
+    102,
+    215,
+    233,
+    101,
+    72
+   ],
+   "S": [
+    [
+     18,
+     34,
+     92,
+     83,
+     122,
+     111,
+     57
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 32,
+   "address_terms": 602,
+   "lat": 3
+  },
+  "t_sim_s": 2.9,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 758,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 44,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 14.6,
+  "sky130": {
+   "logic_um2": 41298.4,
+   "logic_kGE": 11.002,
+   "logic_ff": 260,
+   "delay_ps": 7285.13,
+   "fmax_est_mhz": 137.26591014848054,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 10.1,
+  "latency_ns": 3307.4,
+  "status": "EVALUATED",
+  "t_total_s": 28.2,
+  "surrogate_pred": [
+   3386.9500914394766,
+   11.297593196066885,
+   800.2412645480392
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.392,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.024,
+   0.027,
+   0.056
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:34:23",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "59e29ae8c44e34c4"
+  ],
+  "sig": "3aab35bedcb3fa3e",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    2,
+    102,
+    215,
+    143,
+    101,
+    45
+   ],
+   "S": [
+    [
+     18,
+     34,
+     92,
+     83,
+     122,
+     111,
+     57
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     4,
+     15,
+     76,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 32,
+   "address_terms": 578,
+   "lat": 3
+  },
+  "t_sim_s": 2.9,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 739,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 44,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 13.5,
+  "sky130": {
+   "logic_um2": 41532.3,
+   "logic_kGE": 11.065,
+   "logic_ff": 266,
+   "delay_ps": 7329.38,
+   "fmax_est_mhz": 136.43718841157096,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 10.6,
+  "latency_ns": 3327.5,
+  "status": "EVALUATED",
+  "t_total_s": 27.6,
+  "surrogate_pred": [
+   3389.774903294891,
+   11.316225462028122,
+   799.4323465754298
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.358,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.019,
+   0.023,
+   0.082
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:26:37",
+  "origin": "engine",
+  "operator": "sparsify",
+  "parents": [
+   "0431d2bc526f6a97"
+  ],
+  "sig": "9ac255bebb05c1a9",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    47,
+    102,
+    215,
+    143,
+    155,
+    45
+   ],
+   "S": [
+    [
+     18,
+     122,
+     92,
+     83,
+     34,
+     111,
+     57
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     37,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "safe",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 469,
+   "gaps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "routing_dynamic_bits": 32,
+   "address_terms": 604,
+   "lat": 3
+  },
+  "t_sim_s": 3.0,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 469,
+  "xc7": {
+   "lut": 808,
+   "ff": 143,
+   "dsp": 6,
+   "carry4": 47,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 25.0,
+  "sky130": {
+   "logic_um2": 40388.7,
+   "logic_kGE": 10.76,
+   "logic_ff": 203,
+   "delay_ps": 7578.3,
+   "fmax_est_mhz": 131.9557156618239,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 18.8,
+  "latency_ns": 3554.2,
+  "status": "EVALUATED",
+  "t_total_s": 47.4,
+  "surrogate_pred": [
+   3509.1179858605724,
+   11.058679919722689,
+   784.9348985350616
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27",
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.533,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.013,
+   0.028,
+   -0.029
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T16:55:06",
+  "origin": "engine",
+  "operator": "reduction",
+  "parents": [
+   "236c7aad470db2ab"
+  ],
+  "sig": "112c36f59d1e6191",
+  "genome": {
+   "P": 1,
+   "W": 1,
+   "T": [
+    254,
+    177,
+    16,
+    11,
+    109,
+    250,
+    232,
+    219
+   ],
+   "S": [
+    [
+     54,
+     61,
+     127,
+     72,
+     70,
+     92,
+     124
+    ],
+    [
+     78,
+     51,
+     117,
+     64,
+     98,
+     27,
+     86
+    ],
+    [
+     71,
+     28,
+     103,
+     88,
+     36,
+     113,
+     15
+    ],
+    [
+     48,
+     6,
+     104,
+     55,
+     23,
+     106,
+     31
+    ],
+    [
+     104,
+     116,
+     124,
+     13,
+     33,
+     32,
+     82
+    ],
+    [
+     30,
+     78,
+     123,
+     18,
+     1,
+     25,
+     89
+    ],
+    [
+     18,
+     27,
+     96,
+     15,
+     1,
+     39,
+     89
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "safe",
+   "carry": 1,
+   "xbar": "mux",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 917,
+   "gaps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "routing_dynamic_bits": 14,
+   "address_terms": 441,
+   "lat": 3
+  },
+  "t_sim_s": 1.3,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 917,
+  "xc7": {
+   "lut": 387,
+   "ff": 86,
+   "dsp": 3,
+   "carry4": 30,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 9.4,
+  "sky130": {
+   "logic_um2": 25080.3,
+   "logic_kGE": 6.682,
+   "logic_ff": 152,
+   "delay_ps": 6852.01,
+   "fmax_est_mhz": 145.94257743348302,
+   "storage_ff_um2": 124036.5,
+   "storage_ff_kGE": 33.045,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 8.4,
+  "latency_ns": 6283.3,
+  "status": "EVALUATED",
+  "t_total_s": 19.5,
+  "surrogate_pred": [
+   5847.680661457175,
+   6.457252989236945,
+   394.2400303638673
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.436,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.069,
+   -0.034,
+   0.019
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:03:48",
+  "origin": "engine",
+  "operator": "schedule",
+  "parents": [
+   "e31c077b583f7751"
+  ],
+  "sig": "a6333f3f32b333df",
+  "genome": {
+   "P": 1,
+   "W": 1,
+   "T": [
+    254,
+    177,
+    16,
+    11,
+    109,
+    250,
+    232,
+    219
+   ],
+   "S": [
+    [
+     124,
+     61,
+     127,
+     72,
+     70,
+     54,
+     92
+    ],
+    [
+     78,
+     86,
+     117,
+     64,
+     98,
+     27,
+     51
+    ],
+    [
+     91,
+     28,
+     103,
+     87,
+     36,
+     113,
+     15
+    ],
+    [
+     48,
+     31,
+     117,
+     23,
+     55,
+     104,
+     6
+    ],
+    [
+     104,
+     38,
+     124,
+     13,
+     33,
+     32,
+     82
+    ],
+    [
+     119,
+     78,
+     105,
+     18,
+     1,
+     25,
+     89
+    ],
+    [
+     27,
+     18,
+     15,
+     57,
+     1,
+     39,
+     89
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "safe",
+   "carry": 1,
+   "xbar": "mux",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 917,
+   "gaps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "routing_dynamic_bits": 14,
+   "address_terms": 380,
+   "lat": 3
+  },
+  "t_sim_s": 1.8,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 917,
+  "xc7": {
+   "lut": 367,
+   "ff": 86,
+   "dsp": 3,
+   "carry4": 25,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 8.7,
+  "sky130": {
+   "logic_um2": 23451.2,
+   "logic_kGE": 6.248,
+   "logic_ff": 152,
+   "delay_ps": 7051.22,
+   "fmax_est_mhz": 141.8194298291643,
+   "storage_ff_um2": 124036.5,
+   "storage_ff_kGE": 33.045,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 5.8,
+  "latency_ns": 6466.0,
+  "status": "EVALUATED",
+  "t_total_s": 16.8,
+  "surrogate_pred": [
+   6497.267021086318,
+   6.419535217569849,
+   395.9749417923231
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.362,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.005,
+   0.027,
+   0.079
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-23T17:14:33",
+  "origin": "engine",
+  "operator": "schedule",
+  "parents": [
+   "e31c077b583f7751"
+  ],
+  "sig": "79b23e22f53df6ad",
+  "genome": {
+   "P": 1,
+   "W": 1,
+   "T": [
+    254,
+    177,
+    16,
+    11,
+    109,
+    250,
+    232,
+    219
+   ],
+   "S": [
+    [
+     124,
+     61,
+     127,
+     72,
+     70,
+     54,
+     92
+    ],
+    [
+     78,
+     86,
+     117,
+     64,
+     98,
+     27,
+     51
+    ],
+    [
+     91,
+     28,
+     103,
+     87,
+     36,
+     113,
+     15
+    ],
+    [
+     48,
+     31,
+     117,
+     23,
+     55,
+     104,
+     6
+    ],
+    [
+     104,
+     38,
+     124,
+     13,
+     33,
+     32,
+     82
+    ],
+    [
+     119,
+     78,
+     105,
+     18,
+     1,
+     25,
+     89
+    ],
+    [
+     60,
+     18,
+     15,
+     96,
+     1,
+     39,
+     89
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "safe",
+   "carry": 1,
+   "xbar": "mux",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 917,
+   "gaps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "routing_dynamic_bits": 14,
+   "address_terms": 362,
+   "lat": 3
+  },
+  "t_sim_s": 1.9,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT)",
+  "cycles_sim": 917,
+  "xc7": {
+   "lut": 346,
+   "ff": 86,
+   "dsp": 3,
+   "carry4": 25,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 10.3,
+  "sky130": {
+   "logic_um2": 23409.9,
+   "logic_kGE": 6.237,
+   "logic_ff": 152,
+   "delay_ps": 7147.88,
+   "fmax_est_mhz": 139.90162117998622,
+   "storage_ff_um2": 124036.5,
+   "storage_ff_kGE": 33.045,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 8.8,
+  "latency_ns": 6554.6,
+  "status": "EVALUATED",
+  "t_total_s": 21.8,
+  "surrogate_pred": [
+   6553.658471607828,
+   6.377830796874807,
+   386.7873512773091
+  ],
+  "market": {
+   "beats": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "beats_same_function": [
+    "sonbul25-ref25",
+    "sonbul25-ref27"
+   ],
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.284,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.0,
+   0.023,
+   0.118
+  ],
+  "reward": 1.0
+ }
+]
