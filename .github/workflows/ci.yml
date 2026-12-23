@@ -25,8 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest pyyaml jsonschema
-      - run: python -m pytest -q sha256-virtual-asic/tests svir software-backend remote-mining
+      - run: pip install pytest pyyaml jsonschema numpy
+      - run: python -m pytest -q sha256-virtual-asic/tests svir software-backend remote-mining chip-design-engine/v2/tests
 
   rtl:
     if: github.event_name == 'workflow_dispatch'

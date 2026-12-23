@@ -57,6 +57,10 @@ GitHub Actions minutes are limited (2,000/month, private repo). So:
   Before opening a server: check which servers are running and ask the founder first.
   Delete the server when the job is done.
 - Do not create new workflows that run heavy jobs on GitHub.
+- **One approved exception (founder decision, 2026-12-23, ADR-012):** `.github/workflows/engine-search.yml` runs the
+  engine v2 architecture search once a day for up to 5 hours (schedule + manual dispatch, never on push), with no
+  language model in the loop. The repository is public now, so standard runners bill no minutes. Its design memory
+  lives on the `engine-memory` branch. Any other heavy GitHub job still needs the founder's approval.
 
 ## Owner
 The founder works from an Android phone. Claude runs the work, merges PRs itself, and
