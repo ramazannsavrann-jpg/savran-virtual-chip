@@ -1,6 +1,6 @@
 # SAVRAN engine v2: ML-KEM forward-NTT search report
 
-Generated 2026-12-28 13:17 UTC from `memory/designs/*.jsonl` (5498 records). Every design below was chosen by the engine (lanes, bank map, schedules, pipeline, styles, reducer) inside generator templates written by Claude; no design was written by hand, and novelty against the literature is not claimed (memory-based in-place NTTs with conflict-free bank maps are a known class). Correctness: each EVALUATED design matched the FIPS 203 golden NTT on all 256 coefficients of 10 vectors in Icarus simulation (a test, not a proof) and its SIM cycles equalled the static model; the reduction and add/sub RTL is checked exhaustively with Verilator. Labels: cycles = SIM; delay/kGE = SYNTH:sky130 (Yosys+ABC, no placement); latency ns = SIM cycles x SYNTH:sky130 delay; LUT/FF/DSP = SYNTH:xc7-yosys (not Vivado, no P&R, fmax not measured). Coefficient storage (256x12 bit) is excluded from logic, as in BRAM-based papers; papers without BRAM include storage in their LUTs.
+Generated 2026-12-29 13:27 UTC from `memory/designs/*.jsonl` (5982 records). Every design below was chosen by the engine (lanes, bank map, schedules, pipeline, styles, reducer) inside generator templates written by Claude; no design was written by hand, and novelty against the literature is not claimed (memory-based in-place NTTs with conflict-free bank maps are a known class). Correctness: each EVALUATED design matched the FIPS 203 golden NTT on all 256 coefficients of 10 vectors in Icarus simulation (a test, not a proof) and its SIM cycles equalled the static model; the reduction and add/sub RTL is checked exhaustively with Verilator. Labels: cycles = SIM; delay/kGE = SYNTH:sky130 (Yosys+ABC, no placement); latency ns = SIM cycles x SYNTH:sky130 delay; LUT/FF/DSP = SYNTH:xc7-yosys (not Vivado, no P&R, fmax not measured). Coefficient storage (256x12 bit) is excluded from logic, as in BRAM-based papers; papers without BRAM include storage in their LUTs.
 
 **Headline:** best engine design by LUT x cycles is `92fc9d04`: 900 SIM cycles, 288 LUT / 74 FF / 3 DSP (SYNTH:xc7-yosys) = **1.049x** the market leader itabashi22-dsd (274 LUT x 902 cycles, 1 DSP, FNTT+INTT, Vivado P&R). Gate M1 (ratio <= 1 and DSP not higher): **not reached**. Not same-condition (tool, function, fmax): research class C.
 
@@ -8,29 +8,29 @@ Generated 2026-12-28 13:17 UTC from `memory/designs/*.jsonl` (5498 records). Eve
 
 | status | count |
 |---|---|
-| EVALUATED | 5202 |
-| FILTERED_SURROGATE | 295 |
+| EVALUATED | 5658 |
+| FILTERED_SURROGATE | 323 |
 | EVAL_ERROR | 1 |
 
 ## Operators (learned by UCB1 from these outcomes)
 
 | operator | tries | mean reward | entered the front |
 |---|---|---|---|
-| crossover | 480 | 0.43 | 93 |
-| hazard | 352 | 0.40 | 89 |
-| schedule | 1566 | 0.39 | 423 |
-| sparsify | 1270 | 0.39 | 333 |
-| gap | 385 | 0.34 | 73 |
-| bankmap | 467 | 0.34 | 112 |
-| routing | 117 | 0.32 | 21 |
-| style | 193 | 0.27 | 34 |
-| reduction | 156 | 0.25 | 21 |
-| lanes | 95 | 0.22 | 1 |
-| pipeline | 66 | 0.14 | 5 |
-| invent_reduction | 62 | 0.13 | 3 |
-| random | 289 | 0.02 | 7 |
+| crossover | 581 | 0.42 | 103 |
+| hazard | 410 | 0.39 | 96 |
+| schedule | 1672 | 0.38 | 442 |
+| sparsify | 1356 | 0.38 | 346 |
+| gap | 409 | 0.34 | 75 |
+| bankmap | 480 | 0.33 | 114 |
+| routing | 142 | 0.32 | 24 |
+| style | 211 | 0.27 | 37 |
+| reduction | 161 | 0.25 | 21 |
+| lanes | 103 | 0.22 | 1 |
+| pipeline | 69 | 0.13 | 5 |
+| invent_reduction | 64 | 0.13 | 3 |
+| random | 324 | 0.02 | 7 |
 
-Surrogate (least squares on log objectives): median |relative error| 0.04 over 15561 predictions.
+Surrogate (least squares on log objectives): median |relative error| 0.04 over 16929 predictions.
 
 ## Pareto front (latency, logic kGE, xc7 LUT)
 
@@ -39,43 +39,43 @@ Surrogate (least squares on log objectives): median |relative error| 0.04 over 1
 | 1e55ea0a | 8 | 4 | andor | 0 | case | mont16 | 110 | 115 | 11017 | 1267 | 48.0 | 6333 | 437 | 24 | 2.947 |
 | 4ea0d9bc | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 11187 | 1275 | 46.0 | 6841 | 237 | 24 | 3.155 |
 | 83a691b3 | 8 | 4 | andor | 0 | case | mont16 | 110 | 115 | 11092 | 1276 | 47.9 | 6295 | 437 | 24 | 2.929 |
+| ea30c725 | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 11208 | 1278 | 46.1 | 6264 | 237 | 24 | 2.889 |
 | 4359b8fb | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 11208 | 1278 | 46.1 | 6327 | 237 | 24 | 2.918 |
+| db7fb8ed | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 11217 | 1279 | 45.9 | 6621 | 237 | 24 | 3.054 |
 | 8f19233b | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 115 | 11146 | 1282 | 44.2 | 7549 | 545 | 24 | 3.513 |
 | 046ab8b7 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 116 | 11148 | 1293 | 44.0 | 7504 | 527 | 24 | 3.522 |
-| e0394251 | 8 | 4 | andor | 0 | case | mont16 | 110 | 115 | 11273 | 1296 | 47.3 | 6326 | 437 | 24 | 2.944 |
-| eafb390b | 8 | 4 | andor | 0 | case | barrett24 | 110 | 115 | 11342 | 1304 | 51.2 | 6269 | 515 | 24 | 2.917 |
-| be0aa422 | 8 | 4 | andor | 0 | case | mont16 | 110 | 116 | 11343 | 1316 | 46.7 | 6287 | 437 | 24 | 2.951 |
+| 6bdc1f32 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 115 | 11401 | 1311 | 44.3 | 6932 | 491 | 24 | 3.226 |
 | 074f6e57 | 8 | 4 | andor | 0 | case | mont16 | 110 | 115 | 11471 | 1319 | 46.8 | 6263 | 437 | 24 | 2.914 |
 | 9f29d52c | 8 | 4 | andor | 0 | case | mont16 | 110 | 115 | 11476 | 1320 | 46.7 | 6081 | 437 | 24 | 2.83 |
+| 96034baf | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 117 | 11288 | 1321 | 43.9 | 7545 | 491 | 24 | 3.572 |
+| 4e68adea | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 118 | 11212 | 1323 | 43.3 | 6875 | 527 | 24 | 3.282 |
 | c8205777 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 116 | 11408 | 1323 | 44.1 | 6865 | 527 | 24 | 3.222 |
 | b727750d | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 11644 | 1327 | 46.3 | 6257 | 237 | 24 | 2.886 |
+| f4e65c33 | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 11700 | 1334 | 46.0 | 6241 | 237 | 24 | 2.879 |
 | 294eefc6 | 8 | 4 | andor | 0 | case | mont16 | 110 | 117 | 11404 | 1334 | 46.6 | 6124 | 437 | 24 | 2.899 |
-| f038dd45 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 116 | 11540 | 1339 | 44.0 | 6906 | 527 | 24 | 3.241 |
+| e2c03187 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 115 | 11606 | 1335 | 44.3 | 6804 | 509 | 24 | 3.166 |
 | f64b9aaf | 8 | 4 | andor | 0 | case | mont16 | 110 | 116 | 11546 | 1339 | 47.8 | 6065 | 437 | 24 | 2.847 |
+| ea0316de | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 115 | 11652 | 1340 | 44.4 | 6798 | 527 | 24 | 3.163 |
 | f5e51554 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 115 | 11654 | 1340 | 43.8 | 6817 | 563 | 24 | 3.172 |
 | 29c24cc9 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 116 | 11570 | 1342 | 44.2 | 6803 | 545 | 24 | 3.193 |
 | 8afc58de | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 115 | 11698 | 1345 | 44.0 | 6779 | 491 | 24 | 3.154 |
 | 22777914 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 117 | 11514 | 1347 | 44.1 | 6609 | 473 | 24 | 3.129 |
+| 2a8c561a | 8 | 4 | andor | 0 | case | mont16 | 110 | 115 | 11715 | 1347 | 46.5 | 6130 | 437 | 24 | 2.852 |
 | e91e13a5 | 8 | 4 | andor | 0 | case | mont16 | 110 | 116 | 11660 | 1352 | 46.4 | 6192 | 437 | 24 | 2.906 |
 | 457ff3c3 | 8 | 4 | andor | 0 | case | mont16 | 110 | 116 | 11660 | 1352 | 46.4 | 6175 | 437 | 24 | 2.898 |
 | ac5dfe38 | 8 | 4 | andor | 0 | case | mont16 | 110 | 115 | 11783 | 1355 | 47.6 | 6078 | 437 | 24 | 2.828 |
 | c27c7b27 | 8 | 4 | andor | 0 | case | mont16 | 110 | 117 | 11634 | 1361 | 46.5 | 6103 | 437 | 24 | 2.889 |
-| 3dd6396d | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 117 | 11671 | 1366 | 43.5 | 6886 | 509 | 24 | 3.26 |
-| 0e31df35 | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 12004 | 1368 | 46.3 | 6253 | 237 | 24 | 2.884 |
 | e72e4dd2 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 119 | 11513 | 1370 | 43.0 | 6870 | 527 | 24 | 3.308 |
 | 54275be8 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 120 | 11465 | 1376 | 43.9 | 6789 | 491 | 24 | 3.296 |
 | 36625af4 | 8 | 4 | andor | 0 | case | mont16 | 110 | 118 | 11663 | 1376 | 46.4 | 6012 | 437 | 24 | 2.87 |
 | 8294b2a6 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 118 | 11740 | 1385 | 43.9 | 6693 | 523 | 24 | 3.196 |
 | d2525ab2 | 8 | 4 | andor | 0 | case | mont16 | 110 | 118 | 11772 | 1389 | 46.4 | 6065 | 437 | 24 | 2.896 |
+| d0410d3f | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 12209 | 1392 | 46.2 | 6215 | 237 | 24 | 2.867 |
 | fe869e1a | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 12224 | 1394 | 46.0 | 6265 | 237 | 24 | 2.89 |
-| c042bfca | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 12243 | 1396 | 46.3 | 6250 | 237 | 24 | 2.883 |
+| 078ce38b | 8 | 4 | andor | 0 | case | mont16 | 100 | 114 | 12275 | 1399 | 46.0 | 6257 | 237 | 24 | 2.886 |
 | 9fe67109 | 8 | 4 | andor | 0 | case | mont16 | 110 | 121 | 11593 | 1403 | 46.6 | 3871 | 428 | 24 | 1.895 |
 | b017640b | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 118 | 11976 | 1413 | 44.4 | 6591 | 545 | 24 | 3.147 |
-| 0beaaf83 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 120 | 11830 | 1420 | 44.3 | 6557 | 527 | 24 | 3.184 |
-| d49d55c0 | 8 | 4 | andor | 0 | case | mont16 | 110 | 115 | 12414 | 1428 | 46.3 | 6143 | 437 | 24 | 2.858 |
-| 081d6c08 | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 118 | 12304 | 1452 | 43.7 | 6844 | 487 | 24 | 3.268 |
-| 096205ed | 8 | 4 | andor | 0 | case | fold-0006 | 110 | 118 | 12455 | 1470 | 44.0 | 6640 | 505 | 24 | 3.17 |
-| bd93f00f | 8 | 4 | andor | 0 | case | mont16 | 110 | 120 | 12572 | 1509 | 46.8 | 3654 | 428 | 24 | 1.774 |
+| 51a57d92 | 8 | 4 | andor | 0 | case | mont16 | 110 | 121 | 11715 | 1418 | 46.3 | 3721 | 428 | 24 | 1.822 |
 
 ## Market race (published FPGA NTT designs, see workloads/ntt_mlkem/market.json)
 
@@ -171,3 +171,5 @@ cycle-ATP = LUT x cycles (frequency not included: our fmax on FPGA is not measur
 | fold-0063 | engine-invented: random fold sequence +  | 4 | pass | 1.77 | 10071.26 | 86 | 4 |
 | fold-0064 | engine-invented: random fold sequence +  | 5 | pass | 2.342 | 11806.19 | 107 | 5 |
 | fold-0065 | engine-invented: random fold sequence +  | 4 | pass | 2.333 | 10956.25 | 53 | 4 |
+| fold-0066 | engine-invented: random fold sequence +  | 3 | pass | 2.862 | 8249.84 | 41 | 3 |
+| fold-0067 | engine-invented: random fold sequence +  | 4 | pass | 2.819 | 11175.59 | 38 | 4 |
