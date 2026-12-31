@@ -528,6 +528,183 @@
   "reward": 1.0
  },
  {
+  "time": "2026-12-31T08:12:44",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "crossover",
+  "parents": [
+   "69a15ea674a5f96f",
+   "db7fb8ede784a0da"
+  ],
+  "sig": "9a68468ea54f77b7",
+  "genome": {
+   "P": 8,
+   "W": 4,
+   "T": [
+    112,
+    254,
+    253,
+    18,
+    8,
+    110,
+    73,
+    181
+   ],
+   "S": [
+    [
+     37,
+     102,
+     42,
+     32,
+     123,
+     17,
+     77
+    ],
+    [
+     54,
+     74,
+     81,
+     32,
+     84,
+     125,
+     94
+    ],
+    [
+     8,
+     90,
+     29,
+     32,
+     99,
+     113,
+     120
+    ],
+    [
+     48,
+     124,
+     57,
+     80,
+     30,
+     19,
+     51
+    ],
+    [
+     64,
+     109,
+     49,
+     74,
+     4,
+     8,
+     40
+    ],
+    [
+     89,
+     111,
+     80,
+     22,
+     19,
+     40,
+     56
+    ],
+    [
+     27,
+     54,
+     80,
+     52,
+     58,
+     72,
+     16
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    0,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 114,
+   "gaps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 448,
+   "address_terms": 1832,
+   "lat": 2
+  },
+  "vector_seed": 864358337,
+  "t_sim_s": 4.1,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 114,
+  "xc7": {
+   "lut": 6307,
+   "ff": 237,
+   "dsp": 24,
+   "carry4": 152,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 28.4,
+  "sky130": {
+   "logic_um2": 172761.9,
+   "logic_kGE": 46.026,
+   "logic_ff": 429,
+   "delay_ps": 11154.11,
+   "fmax_est_mhz": 89.65305165539877,
+   "storage_ff_um2": 126926.7,
+   "storage_ff_kGE": 33.815,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 26.7,
+  "latency_ns": 1271.6,
+  "status": "EVALUATED",
+  "t_total_s": 59.4,
+  "surrogate_pred": [
+   1626.5562311326958,
+   49.208789038935976,
+   6871.210459465628
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.909,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.279,
+   0.069,
+   0.089
+  ],
+  "reward": 1.0
+ },
+ {
   "time": "2026-12-28T12:24:48",
   "origin": "engine",
   "prov": {
@@ -1052,182 +1229,6 @@
    0.299,
    0.074,
    0.126
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-28T11:48:21",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52254838024",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "sparsify",
-  "parents": [
-   "2d5748c51999a59b"
-  ],
-  "sig": "4359b8fb10d35c68",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    112,
-    254,
-    253,
-    18,
-    8,
-    110,
-    73,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     74,
-     125,
-     32,
-     84,
-     81,
-     94
-    ],
-    [
-     22,
-     89,
-     59,
-     110,
-     31,
-     56,
-     38
-    ],
-    [
-     96,
-     124,
-     105,
-     80,
-     78,
-     67,
-     99
-    ],
-    [
-     104,
-     109,
-     52,
-     74,
-     1,
-     8,
-     40
-    ],
-    [
-     89,
-     111,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     21,
-     30,
-     80,
-     28,
-     58,
-     96,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "mont",
-     16
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    0,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 114,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 432,
-   "address_terms": 1776,
-   "lat": 2
-  },
-  "vector_seed": 510157408,
-  "t_sim_s": 6.0,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 114,
-  "xc7": {
-   "lut": 6327,
-   "ff": 237,
-   "dsp": 24,
-   "carry4": 152,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 28.8,
-  "sky130": {
-   "logic_um2": 173126.0,
-   "logic_kGE": 46.123,
-   "logic_ff": 429,
-   "delay_ps": 11208.35,
-   "fmax_est_mhz": 89.21919818706589,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 21.4,
-  "latency_ns": 1277.8,
-  "status": "EVALUATED",
-  "t_total_s": 56.6,
-  "surrogate_pred": [
-   1705.3306100638379,
-   49.98303149340023,
-   6890.717403098273
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.918,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.335,
-   0.084,
-   0.089
   ],
   "reward": 1.0
  },
@@ -2521,6 +2522,197 @@
    0.171,
    -0.018,
    -0.038
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T12:22:06",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "bankmap",
+  "parents": [
+   "22777914b874b928"
+  ],
+  "sig": "30f64f10c57f553c",
+  "genome": {
+   "P": 8,
+   "W": 4,
+   "T": [
+    98,
+    109,
+    239,
+    18,
+    189,
+    124,
+    200,
+    181
+   ],
+   "S": [
+    [
+     37,
+     102,
+     42,
+     32,
+     123,
+     17,
+     77
+    ],
+    [
+     60,
+     105,
+     54,
+     80,
+     117,
+     59,
+     4
+    ],
+    [
+     22,
+     89,
+     59,
+     56,
+     39,
+     110,
+     38
+    ],
+    [
+     121,
+     5,
+     110,
+     80,
+     35,
+     96,
+     64
+    ],
+    [
+     104,
+     109,
+     4,
+     74,
+     49,
+     8,
+     40
+    ],
+    [
+     89,
+     111,
+     80,
+     22,
+     19,
+     40,
+     56
+    ],
+    [
+     33,
+     54,
+     80,
+     36,
+     58,
+     72,
+     16
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 117,
+   "gaps": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "routing_dynamic_bits": 400,
+   "address_terms": 2040,
+   "lat": 3
+  },
+  "vector_seed": 1889054404,
+  "t_sim_s": 3.2,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 117,
+  "xc7": {
+   "lut": 7087,
+   "ff": 509,
+   "dsp": 24,
+   "carry4": 296,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 27.9,
+  "sky130": {
+   "logic_um2": 165421.1,
+   "logic_kGE": 44.07,
+   "logic_ff": 629,
+   "delay_ps": 11289.65,
+   "fmax_est_mhz": 88.57670521229622,
+   "storage_ff_um2": 126926.7,
+   "storage_ff_kGE": 33.815,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 38.1,
+  "latency_ns": 1320.9,
+  "status": "EVALUATED",
+  "t_total_s": 69.5,
+  "surrogate_pred": [
+   1529.655011790091,
+   43.156384763383336,
+   7041.626869141825
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 3.355,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.158,
+   -0.021,
+   -0.006
   ],
   "reward": 1.0
  },
@@ -3975,6 +4167,183 @@
    0.136,
    -0.027,
    0.093
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T08:51:48",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "crossover",
+  "parents": [
+   "0beaaf83ab85c26c",
+   "078ce38b9b42999e"
+  ],
+  "sig": "fd41ad090651e269",
+  "genome": {
+   "P": 8,
+   "W": 4,
+   "T": [
+    98,
+    109,
+    239,
+    18,
+    8,
+    124,
+    200,
+    181
+   ],
+   "S": [
+    [
+     37,
+     46,
+     98,
+     32,
+     123,
+     17,
+     77
+    ],
+    [
+     53,
+     73,
+     114,
+     32,
+     84,
+     126,
+     93
+    ],
+    [
+     38,
+     105,
+     59,
+     56,
+     23,
+     94,
+     22
+    ],
+    [
+     96,
+     124,
+     105,
+     80,
+     78,
+     67,
+     99
+    ],
+    [
+     8,
+     93,
+     4,
+     26,
+     97,
+     88,
+     72
+    ],
+    [
+     89,
+     111,
+     80,
+     22,
+     19,
+     40,
+     56
+    ],
+    [
+     33,
+     54,
+     80,
+     52,
+     58,
+     72,
+     16
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    0,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 114,
+   "gaps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 432,
+   "address_terms": 2208,
+   "lat": 2
+  },
+  "vector_seed": 1197990862,
+  "t_sim_s": 4.3,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 114,
+  "xc7": {
+   "lut": 6137,
+   "ff": 237,
+   "dsp": 24,
+   "carry4": 152,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 27.0,
+  "sky130": {
+   "logic_um2": 173074.7,
+   "logic_kGE": 46.109,
+   "logic_ff": 429,
+   "delay_ps": 11746.13,
+   "fmax_est_mhz": 85.13442299719142,
+   "storage_ff_um2": 126926.7,
+   "storage_ff_kGE": 33.815,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 25.9,
+  "latency_ns": 1339.1,
+  "status": "EVALUATED",
+  "t_total_s": 57.4,
+  "surrogate_pred": [
+   1634.572765431199,
+   49.36871096193569,
+   7070.140021485017
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.831,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.221,
+   0.071,
+   0.152
   ],
   "reward": 1.0
  },
@@ -5448,358 +5817,6 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-25T11:53:41",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-51749493547",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "sparsify",
-  "parents": [
-   "17accab7836bdc5f"
-  ],
-  "sig": "e91e13a5abbe8ed3",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    112,
-    254,
-    253,
-    18,
-    8,
-    110,
-    73,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     74,
-     81,
-     32,
-     84,
-     125,
-     94
-    ],
-    [
-     16,
-     90,
-     29,
-     32,
-     99,
-     105,
-     120
-    ],
-    [
-     48,
-     124,
-     57,
-     80,
-     30,
-     19,
-     51
-    ],
-    [
-     64,
-     109,
-     49,
-     74,
-     4,
-     8,
-     40
-    ],
-    [
-     89,
-     111,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     83,
-     54,
-     24,
-     52,
-     114,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "mont",
-     16
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 116,
-   "gaps": [
-    0,
-    0,
-    1,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 448,
-   "address_terms": 1832,
-   "lat": 3
-  },
-  "vector_seed": 1727069501,
-  "t_sim_s": 2.8,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 116,
-  "xc7": {
-   "lut": 6192,
-   "ff": 437,
-   "dsp": 24,
-   "carry4": 152,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 28.8,
-  "sky130": {
-   "logic_um2": 174138.2,
-   "logic_kGE": 46.392,
-   "logic_ff": 629,
-   "delay_ps": 11659.88,
-   "fmax_est_mhz": 85.76417596064454,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 27.5,
-  "latency_ns": 1352.5,
-  "status": "EVALUATED",
-  "t_total_s": 59.5,
-  "surrogate_pred": [
-   1471.954585730703,
-   47.116265809251985,
-   6550.570740868672
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.906,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.088,
-   0.016,
-   0.058
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-27T08:23:36",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52074254066",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "gap",
-  "parents": [
-   "6259914acb27999f"
-  ],
-  "sig": "457ff3c352550b35",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    112,
-    254,
-    253,
-    18,
-    8,
-    110,
-    73,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     74,
-     81,
-     32,
-     84,
-     125,
-     94
-    ],
-    [
-     8,
-     90,
-     29,
-     32,
-     99,
-     113,
-     120
-    ],
-    [
-     48,
-     124,
-     57,
-     80,
-     30,
-     19,
-     51
-    ],
-    [
-     64,
-     109,
-     49,
-     74,
-     4,
-     8,
-     40
-    ],
-    [
-     89,
-     111,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     83,
-     54,
-     24,
-     52,
-     114,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "mont",
-     16
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 116,
-   "gaps": [
-    0,
-    0,
-    1,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 448,
-   "address_terms": 1832,
-   "lat": 3
-  },
-  "vector_seed": 1091244964,
-  "t_sim_s": 2.6,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 116,
-  "xc7": {
-   "lut": 6175,
-   "ff": 437,
-   "dsp": 24,
-   "carry4": 152,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 25.9,
-  "sky130": {
-   "logic_um2": 174188.3,
-   "logic_kGE": 46.406,
-   "logic_ff": 629,
-   "delay_ps": 11659.88,
-   "fmax_est_mhz": 85.76417596064454,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 30.8,
-  "latency_ns": 1352.5,
-  "status": "EVALUATED",
-  "t_total_s": 59.6,
-  "surrogate_pred": [
-   1458.8712531114181,
-   46.98201892865138,
-   6544.133216040463
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.898,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.079,
-   0.012,
-   0.06
-  ],
-  "reward": 1.0
- },
- {
   "time": "2026-12-26T10:30:29",
   "origin": "engine",
   "prov": {
@@ -6148,358 +6165,6 @@
    0.078,
    0.013,
    0.043
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-30T11:10:07",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52707488921",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "457ff3c352550b35"
-  ],
-  "sig": "69a15ea674a5f96f",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    112,
-    254,
-    253,
-    18,
-    8,
-    110,
-    73,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     74,
-     81,
-     32,
-     84,
-     125,
-     94
-    ],
-    [
-     8,
-     90,
-     29,
-     32,
-     99,
-     113,
-     120
-    ],
-    [
-     48,
-     124,
-     57,
-     80,
-     30,
-     19,
-     51
-    ],
-    [
-     64,
-     109,
-     49,
-     74,
-     4,
-     8,
-     40
-    ],
-    [
-     89,
-     111,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     27,
-     54,
-     80,
-     52,
-     58,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "mont",
-     16
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 117,
-   "gaps": [
-    0,
-    0,
-    1,
-    0,
-    0,
-    1
-   ],
-   "routing_dynamic_bits": 448,
-   "address_terms": 1832,
-   "lat": 3
-  },
-  "vector_seed": 1883204638,
-  "t_sim_s": 2.2,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 117,
-  "xc7": {
-   "lut": 6172,
-   "ff": 437,
-   "dsp": 24,
-   "carry4": 152,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 25.2,
-  "sky130": {
-   "logic_um2": 174227.1,
-   "logic_kGE": 46.416,
-   "logic_ff": 629,
-   "delay_ps": 11659.88,
-   "fmax_est_mhz": 85.76417596064454,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 24.5,
-  "latency_ns": 1364.2,
-  "status": "EVALUATED",
-  "t_total_s": 52.0,
-  "surrogate_pred": [
-   1455.1517104370362,
-   47.01297092230312,
-   6511.194549307669
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.922,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.067,
-   0.013,
-   0.055
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-30T12:10:26",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52707488921",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "69a15ea674a5f96f"
-  ],
-  "sig": "049c26ee8027a13f",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    112,
-    254,
-    253,
-    18,
-    8,
-    110,
-    73,
-    181
-   ],
-   "S": [
-    [
-     21,
-     86,
-     26,
-     16,
-     123,
-     33,
-     77
-    ],
-    [
-     54,
-     74,
-     81,
-     32,
-     84,
-     125,
-     94
-    ],
-    [
-     8,
-     90,
-     29,
-     32,
-     99,
-     113,
-     120
-    ],
-    [
-     48,
-     124,
-     57,
-     80,
-     30,
-     19,
-     51
-    ],
-    [
-     64,
-     109,
-     49,
-     74,
-     4,
-     8,
-     40
-    ],
-    [
-     89,
-     111,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     27,
-     54,
-     80,
-     52,
-     58,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "mont",
-     16
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 117,
-   "gaps": [
-    0,
-    0,
-    1,
-    0,
-    0,
-    1
-   ],
-   "routing_dynamic_bits": 448,
-   "address_terms": 1832,
-   "lat": 3
-  },
-  "vector_seed": 976537564,
-  "t_sim_s": 2.1,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 117,
-  "xc7": {
-   "lut": 6182,
-   "ff": 437,
-   "dsp": 24,
-   "carry4": 152,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 19.9,
-  "sky130": {
-   "logic_um2": 173898.0,
-   "logic_kGE": 46.328,
-   "logic_ff": 629,
-   "delay_ps": 11659.9,
-   "fmax_est_mhz": 85.7640288510193,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 17.6,
-  "latency_ns": 1364.2,
-  "status": "EVALUATED",
-  "t_total_s": 39.8,
-  "surrogate_pred": [
-   1452.5377432854002,
-   47.00305008027897,
-   6503.484816218009
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.927,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.065,
-   0.015,
-   0.052
   ],
   "reward": 1.0
  },
@@ -7606,182 +7271,6 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-29T11:51:48",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52481193152",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "fe869e1adf8748ae"
-  ],
-  "sig": "d0410d3f7d440c7d",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    112,
-    127,
-    253,
-    18,
-    8,
-    110,
-    200,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     74,
-     81,
-     32,
-     84,
-     125,
-     94
-    ],
-    [
-     21,
-     90,
-     59,
-     109,
-     31,
-     56,
-     37
-    ],
-    [
-     48,
-     57,
-     124,
-     80,
-     30,
-     19,
-     51
-    ],
-    [
-     104,
-     109,
-     52,
-     74,
-     1,
-     8,
-     40
-    ],
-    [
-     89,
-     111,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     21,
-     30,
-     80,
-     28,
-     58,
-     96,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "mont",
-     16
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    0,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 114,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 448,
-   "address_terms": 1920,
-   "lat": 2
-  },
-  "vector_seed": 1739275513,
-  "t_sim_s": 3.9,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 114,
-  "xc7": {
-   "lut": 6215,
-   "ff": 237,
-   "dsp": 24,
-   "carry4": 152,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 25.0,
-  "sky130": {
-   "logic_um2": 173505.1,
-   "logic_kGE": 46.224,
-   "logic_ff": 429,
-   "delay_ps": 12208.71,
-   "fmax_est_mhz": 81.90873564856567,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 24.0,
-  "latency_ns": 1391.8,
-  "status": "EVALUATED",
-  "t_total_s": 53.2,
-  "surrogate_pred": [
-   1684.41453305414,
-   49.8531223265283,
-   7123.5498522508415
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.867,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.21,
-   0.079,
-   0.146
-  ],
-  "reward": 1.0
- },
- {
   "time": "2026-12-29T12:14:39",
   "origin": "engine",
   "prov": {
@@ -8868,553 +8357,10 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-28T11:59:32",
+  "time": "2026-12-31T08:54:19",
   "origin": "engine",
   "prov": {
-   "run": "gh-52254838024",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "5ce99f0d5dacc31b"
-  ],
-  "sig": "d49d55c02bc94699",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    112,
-    254,
-    253,
-    18,
-    8,
-    110,
-    73,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     74,
-     81,
-     32,
-     84,
-     125,
-     94
-    ],
-    [
-     16,
-     90,
-     29,
-     32,
-     99,
-     105,
-     17
-    ],
-    [
-     96,
-     124,
-     105,
-     80,
-     78,
-     67,
-     99
-    ],
-    [
-     64,
-     109,
-     49,
-     74,
-     4,
-     8,
-     40
-    ],
-    [
-     89,
-     111,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     83,
-     54,
-     24,
-     52,
-     114,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "mont",
-     16
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 115,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 448,
-   "address_terms": 1888,
-   "lat": 3
-  },
-  "vector_seed": 938168963,
-  "t_sim_s": 2.7,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 115,
-  "xc7": {
-   "lut": 6143,
-   "ff": 437,
-   "dsp": 24,
-   "carry4": 152,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 24.6,
-  "sky130": {
-   "logic_um2": 173845.5,
-   "logic_kGE": 46.314,
-   "logic_ff": 629,
-   "delay_ps": 12413.9,
-   "fmax_est_mhz": 80.55486188868929,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 21.3,
-  "latency_ns": 1427.6,
-  "status": "EVALUATED",
-  "t_total_s": 49.0,
-  "surrogate_pred": [
-   1431.05000374435,
-   46.978313152797206,
-   6572.533976250929
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.858,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.002,
-   0.014,
-   0.07
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-30T12:51:09",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52707488921",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "36625af44eb9ee17"
-  ],
-  "sig": "907acce063f7d9f6",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    112,
-    127,
-    253,
-    18,
-    8,
-    110,
-    200,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     74,
-     81,
-     32,
-     84,
-     125,
-     94
-    ],
-    [
-     22,
-     89,
-     59,
-     56,
-     39,
-     38,
-     110
-    ],
-    [
-     96,
-     124,
-     105,
-     80,
-     78,
-     67,
-     99
-    ],
-    [
-     8,
-     109,
-     49,
-     74,
-     4,
-     104,
-     40
-    ],
-    [
-     89,
-     87,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     21,
-     54,
-     80,
-     52,
-     58,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "mont",
-     16
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 118,
-   "gaps": [
-    0,
-    1,
-    1,
-    0,
-    0,
-    1
-   ],
-   "routing_dynamic_bits": 432,
-   "address_terms": 2080,
-   "lat": 3
-  },
-  "vector_seed": 2062644164,
-  "t_sim_s": 2.0,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 118,
-  "xc7": {
-   "lut": 6023,
-   "ff": 437,
-   "dsp": 24,
-   "carry4": 152,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 18.2,
-  "sky130": {
-   "logic_um2": 173948.1,
-   "logic_kGE": 46.342,
-   "logic_ff": 629,
-   "delay_ps": 12290.36,
-   "fmax_est_mhz": 81.36458167213979,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 24.5,
-  "latency_ns": 1450.3,
-  "status": "EVALUATED",
-  "t_total_s": 44.9,
-  "surrogate_pred": [
-   1471.1133976333938,
-   47.09149284340664,
-   6569.306767863768
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.876,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.014,
-   0.016,
-   0.091
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-28T11:07:35",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52254838024",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "routing",
-  "parents": [
-   "096205ed9e8d2937"
-  ],
-  "sig": "081d6c082df4d382",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    112,
-    127,
-    253,
-    18,
-    8,
-    110,
-    200,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     74,
-     81,
-     32,
-     84,
-     125,
-     94
-    ],
-    [
-     104,
-     25,
-     126,
-     76,
-     29,
-     24,
-     88
-    ],
-    [
-     96,
-     124,
-     105,
-     80,
-     78,
-     67,
-     99
-    ],
-    [
-     8,
-     109,
-     49,
-     74,
-     4,
-     104,
-     40
-    ],
-    [
-     89,
-     87,
-     80,
-     22,
-     74,
-     40,
-     56
-    ],
-    [
-     33,
-     54,
-     80,
-     52,
-     58,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 118,
-   "gaps": [
-    0,
-    2,
-    0,
-    0,
-    0,
-    1
-   ],
-   "routing_dynamic_bits": 384,
-   "address_terms": 1792,
-   "lat": 3
-  },
-  "vector_seed": 1610101661,
-  "t_sim_s": 2.9,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 118,
-  "xc7": {
-   "lut": 6844,
-   "ff": 487,
-   "dsp": 24,
-   "carry4": 296,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 24.6,
-  "sky130": {
-   "logic_um2": 164052.3,
-   "logic_kGE": 43.705,
-   "logic_ff": 625,
-   "delay_ps": 12303.72,
-   "fmax_est_mhz": 81.27623190384698,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 25.4,
-  "latency_ns": 1451.8,
-  "status": "EVALUATED",
-  "t_total_s": 53.5,
-  "surrogate_pred": [
-   1559.2196878532739,
-   42.948751599191546,
-   6728.9112638236475
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 3.268,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.074,
-   -0.017,
-   -0.017
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-27T07:24:19",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52074254066",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
@@ -9423,10 +8369,10 @@
   },
   "operator": "crossover",
   "parents": [
-   "4c9261ce96b5117e",
-   "6f89eab21793498f"
+   "51a57d92154625c6",
+   "6b6dd3083d6ecd64"
   ],
-  "sig": "096205ed9e8d2937",
+  "sig": "4b64dddb4bf95bfd",
   "genome": {
    "P": 8,
    "W": 4,
@@ -9442,67 +8388,67 @@
    ],
    "S": [
     [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     74,
-     81,
-     32,
-     84,
-     125,
-     94
-    ],
-    [
-     22,
-     89,
-     59,
-     56,
+     29,
+     65,
      39,
-     110,
-     38
-    ],
-    [
-     96,
-     124,
-     105,
-     80,
-     78,
-     67,
-     99
-    ],
-    [
-     8,
-     109,
-     49,
-     74,
+     61,
      4,
-     104,
-     40
+     83,
+     85
     ],
     [
-     89,
-     87,
-     80,
-     22,
+     98,
+     28,
+     115,
+     8,
+     94,
+     93,
+     24
+    ],
+    [
+     37,
+     60,
+     19,
+     77,
+     57,
+     120,
+     61
+    ],
+    [
+     24,
+     6,
      74,
-     40,
-     56
+     16,
+     116,
+     112,
+     65
     ],
     [
-     33,
-     54,
-     80,
-     52,
-     58,
-     72,
-     16
+     104,
+     125,
+     23,
+     123,
+     26,
+     32,
+     126
+    ],
+    [
+     56,
+     73,
+     112,
+     77,
+     99,
+     104,
+     8
+    ],
+    [
+     13,
+     121,
+     112,
+     7,
+     102,
+     37,
+     69
     ]
    ],
    "red": [
@@ -9541,159 +8487,159 @@
    "zrom": "case"
   },
   "static": {
-   "pred_cycles": 118,
+   "pred_cycles": 121,
    "gaps": [
-    0,
-    1,
     1,
     0,
+    2,
     0,
+    2,
     1
    ],
-   "routing_dynamic_bits": 416,
-   "address_terms": 1976,
+   "routing_dynamic_bits": 192,
+   "address_terms": 1464,
    "lat": 3
   },
-  "vector_seed": 650052145,
+  "vector_seed": 111567988,
   "t_sim_s": 2.9,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 118,
+  "cycles_sim": 121,
   "xc7": {
-   "lut": 6640,
-   "ff": 505,
+   "lut": 4454,
+   "ff": 518,
    "dsp": 24,
    "carry4": 296,
    "lutram_cells": 0,
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 22.2,
+  "t_xc7_s": 21.8,
   "sky130": {
-   "logic_um2": 165167.1,
-   "logic_kGE": 44.002,
-   "logic_ff": 625,
-   "delay_ps": 12455.15,
-   "fmax_est_mhz": 80.28807360810589,
+   "logic_um2": 160111.0,
+   "logic_kGE": 42.655,
+   "logic_ff": 629,
+   "delay_ps": 11920.54,
+   "fmax_est_mhz": 83.88881711734535,
    "storage_ff_um2": 126926.7,
    "storage_ff_kGE": 33.815,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 24.0,
-  "latency_ns": 1469.7,
+  "t_sky130_s": 28.0,
+  "latency_ns": 1442.4,
   "status": "EVALUATED",
-  "t_total_s": 49.7,
+  "t_total_s": 53.0,
   "surrogate_pred": [
-   1586.6782525198003,
-   43.20724381965691,
-   7332.512302056051
+   1582.3195800238439,
+   42.59719728159267,
+   4784.797991997515
   ],
   "market": {
    "beats": [],
    "beats_same_function": [],
    "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
    "dominated_by": [],
-   "cycle_atp_vs_leader": 3.17,
+   "cycle_atp_vs_leader": 2.181,
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
-   0.08,
-   -0.018,
-   0.104
+   0.097,
+   -0.001,
+   0.074
   ],
   "reward": 1.0
  },
  {
-  "time": "2026-12-30T10:05:13",
+  "time": "2026-12-31T11:06:28",
   "origin": "engine",
   "prov": {
-   "run": "gh-52707488921",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
    "sky130_lib_sha256": "ec0e1067a35c8bf2"
   },
-  "operator": "lanes",
+  "operator": "hazard",
   "parents": [
-   "0dee8916a811ad7b"
+   "4b64dddb4bf95bfd"
   ],
-  "sig": "578732684d83ba0b",
+  "sig": "962a1734a49f898d",
   "genome": {
    "P": 8,
-   "W": 2,
+   "W": 4,
    "T": [
-    89,
-    124,
-    235,
-    83,
-    1,
-    75,
-    187,
-    4
+    112,
+    127,
+    253,
+    18,
+    8,
+    110,
+    200,
+    181
    ],
    "S": [
     [
-     16,
-     24,
+     29,
+     65,
      39,
-     70,
-     109,
-     54,
-     57
+     61,
+     4,
+     83,
+     85
     ],
     [
-     72,
-     48,
-     24,
-     126,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     41,
-     99,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     24,
-     30,
+     98,
+     28,
      115,
-     15,
-     91,
-     37,
-     73
+     8,
+     94,
+     93,
+     24
     ],
     [
-     63,
-     111,
-     14,
-     5,
-     81,
-     54,
-     22
+     37,
+     60,
+     19,
+     77,
+     57,
+     120,
+     61
+    ],
+    [
+     24,
+     2,
+     78,
+     21,
+     113,
+     112,
+     69
+    ],
+    [
+     104,
+     125,
+     23,
+     123,
+     26,
+     32,
+     126
+    ],
+    [
+     56,
+     73,
+     112,
+     77,
+     99,
+     104,
+     8
+    ],
+    [
+     13,
+     121,
+     112,
+     7,
+     102,
+     37,
+     69
     ]
    ],
    "red": [
@@ -9732,64 +8678,240 @@
    "zrom": "case"
   },
   "static": {
-   "pred_cycles": 128,
+   "pred_cycles": 119,
    "gaps": [
+    1,
+    0,
+    0,
+    0,
     2,
-    2,
-    2,
-    2,
-    2,
-    3
+    1
    ],
-   "routing_dynamic_bits": 256,
-   "address_terms": 1544,
+   "routing_dynamic_bits": 192,
+   "address_terms": 1464,
    "lat": 3
   },
-  "vector_seed": 59598393,
-  "t_sim_s": 4.3,
+  "vector_seed": 1761225929,
+  "t_sim_s": 2.9,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 128,
+  "cycles_sim": 119,
   "xc7": {
-   "lut": 5384,
-   "ff": 545,
+   "lut": 4413,
+   "ff": 536,
    "dsp": 24,
    "carry4": 296,
    "lutram_cells": 0,
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 26.4,
+  "t_xc7_s": 22.6,
   "sky130": {
-   "logic_um2": 169103.4,
-   "logic_kGE": 45.051,
+   "logic_um2": 159859.5,
+   "logic_kGE": 42.588,
    "logic_ff": 629,
-   "delay_ps": 11667.68,
-   "fmax_est_mhz": 85.70684146291293,
-   "storage_ff_um2": 127272.0,
-   "storage_ff_kGE": 33.907,
+   "delay_ps": 12181.53,
+   "fmax_est_mhz": 82.09149425400585,
+   "storage_ff_um2": 126926.7,
+   "storage_ff_kGE": 33.815,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 32.3,
-  "latency_ns": 1493.5,
+  "t_sky130_s": 27.8,
+  "latency_ns": 1449.6,
   "status": "EVALUATED",
-  "t_total_s": 63.3,
+  "t_total_s": 53.6,
   "surrogate_pred": [
-   1616.9989858075294,
-   44.064163673074034,
-   6955.192220179735
+   1545.9978860965846,
+   42.549517907386615,
+   4766.338762463902
   ],
   "market": {
    "beats": [],
    "beats_same_function": [],
    "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
    "dominated_by": [],
-   "cycle_atp_vs_leader": 2.788,
+   "cycle_atp_vs_leader": 2.125,
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
-   0.083,
-   -0.022,
-   0.292
+   0.066,
+   -0.001,
+   0.08
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T10:15:30",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "hazard",
+  "parents": [
+   "51a57d92154625c6"
+  ],
+  "sig": "b53e28d461aca756",
+  "genome": {
+   "P": 8,
+   "W": 4,
+   "T": [
+    112,
+    127,
+    253,
+    18,
+    8,
+    110,
+    200,
+    181
+   ],
+   "S": [
+    [
+     29,
+     65,
+     39,
+     61,
+     4,
+     83,
+     85
+    ],
+    [
+     98,
+     28,
+     115,
+     8,
+     94,
+     93,
+     24
+    ],
+    [
+     37,
+     60,
+     19,
+     77,
+     57,
+     120,
+     61
+    ],
+    [
+     24,
+     6,
+     74,
+     19,
+     119,
+     112,
+     67
+    ],
+    [
+     104,
+     125,
+     23,
+     123,
+     26,
+     32,
+     126
+    ],
+    [
+     56,
+     73,
+     112,
+     77,
+     99,
+     104,
+     8
+    ],
+    [
+     13,
+     121,
+     112,
+     7,
+     102,
+     37,
+     69
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 119,
+   "gaps": [
+    1,
+    0,
+    0,
+    0,
+    2,
+    1
+   ],
+   "routing_dynamic_bits": 192,
+   "address_terms": 1464,
+   "lat": 3
+  },
+  "vector_seed": 2120553418,
+  "t_sim_s": 2.7,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 119,
+  "xc7": {
+   "lut": 3885,
+   "ff": 428,
+   "dsp": 24,
+   "carry4": 152,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 19.8,
+  "sky130": {
+   "logic_um2": 173886.7,
+   "logic_kGE": 46.325,
+   "logic_ff": 629,
+   "delay_ps": 12332.47,
+   "fmax_est_mhz": 81.08675715408187,
+   "storage_ff_um2": 126926.7,
+   "storage_ff_kGE": 33.815,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 31.2,
+  "latency_ns": 1467.6,
+  "status": "EVALUATED",
+  "t_total_s": 53.9,
+  "surrogate_pred": [
+   1464.9632485400448,
+   46.31492004863475,
+   4222.872321123432
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.871,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.002,
+   -0.0,
+   0.087
   ],
   "reward": 1.0
  },
@@ -10146,197 +9268,6 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-28T09:53:40",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52254838024",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "routing",
-  "parents": [
-   "0beaaf83ab85c26c"
-  ],
-  "sig": "b5ac172b93b1be09",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    98,
-    109,
-    239,
-    18,
-    8,
-    124,
-    200,
-    181
-   ],
-   "S": [
-    [
-     26,
-     70,
-     47,
-     114,
-     68,
-     99,
-     32
-    ],
-    [
-     98,
-     127,
-     73,
-     82,
-     125,
-     62,
-     122
-    ],
-    [
-     72,
-     23,
-     114,
-     43,
-     84,
-     19,
-     16
-    ],
-    [
-     32,
-     69,
-     75,
-     105,
-     127,
-     120,
-     65
-    ],
-    [
-     116,
-     79,
-     61,
-     75,
-     94,
-     80,
-     72
-    ],
-    [
-     117,
-     110,
-     24,
-     43,
-     82,
-     120,
-     45
-    ],
-    [
-     40,
-     34,
-     73,
-     68,
-     55,
-     112,
-     65
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 122,
-   "gaps": [
-    1,
-    3,
-    3,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 256,
-   "address_terms": 1600,
-   "lat": 3
-  },
-  "vector_seed": 2096450262,
-  "t_sim_s": 3.3,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 122,
-  "xc7": {
-   "lut": 4542,
-   "ff": 518,
-   "dsp": 24,
-   "carry4": 296,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 17.6,
-  "sky130": {
-   "logic_um2": 162069.2,
-   "logic_kGE": 43.177,
-   "logic_ff": 629,
-   "delay_ps": 12570.23,
-   "fmax_est_mhz": 79.55303920453325,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 25.7,
-  "latency_ns": 1533.6,
-  "status": "EVALUATED",
-  "t_total_s": 47.2,
-  "surrogate_pred": [
-   1598.579742781485,
-   42.529690312168434,
-   5421.1101707923135
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.242,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.042,
-   -0.015,
-   0.194
-  ],
-  "reward": 1.0
- },
- {
   "time": "2026-12-30T10:15:05",
   "origin": "engine",
   "prov": {
@@ -10525,579 +9456,6 @@
    0.022,
    -0.002,
    0.162
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-25T10:42:47",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-51749493547",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "e433026a991b9a3e"
-  ],
-  "sig": "74f833894c20d49c",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    98,
-    109,
-    239,
-    18,
-    8,
-    124,
-    200,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     76,
-     81,
-     32,
-     82,
-     123,
-     94
-    ],
-    [
-     22,
-     89,
-     28,
-     56,
-     39,
-     110,
-     38
-    ],
-    [
-     96,
-     124,
-     105,
-     80,
-     78,
-     67,
-     99
-    ],
-    [
-     104,
-     109,
-     4,
-     74,
-     49,
-     8,
-     40
-    ],
-    [
-     89,
-     111,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     33,
-     54,
-     80,
-     52,
-     58,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 1,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 118,
-   "gaps": [
-    0,
-    1,
-    1,
-    0,
-    0,
-    1
-   ],
-   "routing_dynamic_bits": 448,
-   "address_terms": 2224,
-   "lat": 3
-  },
-  "vector_seed": 1542370833,
-  "t_sim_s": 4.9,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 118,
-  "xc7": {
-   "lut": 6486,
-   "ff": 728,
-   "dsp": 24,
-   "carry4": 296,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 21.1,
-  "sky130": {
-   "logic_um2": 160338.8,
-   "logic_kGE": 42.716,
-   "logic_ff": 878,
-   "delay_ps": 13111.32,
-   "fmax_est_mhz": 76.26997129198281,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 24.1,
-  "latency_ns": 1547.1,
-  "status": "EVALUATED",
-  "t_total_s": 50.7,
-  "surrogate_pred": [
-   1649.2963676130732,
-   44.091614401332194,
-   7923.169536212277
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 3.097,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.066,
-   0.032,
-   0.222
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-30T11:16:53",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52707488921",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "74f833894c20d49c"
-  ],
-  "sig": "15200b988955ca8b",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    98,
-    109,
-    239,
-    18,
-    8,
-    124,
-    200,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     54,
-     76,
-     81,
-     32,
-     82,
-     123,
-     94
-    ],
-    [
-     22,
-     89,
-     28,
-     56,
-     39,
-     110,
-     38
-    ],
-    [
-     96,
-     124,
-     105,
-     80,
-     78,
-     67,
-     99
-    ],
-    [
-     104,
-     101,
-     4,
-     74,
-     49,
-     8,
-     40
-    ],
-    [
-     89,
-     111,
-     80,
-     22,
-     19,
-     40,
-     56
-    ],
-    [
-     33,
-     54,
-     80,
-     52,
-     58,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 1,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 118,
-   "gaps": [
-    0,
-    1,
-    1,
-    0,
-    0,
-    1
-   ],
-   "routing_dynamic_bits": 448,
-   "address_terms": 2272,
-   "lat": 3
-  },
-  "vector_seed": 1356686351,
-  "t_sim_s": 2.7,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 118,
-  "xc7": {
-   "lut": 6358,
-   "ff": 728,
-   "dsp": 24,
-   "carry4": 296,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 17.4,
-  "sky130": {
-   "logic_um2": 160362.5,
-   "logic_kGE": 42.722,
-   "logic_ff": 878,
-   "delay_ps": 13137.43,
-   "fmax_est_mhz": 76.11838845192705,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 27.3,
-  "latency_ns": 1550.2,
-  "status": "EVALUATED",
-  "t_total_s": 47.7,
-  "surrogate_pred": [
-   1619.8504364234752,
-   43.860212870212514,
-   7629.6741794860145
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 3.036,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.045,
-   0.027,
-   0.2
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-29T11:27:24",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52481193152",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "style",
-  "parents": [
-   "f038dd45140333ca"
-  ],
-  "sig": "ff72c40824d1fc59",
-  "genome": {
-   "P": 8,
-   "W": 4,
-   "T": [
-    141,
-    224,
-    239,
-    18,
-    189,
-    124,
-    200,
-    181
-   ],
-   "S": [
-    [
-     37,
-     102,
-     42,
-     32,
-     123,
-     17,
-     77
-    ],
-    [
-     60,
-     105,
-     59,
-     80,
-     117,
-     54,
-     4
-    ],
-    [
-     22,
-     89,
-     59,
-     56,
-     39,
-     110,
-     38
-    ],
-    [
-     121,
-     5,
-     111,
-     81,
-     34,
-     97,
-     64
-    ],
-    [
-     112,
-     82,
-     4,
-     117,
-     41,
-     32,
-     48
-    ],
-    [
-     89,
-     126,
-     65,
-     7,
-     19,
-     40,
-     41
-    ],
-    [
-     33,
-     54,
-     80,
-     36,
-     58,
-     72,
-     16
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 1,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 116,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    1
-   ],
-   "routing_dynamic_bits": 384,
-   "address_terms": 1928,
-   "lat": 3
-  },
-  "vector_seed": 1853687151,
-  "t_sim_s": 3.2,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 116,
-  "xc7": {
-   "lut": 6357,
-   "ff": 728,
-   "dsp": 24,
-   "carry4": 296,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 17.6,
-  "sky130": {
-   "logic_um2": 160261.2,
-   "logic_kGE": 42.695,
-   "logic_ff": 860,
-   "delay_ps": 13465.18,
-   "fmax_est_mhz": 74.26562437338379,
-   "storage_ff_um2": 126926.7,
-   "storage_ff_kGE": 33.815,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 20.2,
-  "latency_ns": 1562.0,
-  "status": "EVALUATED",
-  "t_total_s": 41.5,
-  "surrogate_pred": [
-   1584.4352093296384,
-   43.511374621107336,
-   6658.1305015348435
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.984,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.014,
-   0.019,
-   0.047
   ],
   "reward": 1.0
  },
@@ -13428,22 +11786,21 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-24T10:53:25",
+  "time": "2026-12-31T12:49:07",
   "origin": "engine",
   "prov": {
-   "run": "gh-51536192170",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
    "sky130_lib_sha256": "ec0e1067a35c8bf2"
   },
-  "operator": "crossover",
+  "operator": "schedule",
   "parents": [
-   "525c4c2953190ae6",
-   "1cc8e6b831d1d925"
+   "0f601f6cfbd42629"
   ],
-  "sig": "0f601f6cfbd42629",
+  "sig": "105e7a8c7efd23e5",
   "genome": {
    "P": 4,
    "W": 2,
@@ -13495,13 +11852,13 @@
      125
     ],
     [
-     69,
+     81,
      125,
-     77,
-     91,
+     89,
+     79,
      11,
      31,
-     111
+     123
     ],
     [
      24,
@@ -13557,38 +11914,38 @@
    "address_terms": 932,
    "lat": 3
   },
-  "vector_seed": 1859559841,
-  "t_sim_s": 2.1,
+  "vector_seed": 1916374643,
+  "t_sim_s": 1.4,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
   "cycles_sim": 227,
   "xc7": {
-   "lut": 1808,
-   "ff": 262,
+   "lut": 1807,
+   "ff": 275,
    "dsp": 12,
    "carry4": 101,
    "lutram_cells": 0,
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 12.7,
+  "t_xc7_s": 10.4,
   "sky130": {
-   "logic_um2": 91038.6,
-   "logic_kGE": 24.254,
+   "logic_um2": 90438.0,
+   "logic_kGE": 24.094,
    "logic_ff": 344,
-   "delay_ps": 7340.08,
-   "fmax_est_mhz": 136.23829713027652,
+   "delay_ps": 7336.61,
+   "fmax_est_mhz": 136.3027338239323,
    "storage_ff_um2": 124023.9,
    "storage_ff_kGE": 33.041,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 15.2,
-  "latency_ns": 1666.2,
+  "t_sky130_s": 12.1,
+  "latency_ns": 1665.4,
   "status": "EVALUATED",
-  "t_total_s": 30.3,
+  "t_total_s": 24.0,
   "surrogate_pred": [
-   1825.8101160074996,
-   23.234116963016273,
-   2032.0373651003986
+   1849.9128191167094,
+   23.569961193183154,
+   2057.9092887598813
   ],
   "market": {
    "beats": [
@@ -13597,13 +11954,13 @@
    "beats_same_function": [],
    "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
    "dominated_by": [],
-   "cycle_atp_vs_leader": 1.661,
+   "cycle_atp_vs_leader": 1.66,
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
-   0.096,
-   -0.042,
-   0.124
+   0.111,
+   -0.022,
+   0.139
   ],
   "reward": 1.0
  },
@@ -15928,6 +14285,184 @@
   "reward": 1.0
  },
  {
+  "time": "2026-12-31T10:51:28",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "hazard",
+  "parents": [
+   "36ef5738b168276c"
+  ],
+  "sig": "d17853c2563138f2",
+  "genome": {
+   "P": 4,
+   "W": 2,
+   "T": [
+    89,
+    151,
+    235,
+    10,
+    1,
+    75,
+    187,
+    87
+   ],
+   "S": [
+    [
+     22,
+     31,
+     35,
+     71,
+     104,
+     54,
+     56
+    ],
+    [
+     33,
+     26,
+     115,
+     126,
+     92,
+     17,
+     85
+    ],
+    [
+     27,
+     102,
+     89,
+     106,
+     120,
+     72,
+     31
+    ],
+    [
+     50,
+     23,
+     25,
+     59,
+     40,
+     74,
+     126
+    ],
+    [
+     68,
+     63,
+     77,
+     110,
+     74,
+     92,
+     90
+    ],
+    [
+     88,
+     29,
+     49,
+     76,
+     26,
+     38,
+     74
+    ],
+    [
+     60,
+     109,
+     15,
+     4,
+     82,
+     54,
+     20
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 227,
+   "gaps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 104,
+   "address_terms": 1076,
+   "lat": 3
+  },
+  "vector_seed": 1036375492,
+  "t_sim_s": 1.5,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 227,
+  "xc7": {
+   "lut": 1986,
+   "ff": 245,
+   "dsp": 12,
+   "carry4": 81,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 11.1,
+  "sky130": {
+   "logic_um2": 81147.8,
+   "logic_kGE": 21.619,
+   "logic_ff": 344,
+   "delay_ps": 7681.92,
+   "fmax_est_mhz": 130.17578938598683,
+   "storage_ff_um2": 124023.9,
+   "storage_ff_kGE": 33.041,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 10.4,
+  "latency_ns": 1743.8,
+  "status": "EVALUATED",
+  "t_total_s": 23.1,
+  "surrogate_pred": [
+   1874.4572238673265,
+   22.263799408106898,
+   2211.936023304667
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.824,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.075,
+   0.03,
+   0.114
+  ],
+  "reward": 1.0
+ },
+ {
   "time": "2026-12-28T11:36:25",
   "origin": "engine",
   "prov": {
@@ -17174,33 +15709,34 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-26T12:11:07",
+  "time": "2026-12-31T08:42:36",
   "origin": "engine",
   "prov": {
-   "run": "gh-51914729616",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
    "sky130_lib_sha256": "ec0e1067a35c8bf2"
   },
-  "operator": "sparsify",
+  "operator": "crossover",
   "parents": [
-   "525c4c2953190ae6"
+   "87af403bddf0f2a4",
+   "c2cc7d0515f68e0d"
   ],
-  "sig": "95aa0d8abc8ac805",
+  "sig": "4b6628c1a8a14716",
   "genome": {
    "P": 4,
    "W": 2,
    "T": [
     89,
-    124,
+    151,
     235,
-    55,
-    138,
-    187,
-    5,
-    188
+    80,
+    1,
+    75,
+    243,
+    31
    ],
    "S": [
     [
@@ -17213,30 +15749,30 @@
      57
     ],
     [
-     75,
-     84,
-     27,
-     126,
-     117,
-     17,
-     50
-    ],
-    [
-     41,
-     85,
-     104,
-     27,
-     123,
-     10,
-     110
-    ],
-    [
+     96,
      24,
-     22,
-     50,
-     59,
+     48,
+     126,
+     95,
+     19,
+     22
+    ],
+    [
+     26,
+     102,
+     90,
      41,
-     99,
+     121,
+     9,
+     93
+    ],
+    [
+     48,
+     26,
+     22,
+     55,
+     37,
+     71,
      125
     ],
     [
@@ -17250,18 +15786,18 @@
     ],
     [
      24,
-     30,
-     107,
-     23,
-     91,
+     28,
+     113,
+     14,
+     89,
      37,
-     81
+     74
     ],
     [
-     63,
+     60,
      108,
-     13,
-     6,
+     14,
+     5,
      82,
      54,
      21
@@ -17285,7 +15821,7 @@
    "gap": "min",
    "carry": 0,
    "xbar": "andor",
-   "zrom": "table"
+   "zrom": "case"
   },
   "static": {
    "pred_cycles": 227,
@@ -17297,16 +15833,16 @@
     0,
     0
    ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 924,
+   "routing_dynamic_bits": 104,
+   "address_terms": 1012,
    "lat": 3
   },
-  "vector_seed": 707354253,
-  "t_sim_s": 1.8,
+  "vector_seed": 1619553683,
+  "t_sim_s": 1.5,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
   "cycles_sim": 227,
   "xc7": {
-   "lut": 1739,
+   "lut": 1696,
    "ff": 236,
    "dsp": 12,
    "carry4": 81,
@@ -17314,25 +15850,25 @@
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 13.5,
+  "t_xc7_s": 9.9,
   "sky130": {
-   "logic_um2": 82848.2,
-   "logic_kGE": 22.072,
+   "logic_um2": 81648.3,
+   "logic_kGE": 21.752,
    "logic_ff": 344,
-   "delay_ps": 7781.35,
-   "fmax_est_mhz": 128.51240465985978,
+   "delay_ps": 7781.44,
+   "fmax_est_mhz": 128.51091828761773,
    "storage_ff_um2": 124023.9,
    "storage_ff_kGE": 33.041,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 11.6,
+  "t_sky130_s": 9.6,
   "latency_ns": 1766.4,
   "status": "EVALUATED",
-  "t_total_s": 27.1,
+  "t_total_s": 21.2,
   "surrogate_pred": [
-   1986.621477086429,
-   21.183921728706377,
-   2108.768158489439
+   1872.1741144801383,
+   22.25353205327487,
+   2192.5974382378085
   ],
   "market": {
    "beats": [
@@ -17341,13 +15877,13 @@
    "beats_same_function": [],
    "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
    "dominated_by": [],
-   "cycle_atp_vs_leader": 1.597,
+   "cycle_atp_vs_leader": 1.558,
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
-   0.125,
-   -0.04,
-   0.213
+   0.06,
+   0.023,
+   0.293
   ],
   "reward": 1.0
  },
@@ -17526,184 +16062,6 @@
    0.056,
    0.04,
    0.196
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-24T10:26:22",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-51536192170",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "hazard",
-  "parents": [
-   "9bb92a1f2599e0b3"
-  ],
-  "sig": "c649e6e7bb5e7e77",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    55,
-    138,
-    187,
-    238,
-    188
-   ],
-   "S": [
-    [
-     20,
-     28,
-     32,
-     69,
-     105,
-     54,
-     57
-    ],
-    [
-     75,
-     84,
-     27,
-     126,
-     117,
-     17,
-     50
-    ],
-    [
-     25,
-     101,
-     88,
-     43,
-     123,
-     10,
-     94
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     41,
-     99,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     24,
-     30,
-     107,
-     23,
-     91,
-     37,
-     81
-    ],
-    [
-     63,
-     108,
-     13,
-     6,
-     82,
-     54,
-     21
-    ]
-   ],
-   "red": [
-    [
-     "mont",
-     16
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "table"
-  },
-  "static": {
-   "pred_cycles": 227,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 932,
-   "lat": 3
-  },
-  "vector_seed": 913311473,
-  "t_sim_s": 1.6,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 227,
-  "xc7": {
-   "lut": 1762,
-   "ff": 236,
-   "dsp": 12,
-   "carry4": 81,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 12.6,
-  "sky130": {
-   "logic_um2": 82639.3,
-   "logic_kGE": 22.016,
-   "logic_ff": 344,
-   "delay_ps": 7861.89,
-   "fmax_est_mhz": 127.19587783599108,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 12.9,
-  "latency_ns": 1784.6,
-  "status": "EVALUATED",
-  "t_total_s": 27.5,
-  "surrogate_pred": [
-   1969.9493776430486,
-   21.25484680733189,
-   2069.360028528405
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 1.618,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.104,
-   -0.035,
-   0.174
   ],
   "reward": 1.0
  },
@@ -20200,97 +18558,97 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-27T09:52:52",
+  "time": "2026-12-31T11:23:43",
   "origin": "engine",
   "prov": {
-   "run": "gh-52074254066",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
    "sky130_lib_sha256": "ec0e1067a35c8bf2"
   },
-  "operator": "bankmap",
+  "operator": "sparsify",
   "parents": [
-   "0f4e0095ced7a08e"
+   "87af403bddf0f2a4"
   ],
-  "sig": "f22c99a66bd7ff93",
+  "sig": "d856ea23e1ffc7fc",
   "genome": {
    "P": 4,
    "W": 2,
    "T": [
     89,
-    124,
+    151,
     235,
-    83,
+    80,
     1,
-    28,
-    87,
-    187
+    75,
+    243,
+    31
    ],
    "S": [
     [
-     48,
-     56,
-     4,
-     97,
-     77,
+     20,
+     28,
+     32,
+     69,
+     105,
      54,
-     29
+     57
     ],
     [
-     72,
-     48,
+     96,
      24,
+     48,
      126,
-     119,
+     95,
      19,
      22
     ],
     [
-     26,
-     102,
      90,
+     102,
+     26,
      41,
      121,
      9,
      93
     ],
     [
-     24,
+     48,
+     26,
      22,
-     50,
-     59,
-     99,
-     41,
+     55,
+     37,
+     71,
      125
     ],
     [
      69,
      125,
      77,
-     11,
      91,
+     11,
      31,
      111
     ],
     [
      24,
-     30,
-     115,
-     15,
-     91,
+     28,
+     113,
+     14,
+     89,
      37,
-     81
+     74
     ],
     [
-     61,
+     60,
      108,
-     15,
-     7,
-     83,
+     14,
+     5,
+     82,
      54,
-     22
+     21
     ]
    ],
    "red": [
@@ -20338,42 +18696,42 @@
     0,
     0
    ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 980,
+   "routing_dynamic_bits": 104,
+   "address_terms": 1004,
    "lat": 3
   },
-  "vector_seed": 1321959974,
-  "t_sim_s": 2.5,
+  "vector_seed": 1451256021,
+  "t_sim_s": 1.6,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
   "cycles_sim": 227,
   "xc7": {
-   "lut": 2330,
-   "ff": 278,
+   "lut": 2050,
+   "ff": 272,
    "dsp": 12,
    "carry4": 153,
    "lutram_cells": 0,
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 12.5,
+  "t_xc7_s": 10.5,
   "sky130": {
-   "logic_um2": 76502.1,
-   "logic_kGE": 20.381,
+   "logic_um2": 76019.2,
+   "logic_kGE": 20.252,
    "logic_ff": 344,
-   "delay_ps": 9284.21,
-   "fmax_est_mhz": 107.70975667288872,
+   "delay_ps": 9190.94,
+   "fmax_est_mhz": 108.80279927841983,
    "storage_ff_um2": 124023.9,
    "storage_ff_kGE": 33.041,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 10.3,
-  "latency_ns": 2107.5,
+  "t_sky130_s": 10.2,
+  "latency_ns": 2086.3,
   "status": "EVALUATED",
-  "t_total_s": 25.9,
+  "t_total_s": 22.7,
   "surrogate_pred": [
-   2180.4602117375657,
-   20.97276582725498,
-   2305.27487314544
+   2182.482368257283,
+   20.984528690805632,
+   2455.62662996808
   ],
   "market": {
    "beats": [
@@ -20382,13 +18740,13 @@
    "beats_same_function": [],
    "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
    "dominated_by": [],
-   "cycle_atp_vs_leader": 2.14,
+   "cycle_atp_vs_leader": 1.883,
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
-   0.035,
-   0.029,
-   -0.011
+   0.046,
+   0.036,
+   0.198
   ],
   "reward": 1.0
  },
@@ -20586,1362 +18944,10 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-24T12:18:11",
+  "time": "2026-12-31T10:12:36",
   "origin": "engine",
   "prov": {
-   "run": "gh-51536192170",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "21cca5f7b35f6fc5"
-  ],
-  "sig": "8bcf5127ad8ae3b0",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    4,
-    1,
-    79,
-    247,
-    31
-   ],
-   "S": [
-    [
-     20,
-     8,
-     32,
-     69,
-     105,
-     54,
-     57
-    ],
-    [
-     72,
-     48,
-     40,
-     54,
-     119,
-     35,
-     38
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     41,
-     99,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     54,
-     48,
-     91,
-     39,
-     115,
-     13,
-     97
-    ],
-    [
-     123,
-     111,
-     42,
-     33,
-     21,
-     114,
-     50
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 229,
-   "gaps": [
-    0,
-    0,
-    1,
-    0,
-    1,
-    0
-   ],
-   "routing_dynamic_bits": 88,
-   "address_terms": 980,
-   "lat": 3
-  },
-  "vector_seed": 1634664788,
-  "t_sim_s": 2.6,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 229,
-  "xc7": {
-   "lut": 2340,
-   "ff": 263,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 12.0,
-  "sky130": {
-   "logic_um2": 76328.2,
-   "logic_kGE": 20.335,
-   "logic_ff": 344,
-   "delay_ps": 9256.79,
-   "fmax_est_mhz": 108.02880912281687,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 13.5,
-  "latency_ns": 2119.8,
-  "status": "EVALUATED",
-  "t_total_s": 28.8,
-  "surrogate_pred": [
-   2217.7078798847874,
-   21.068336194688715,
-   2372.006494438973
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.168,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.046,
-   0.036,
-   0.014
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-29T12:59:10",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52481193152",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "76c52af52b7e2b29"
-  ],
-  "sig": "70f3430b169a1b8c",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    83,
-    1,
-    75,
-    187,
-    87
-   ],
-   "S": [
-    [
-     48,
-     56,
-     4,
-     97,
-     77,
-     54,
-     29
-    ],
-    [
-     72,
-     48,
-     24,
-     126,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     82,
-     91,
-     73,
-     99,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     11,
-     91,
-     31,
-     111
-    ],
-    [
-     24,
-     30,
-     115,
-     15,
-     91,
-     37,
-     81
-    ],
-    [
-     61,
-     108,
-     15,
-     7,
-     83,
-     54,
-     22
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 228,
-   "gaps": [
-    0,
-    0,
-    1,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 1028,
-   "lat": 3
-  },
-  "vector_seed": 263215913,
-  "t_sim_s": 2.3,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 228,
-  "xc7": {
-   "lut": 2274,
-   "ff": 281,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 11.0,
-  "sky130": {
-   "logic_um2": 76412.0,
-   "logic_kGE": 20.357,
-   "logic_ff": 344,
-   "delay_ps": 9298.03,
-   "fmax_est_mhz": 107.54966374597629,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 9.4,
-  "latency_ns": 2120.0,
-  "status": "EVALUATED",
-  "t_total_s": 23.3,
-  "surrogate_pred": [
-   2195.7758069782076,
-   20.988807715970573,
-   2302.910829994043
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.098,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.036,
-   0.031,
-   0.013
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-29T12:27:07",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52481193152",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "sparsify",
-  "parents": [
-   "32dec3fa879cac18"
-  ],
-  "sig": "467c49eb0ee4ea3f",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    4,
-    1,
-    79,
-    243,
-    31
-   ],
-   "S": [
-    [
-     20,
-     8,
-     32,
-     69,
-     57,
-     54,
-     105
-    ],
-    [
-     72,
-     48,
-     24,
-     54,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     99,
-     41,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     116,
-     115,
-     89,
-     37,
-     49,
-     13,
-     33
-    ],
-    [
-     123,
-     111,
-     42,
-     33,
-     21,
-     114,
-     50
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 227,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 96,
-   "address_terms": 988,
-   "lat": 3
-  },
-  "vector_seed": 1591807512,
-  "t_sim_s": 1.8,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 227,
-  "xc7": {
-   "lut": 2543,
-   "ff": 278,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 9.7,
-  "sky130": {
-   "logic_um2": 75677.6,
-   "logic_kGE": 20.161,
-   "logic_ff": 344,
-   "delay_ps": 9365.83,
-   "fmax_est_mhz": 106.77110304158842,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 9.7,
-  "latency_ns": 2126.0,
-  "status": "EVALUATED",
-  "t_total_s": 21.7,
-  "surrogate_pred": [
-   2185.2848514259813,
-   21.00274266044474,
-   2400.7711846722495
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.336,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.028,
-   0.042,
-   -0.056
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-24T10:34:17",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-51536192170",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "e12b32a25fc5c330"
-  ],
-  "sig": "74c2ee66f0022dec",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    4,
-    1,
-    75,
-    187,
-    87
-   ],
-   "S": [
-    [
-     20,
-     8,
-     32,
-     69,
-     105,
-     54,
-     57
-    ],
-    [
-     72,
-     48,
-     24,
-     54,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     41,
-     99,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     54,
-     48,
-     91,
-     39,
-     115,
-     13,
-     97
-    ],
-    [
-     123,
-     111,
-     42,
-     33,
-     21,
-     114,
-     50
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 229,
-   "gaps": [
-    0,
-    0,
-    1,
-    0,
-    1,
-    0
-   ],
-   "routing_dynamic_bits": 88,
-   "address_terms": 1028,
-   "lat": 3
-  },
-  "vector_seed": 1878299532,
-  "t_sim_s": 2.6,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 229,
-  "xc7": {
-   "lut": 2380,
-   "ff": 281,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 11.3,
-  "sky130": {
-   "logic_um2": 76246.9,
-   "logic_kGE": 20.313,
-   "logic_ff": 344,
-   "delay_ps": 9284.21,
-   "fmax_est_mhz": 107.70975667288872,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 11.4,
-  "latency_ns": 2126.1,
-  "status": "EVALUATED",
-  "t_total_s": 25.8,
-  "surrogate_pred": [
-   2190.757015624273,
-   21.048492506686987,
-   2375.211219020037
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.205,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.03,
-   0.036,
-   -0.002
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-30T11:02:12",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52707488921",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "sparsify",
-  "parents": [
-   "467c49eb0ee4ea3f"
-  ],
-  "sig": "f2cc26e5a89f5830",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    4,
-    5,
-    79,
-    243,
-    31
-   ],
-   "S": [
-    [
-     20,
-     8,
-     32,
-     69,
-     57,
-     54,
-     105
-    ],
-    [
-     72,
-     48,
-     24,
-     54,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     99,
-     41,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     116,
-     115,
-     89,
-     37,
-     49,
-     13,
-     33
-    ],
-    [
-     123,
-     111,
-     42,
-     33,
-     21,
-     114,
-     50
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 227,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 96,
-   "address_terms": 964,
-   "lat": 3
-  },
-  "vector_seed": 2095380640,
-  "t_sim_s": 1.3,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 227,
-  "xc7": {
-   "lut": 2535,
-   "ff": 260,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 8.3,
-  "sky130": {
-   "logic_um2": 75867.8,
-   "logic_kGE": 20.212,
-   "logic_ff": 344,
-   "delay_ps": 9373.97,
-   "fmax_est_mhz": 106.67838706545894,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 7.8,
-  "latency_ns": 2127.9,
-  "status": "EVALUATED",
-  "t_total_s": 17.6,
-  "surrogate_pred": [
-   2182.7974945762035,
-   20.984457582328144,
-   2391.71824061508
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.328,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.026,
-   0.038,
-   -0.057
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-25T07:48:35",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-51749493547",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "crossover",
-  "parents": [
-   "b73de461dc705be0",
-   "06e0f2e8b72913f7"
-  ],
-  "sig": "8f76a803261a9c70",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    83,
-    1,
-    75,
-    187,
-    87
-   ],
-   "S": [
-    [
-     48,
-     56,
-     4,
-     97,
-     77,
-     54,
-     29
-    ],
-    [
-     72,
-     48,
-     24,
-     126,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     99,
-     41,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     11,
-     91,
-     31,
-     111
-    ],
-    [
-     24,
-     30,
-     115,
-     15,
-     91,
-     37,
-     81
-    ],
-    [
-     61,
-     108,
-     15,
-     7,
-     83,
-     54,
-     22
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 227,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 996,
-   "lat": 3
-  },
-  "vector_seed": 502370061,
-  "t_sim_s": 1.8,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 227,
-  "xc7": {
-   "lut": 2341,
-   "ff": 278,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 10.5,
-  "sky130": {
-   "logic_um2": 76303.2,
-   "logic_kGE": 20.328,
-   "logic_ff": 344,
-   "delay_ps": 9401.43,
-   "fmax_est_mhz": 106.36679739146065,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 12.4,
-  "latency_ns": 2134.1,
-  "status": "EVALUATED",
-  "t_total_s": 25.1,
-  "surrogate_pred": [
-   2176.7502026094744,
-   21.011258211552708,
-   2327.826688374798
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.15,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.02,
-   0.034,
-   -0.006
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-30T12:00:30",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52707488921",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "868506e1ed04b684"
-  ],
-  "sig": "0f36519ab22f4098",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    83,
-    1,
-    75,
-    187,
-    87
-   ],
-   "S": [
-    [
-     48,
-     56,
-     4,
-     97,
-     77,
-     54,
-     29
-    ],
-    [
-     72,
-     48,
-     24,
-     126,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     99,
-     41,
-     125
-    ],
-    [
-     97,
-     125,
-     105,
-     11,
-     91,
-     59,
-     111
-    ],
-    [
-     24,
-     30,
-     115,
-     15,
-     91,
-     37,
-     81
-    ],
-    [
-     61,
-     108,
-     43,
-     35,
-     83,
-     54,
-     50
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 230,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    2,
-    1
-   ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 996,
-   "lat": 3
-  },
-  "vector_seed": 728788953,
-  "t_sim_s": 2.0,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 230,
-  "xc7": {
-   "lut": 2333,
-   "ff": 278,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 13.2,
-  "sky130": {
-   "logic_um2": 76294.4,
-   "logic_kGE": 20.326,
-   "logic_ff": 344,
-   "delay_ps": 9281.73,
-   "fmax_est_mhz": 107.73853581175062,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 7.8,
-  "latency_ns": 2134.8,
-  "status": "EVALUATED",
-  "t_total_s": 23.2,
-  "surrogate_pred": [
-   2218.842368262059,
-   20.968699598721013,
-   2289.2252463141676
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.171,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.039,
-   0.032,
-   -0.019
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-26T07:57:03",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-51914729616",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
@@ -21950,85 +18956,85 @@
   },
   "operator": "hazard",
   "parents": [
-   "8ddb04564f4a7a2b"
+   "d301c53f7b87f8a4"
   ],
-  "sig": "6a2f2dbfbde90b21",
+  "sig": "a43a578a8c1a4802",
   "genome": {
    "P": 4,
    "W": 2,
    "T": [
     89,
-    124,
+    151,
     235,
-    4,
+    10,
     1,
-    75,
+    74,
     187,
-    43
+    188
    ],
    "S": [
     [
-     20,
-     28,
-     32,
-     69,
-     105,
-     54,
-     57
-    ],
-    [
-     72,
-     48,
-     24,
-     126,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     35,
-     41,
-     99,
-     125
-    ],
-    [
-     70,
-     126,
-     78,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     24,
-     30,
-     115,
-     15,
-     91,
-     37,
-     73
-    ],
-    [
-     60,
-     108,
-     15,
-     6,
+     13,
      82,
-     54,
-     22
+     62,
+     91,
+     96,
+     113,
+     53
+    ],
+    [
+     16,
+     77,
+     73,
+     45,
+     126,
+     90,
+     104
+    ],
+    [
+     90,
+     75,
+     91,
+     119,
+     20,
+     58,
+     28
+    ],
+    [
+     108,
+     105,
+     30,
+     77,
+     115,
+     96,
+     24
+    ],
+    [
+     112,
+     85,
+     25,
+     98,
+     42,
+     82,
+     92
+    ],
+    [
+     41,
+     103,
+     51,
+     117,
+     105,
+     44,
+     121
+    ],
+    [
+     87,
+     61,
+     49,
+     4,
+     43,
+     32,
+     108
     ]
    ],
    "red": [
@@ -22067,51 +19073,51 @@
    "zrom": "case"
   },
   "static": {
-   "pred_cycles": 228,
+   "pred_cycles": 227,
    "gaps": [
     0,
     0,
     0,
     0,
-    1,
+    0,
     0
    ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 1004,
+   "routing_dynamic_bits": 96,
+   "address_terms": 1008,
    "lat": 3
   },
-  "vector_seed": 965396109,
-  "t_sim_s": 2.1,
+  "vector_seed": 1739589999,
+  "t_sim_s": 1.6,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 228,
+  "cycles_sim": 227,
   "xc7": {
-   "lut": 2268,
-   "ff": 260,
+   "lut": 2251,
+   "ff": 254,
    "dsp": 12,
    "carry4": 153,
    "lutram_cells": 0,
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 14.4,
+  "t_xc7_s": 10.7,
   "sky130": {
-   "logic_um2": 76124.3,
-   "logic_kGE": 20.28,
+   "logic_um2": 75179.6,
+   "logic_kGE": 20.029,
    "logic_ff": 344,
-   "delay_ps": 9364.38,
-   "fmax_est_mhz": 106.78763570038808,
+   "delay_ps": 9311.64,
+   "fmax_est_mhz": 107.39246792186984,
    "storage_ff_um2": 124023.9,
    "storage_ff_kGE": 33.041,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 14.4,
-  "latency_ns": 2135.1,
+  "t_sky130_s": 10.1,
+  "latency_ns": 2113.7,
   "status": "EVALUATED",
-  "t_total_s": 31.2,
+  "t_total_s": 22.7,
   "surrogate_pred": [
-   2202.394894352331,
-   21.01035077864899,
-   2318.4659416154473
+   2180.838574116158,
+   20.971650380096314,
+   2399.527610027099
   ],
   "market": {
    "beats": [
@@ -22120,21 +19126,21 @@
    "beats_same_function": [],
    "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
    "dominated_by": [],
-   "cycle_atp_vs_leader": 2.092,
+   "cycle_atp_vs_leader": 2.067,
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
    0.032,
-   0.036,
-   0.022
+   0.047,
+   0.066
   ],
   "reward": 1.0
  },
  {
-  "time": "2026-12-26T11:24:43",
+  "time": "2026-12-31T12:52:54",
   "origin": "engine",
   "prov": {
-   "run": "gh-51914729616",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
@@ -22143,85 +19149,85 @@
   },
   "operator": "schedule",
   "parents": [
-   "6a2f2dbfbde90b21"
+   "7ad251292c5ef058"
   ],
-  "sig": "7ed023bf306481ea",
+  "sig": "230a8f47ecf91358",
   "genome": {
    "P": 4,
    "W": 2,
    "T": [
     89,
-    124,
+    151,
     235,
-    4,
+    10,
     1,
     75,
     187,
-    43
+    87
    ],
    "S": [
     [
-     20,
-     28,
-     32,
-     57,
-     105,
-     54,
-     69
-    ],
-    [
-     72,
-     48,
-     24,
-     126,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
      41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     35,
-     41,
-     99,
-     125
-    ],
-    [
-     70,
-     126,
-     78,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     24,
-     30,
-     115,
-     15,
-     91,
-     37,
-     73
-    ],
-    [
-     60,
-     108,
-     15,
-     6,
      82,
-     54,
-     22
+     62,
+     91,
+     68,
+     85,
+     53
+    ],
+    [
+     18,
+     79,
+     73,
+     47,
+     90,
+     126,
+     104
+    ],
+    [
+     90,
+     75,
+     91,
+     119,
+     20,
+     58,
+     28
+    ],
+    [
+     108,
+     45,
+     90,
+     77,
+     55,
+     36,
+     24
+    ],
+    [
+     112,
+     85,
+     26,
+     99,
+     40,
+     80,
+     95
+    ],
+    [
+     120,
+     39,
+     51,
+     52,
+     40,
+     44,
+     42
+    ],
+    [
+     87,
+     61,
+     49,
+     4,
+     43,
+     32,
+     108
     ]
    ],
    "red": [
@@ -22260,51 +19266,51 @@
    "zrom": "case"
   },
   "static": {
-   "pred_cycles": 228,
+   "pred_cycles": 232,
    "gaps": [
-    0,
-    0,
+    2,
     0,
     0,
     1,
-    0
+    0,
+    2
    ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 1004,
+   "routing_dynamic_bits": 104,
+   "address_terms": 1096,
    "lat": 3
   },
-  "vector_seed": 1690993002,
-  "t_sim_s": 2.3,
+  "vector_seed": 322581850,
+  "t_sim_s": 1.6,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 228,
+  "cycles_sim": 232,
   "xc7": {
-   "lut": 2258,
-   "ff": 260,
+   "lut": 2433,
+   "ff": 263,
    "dsp": 12,
    "carry4": 153,
    "lutram_cells": 0,
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 13.5,
+  "t_xc7_s": 11.2,
   "sky130": {
-   "logic_um2": 76159.3,
-   "logic_kGE": 20.29,
+   "logic_um2": 74292.5,
+   "logic_kGE": 19.792,
    "logic_ff": 344,
-   "delay_ps": 9364.38,
-   "fmax_est_mhz": 106.78763570038808,
+   "delay_ps": 9190.94,
+   "fmax_est_mhz": 108.80279927841983,
    "storage_ff_um2": 124023.9,
    "storage_ff_kGE": 33.041,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 9.5,
-  "latency_ns": 2135.1,
+  "t_sky130_s": 10.0,
+  "latency_ns": 2132.3,
   "status": "EVALUATED",
-  "t_total_s": 25.7,
+  "t_total_s": 23.1,
   "surrogate_pred": [
-   2197.4866528897296,
-   20.993483480840595,
-   2317.5571640998987
+   2251.9097868101157,
+   21.035013456964204,
+   2486.081217515601
   ],
   "market": {
    "beats": [
@@ -22313,13 +19319,13 @@
    "beats_same_function": [],
    "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
    "dominated_by": [],
-   "cycle_atp_vs_leader": 2.083,
+   "cycle_atp_vs_leader": 2.284,
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
-   0.029,
-   0.035,
-   0.026
+   0.056,
+   0.063,
+   0.022
   ],
   "reward": 1.0
  },
@@ -22513,586 +19519,6 @@
    0.046,
    0.06,
    0.001
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-27T11:04:10",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52074254066",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "8f76a803261a9c70"
-  ],
-  "sig": "868506e1ed04b684",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    83,
-    1,
-    75,
-    187,
-    87
-   ],
-   "S": [
-    [
-     48,
-     56,
-     4,
-     97,
-     77,
-     54,
-     29
-    ],
-    [
-     72,
-     48,
-     24,
-     126,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     99,
-     41,
-     125
-    ],
-    [
-     97,
-     125,
-     105,
-     11,
-     91,
-     59,
-     111
-    ],
-    [
-     24,
-     30,
-     115,
-     15,
-     91,
-     37,
-     81
-    ],
-    [
-     61,
-     108,
-     15,
-     7,
-     83,
-     54,
-     22
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 229,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    2,
-    0
-   ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 996,
-   "lat": 3
-  },
-  "vector_seed": 57277374,
-  "t_sim_s": 1.7,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 229,
-  "xc7": {
-   "lut": 2338,
-   "ff": 314,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 9.2,
-  "sky130": {
-   "logic_um2": 76113.0,
-   "logic_kGE": 20.277,
-   "logic_ff": 344,
-   "delay_ps": 9390.95,
-   "fmax_est_mhz": 106.48549933712776,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 8.8,
-  "latency_ns": 2150.5,
-  "status": "EVALUATED",
-  "t_total_s": 20.2,
-  "surrogate_pred": [
-   2208.649491525939,
-   21.007993175705426,
-   2303.8693259135894
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.166,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.027,
-   0.036,
-   -0.015
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-27T11:09:05",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52074254066",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "schedule",
-  "parents": [
-   "8f76a803261a9c70"
-  ],
-  "sig": "76c52af52b7e2b29",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    83,
-    1,
-    75,
-    187,
-    87
-   ],
-   "S": [
-    [
-     48,
-     56,
-     4,
-     97,
-     77,
-     54,
-     29
-    ],
-    [
-     72,
-     48,
-     24,
-     126,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     41,
-     99,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     11,
-     91,
-     31,
-     111
-    ],
-    [
-     24,
-     30,
-     115,
-     15,
-     91,
-     37,
-     81
-    ],
-    [
-     61,
-     108,
-     15,
-     7,
-     83,
-     54,
-     22
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 228,
-   "gaps": [
-    0,
-    0,
-    1,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 1028,
-   "lat": 3
-  },
-  "vector_seed": 1291833425,
-  "t_sim_s": 2.4,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 228,
-  "xc7": {
-   "lut": 2233,
-   "ff": 296,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 8.7,
-  "sky130": {
-   "logic_um2": 76379.5,
-   "logic_kGE": 20.348,
-   "logic_ff": 344,
-   "delay_ps": 9480.54,
-   "fmax_est_mhz": 105.47922375729651,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 8.8,
-  "latency_ns": 2161.6,
-  "status": "EVALUATED",
-  "t_total_s": 20.4,
-  "surrogate_pred": [
-   2195.756223903433,
-   21.012116973946334,
-   2313.018048025301
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.06,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.016,
-   0.033,
-   0.036
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-30T08:59:01",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52707488921",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "crossover",
-  "parents": [
-   "0f601f6cfbd42629",
-   "b00dd44183c8282d"
-  ],
-  "sig": "47947aa3012b9474",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    124,
-    235,
-    55,
-    138,
-    187,
-    238,
-    188
-   ],
-   "S": [
-    [
-     20,
-     28,
-     32,
-     69,
-     105,
-     54,
-     57
-    ],
-    [
-     75,
-     84,
-     27,
-     126,
-     117,
-     17,
-     50
-    ],
-    [
-     41,
-     85,
-     104,
-     27,
-     123,
-     10,
-     110
-    ],
-    [
-     24,
-     22,
-     50,
-     59,
-     41,
-     99,
-     125
-    ],
-    [
-     69,
-     125,
-     77,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     24,
-     30,
-     107,
-     23,
-     91,
-     37,
-     81
-    ],
-    [
-     63,
-     108,
-     13,
-     6,
-     82,
-     54,
-     21
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "table"
-  },
-  "static": {
-   "pred_cycles": 227,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 80,
-   "address_terms": 932,
-   "lat": 3
-  },
-  "vector_seed": 612317194,
-  "t_sim_s": 1.5,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 227,
-  "xc7": {
-   "lut": 2079,
-   "ff": 272,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 11.2,
-  "sky130": {
-   "logic_um2": 78594.1,
-   "logic_kGE": 20.938,
-   "logic_ff": 344,
-   "delay_ps": 9532.63,
-   "fmax_est_mhz": 104.90284423081565,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 8.3,
-  "latency_ns": 2163.9,
-  "status": "EVALUATED",
-  "t_total_s": 21.3,
-  "surrogate_pred": [
-   2322.969635226468,
-   20.08905772382461,
-   2367.8930724012
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 1.91,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.074,
-   -0.041,
-   0.139
   ],
   "reward": 1.0
  },
@@ -23676,199 +20102,6 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-28T10:11:44",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52254838024",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "sparsify",
-  "parents": [
-   "96b358e823a8a3c9"
-  ],
-  "sig": "293f29f2de34db7d",
-  "genome": {
-   "P": 4,
-   "W": 2,
-   "T": [
-    89,
-    151,
-    235,
-    10,
-    1,
-    75,
-    187,
-    28
-   ],
-   "S": [
-    [
-     13,
-     82,
-     62,
-     91,
-     96,
-     113,
-     53
-    ],
-    [
-     16,
-     79,
-     74,
-     47,
-     124,
-     88,
-     104
-    ],
-    [
-     90,
-     75,
-     91,
-     119,
-     20,
-     58,
-     28
-    ],
-    [
-     108,
-     105,
-     30,
-     77,
-     115,
-     96,
-     24
-    ],
-    [
-     112,
-     85,
-     26,
-     99,
-     40,
-     80,
-     95
-    ],
-    [
-     120,
-     39,
-     51,
-     52,
-     40,
-     44,
-     42
-    ],
-    [
-     87,
-     61,
-     49,
-     4,
-     43,
-     32,
-     108
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 0,
-   "xbar": "andor",
-   "zrom": "case"
-  },
-  "static": {
-   "pred_cycles": 233,
-   "gaps": [
-    2,
-    1,
-    0,
-    1,
-    0,
-    2
-   ],
-   "routing_dynamic_bits": 96,
-   "address_terms": 1000,
-   "lat": 3
-  },
-  "vector_seed": 1933324054,
-  "t_sim_s": 1.7,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 233,
-  "xc7": {
-   "lut": 2551,
-   "ff": 257,
-   "dsp": 12,
-   "carry4": 153,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 8.6,
-  "sky130": {
-   "logic_um2": 74380.1,
-   "logic_kGE": 19.816,
-   "logic_ff": 344,
-   "delay_ps": 9327.01,
-   "fmax_est_mhz": 107.21549564115402,
-   "storage_ff_um2": 124023.9,
-   "storage_ff_kGE": 33.041,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 9.7,
-  "latency_ns": 2173.2,
-  "status": "EVALUATED",
-  "t_total_s": 20.5,
-  "surrogate_pred": [
-   2268.660747999177,
-   21.075189995606106,
-   2411.3100253780067
-  ],
-  "market": {
-   "beats": [
-    "pqshield-ashes24"
-   ],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 2.405,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   0.044,
-   0.064,
-   -0.055
-  ],
-  "reward": 1.0
- },
- {
   "time": "2026-12-25T07:50:06",
   "origin": "engine",
   "prov": {
@@ -24058,6 +20291,393 @@
    0.007,
    0.038,
    0.056
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T08:36:07",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "hazard",
+  "parents": [
+   "5304c8b4325ffe31"
+  ],
+  "sig": "87af403bddf0f2a4",
+  "genome": {
+   "P": 4,
+   "W": 2,
+   "T": [
+    89,
+    151,
+    235,
+    80,
+    1,
+    75,
+    243,
+    31
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     96,
+     24,
+     48,
+     126,
+     95,
+     19,
+     22
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     48,
+     26,
+     22,
+     55,
+     37,
+     71,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     28,
+     113,
+     14,
+     89,
+     37,
+     74
+    ],
+    [
+     60,
+     108,
+     14,
+     5,
+     82,
+     54,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 227,
+   "gaps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 104,
+   "address_terms": 1012,
+   "lat": 3
+  },
+  "vector_seed": 652199010,
+  "t_sim_s": 1.6,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 227,
+  "xc7": {
+   "lut": 2018,
+   "ff": 272,
+   "dsp": 12,
+   "carry4": 153,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 11.0,
+  "sky130": {
+   "logic_um2": 76855.0,
+   "logic_kGE": 20.475,
+   "logic_ff": 344,
+   "delay_ps": 9627.98,
+   "fmax_est_mhz": 103.86394653914944,
+   "storage_ff_um2": 124023.9,
+   "storage_ff_kGE": 33.041,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 10.4,
+  "latency_ns": 2185.6,
+  "status": "EVALUATED",
+  "t_total_s": 23.4,
+  "surrogate_pred": [
+   2182.356960404675,
+   20.996749392090152,
+   2462.281303144171
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.853,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.001,
+   0.025,
+   0.22
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T09:17:38",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "crossover",
+  "parents": [
+   "9a35295f4a8bc792",
+   "b00dd44183c8282d"
+  ],
+  "sig": "a86274dd2315b6a6",
+  "genome": {
+   "P": 4,
+   "W": 2,
+   "T": [
+    89,
+    151,
+    235,
+    10,
+    1,
+    75,
+    80,
+    87
+   ],
+   "S": [
+    [
+     22,
+     31,
+     35,
+     71,
+     104,
+     54,
+     56
+    ],
+    [
+     33,
+     26,
+     115,
+     126,
+     92,
+     17,
+     85
+    ],
+    [
+     27,
+     102,
+     89,
+     106,
+     120,
+     72,
+     31
+    ],
+    [
+     50,
+     23,
+     25,
+     59,
+     40,
+     74,
+     126
+    ],
+    [
+     71,
+     62,
+     78,
+     88,
+     75,
+     95,
+     108
+    ],
+    [
+     88,
+     29,
+     49,
+     76,
+     26,
+     38,
+     74
+    ],
+    [
+     60,
+     109,
+     15,
+     4,
+     82,
+     54,
+     20
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 229,
+   "gaps": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 96,
+   "address_terms": 1028,
+   "lat": 3
+  },
+  "vector_seed": 1002696569,
+  "t_sim_s": 1.6,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 229,
+  "xc7": {
+   "lut": 2142,
+   "ff": 272,
+   "dsp": 12,
+   "carry4": 153,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 11.3,
+  "sky130": {
+   "logic_um2": 75707.6,
+   "logic_kGE": 20.169,
+   "logic_ff": 344,
+   "delay_ps": 9546.21,
+   "fmax_est_mhz": 104.75361426157608,
+   "storage_ff_um2": 124023.9,
+   "storage_ff_kGE": 33.041,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 10.5,
+  "latency_ns": 2186.1,
+  "status": "EVALUATED",
+  "t_total_s": 23.7,
+  "surrogate_pred": [
+   2208.258314771591,
+   20.994780461392843,
+   2407.074493650134
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.985,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.01,
+   0.041,
+   0.124
   ],
   "reward": 1.0
  },
@@ -24255,97 +20875,97 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-26T09:57:12",
+  "time": "2026-12-31T08:32:17",
   "origin": "engine",
   "prov": {
-   "run": "gh-51914729616",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
    "sky130_lib_sha256": "ec0e1067a35c8bf2"
   },
-  "operator": "sparsify",
+  "operator": "hazard",
   "parents": [
-   "8ddb04564f4a7a2b"
+   "70985277e572c725"
   ],
-  "sig": "4e1647650c5e1894",
+  "sig": "d301c53f7b87f8a4",
   "genome": {
    "P": 4,
    "W": 2,
    "T": [
     89,
-    124,
+    151,
     235,
-    5,
+    10,
     1,
-    75,
-    190,
-    43
+    74,
+    187,
+    188
    ],
    "S": [
     [
-     20,
-     28,
-     32,
-     69,
-     105,
-     54,
-     57
-    ],
-    [
-     72,
-     48,
-     24,
-     126,
-     119,
-     19,
-     22
-    ],
-    [
-     26,
-     102,
-     90,
-     41,
-     121,
-     9,
-     93
-    ],
-    [
-     24,
-     22,
-     50,
-     99,
-     41,
-     59,
-     125
-    ],
-    [
-     70,
-     126,
-     78,
-     91,
-     11,
-     31,
-     111
-    ],
-    [
-     24,
-     30,
-     115,
-     15,
-     91,
-     37,
-     73
-    ],
-    [
-     60,
-     108,
-     15,
-     6,
+     13,
      82,
-     54,
-     22
+     62,
+     91,
+     96,
+     113,
+     53
+    ],
+    [
+     16,
+     77,
+     73,
+     45,
+     126,
+     90,
+     104
+    ],
+    [
+     90,
+     75,
+     91,
+     119,
+     20,
+     58,
+     28
+    ],
+    [
+     108,
+     105,
+     30,
+     77,
+     115,
+     96,
+     24
+    ],
+    [
+     112,
+     85,
+     26,
+     99,
+     40,
+     80,
+     95
+    ],
+    [
+     41,
+     103,
+     51,
+     117,
+     105,
+     44,
+     121
+    ],
+    [
+     87,
+     61,
+     49,
+     4,
+     43,
+     32,
+     108
     ]
    ],
    "red": [
@@ -24384,51 +21004,51 @@
    "zrom": "case"
   },
   "static": {
-   "pred_cycles": 230,
+   "pred_cycles": 228,
    "gaps": [
     0,
     0,
     0,
-    2,
     1,
+    0,
     0
    ],
-   "routing_dynamic_bits": 72,
-   "address_terms": 904,
+   "routing_dynamic_bits": 96,
+   "address_terms": 1008,
    "lat": 3
   },
-  "vector_seed": 1838164226,
-  "t_sim_s": 1.4,
+  "vector_seed": 94420943,
+  "t_sim_s": 1.6,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 230,
+  "cycles_sim": 228,
   "xc7": {
-   "lut": 2095,
-   "ff": 290,
+   "lut": 2333,
+   "ff": 236,
    "dsp": 12,
    "carry4": 153,
    "lutram_cells": 0,
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 8.4,
+  "t_xc7_s": 11.2,
   "sky130": {
-   "logic_um2": 76050.5,
-   "logic_kGE": 20.261,
+   "logic_um2": 75169.6,
+   "logic_kGE": 20.026,
    "logic_ff": 344,
-   "delay_ps": 9581.16,
-   "fmax_est_mhz": 104.37149572703096,
+   "delay_ps": 9655.17,
+   "fmax_est_mhz": 103.57145446429219,
    "storage_ff_um2": 124023.9,
    "storage_ff_kGE": 33.041,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 10.3,
-  "latency_ns": 2203.7,
+  "t_sky130_s": 10.5,
+  "latency_ns": 2201.4,
   "status": "EVALUATED",
-  "t_total_s": 20.4,
+  "t_total_s": 23.6,
   "surrogate_pred": [
-   2219.467994515247,
-   20.954034901040437,
-   2243.198029846569
+   2194.435292747338,
+   20.98809555680252,
+   2403.0436940165955
   ],
   "market": {
    "beats": [
@@ -24437,13 +21057,13 @@
    "beats_same_function": [],
    "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
    "dominated_by": [],
-   "cycle_atp_vs_leader": 1.95,
+   "cycle_atp_vs_leader": 2.152,
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
-   0.007,
-   0.034,
-   0.071
+   -0.003,
+   0.048,
+   0.03
   ],
   "reward": 1.0
  },
@@ -25024,6 +21644,393 @@
    -0.011,
    0.036,
    0.231
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T09:13:04",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "crossover",
+  "parents": [
+   "96991c726f930ac3",
+   "08afd24ad059e809"
+  ],
+  "sig": "0aba405fb9b826a4",
+  "genome": {
+   "P": 4,
+   "W": 2,
+   "T": [
+    89,
+    151,
+    235,
+    80,
+    1,
+    75,
+    243,
+    31
+   ],
+   "S": [
+    [
+     20,
+     28,
+     32,
+     69,
+     105,
+     54,
+     57
+    ],
+    [
+     96,
+     24,
+     48,
+     126,
+     95,
+     19,
+     22
+    ],
+    [
+     26,
+     102,
+     90,
+     41,
+     121,
+     9,
+     93
+    ],
+    [
+     48,
+     22,
+     26,
+     59,
+     41,
+     75,
+     125
+    ],
+    [
+     69,
+     125,
+     77,
+     91,
+     11,
+     31,
+     111
+    ],
+    [
+     24,
+     30,
+     115,
+     15,
+     91,
+     37,
+     73
+    ],
+    [
+     60,
+     108,
+     14,
+     5,
+     82,
+     54,
+     21
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 228,
+   "gaps": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 104,
+   "address_terms": 1012,
+   "lat": 3
+  },
+  "vector_seed": 259891194,
+  "t_sim_s": 1.6,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 228,
+  "xc7": {
+   "lut": 2004,
+   "ff": 308,
+   "dsp": 12,
+   "carry4": 153,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 10.6,
+  "sky130": {
+   "logic_um2": 76163.1,
+   "logic_kGE": 20.291,
+   "logic_ff": 344,
+   "delay_ps": 9739.53,
+   "fmax_est_mhz": 102.67435902964516,
+   "storage_ff_um2": 124023.9,
+   "storage_ff_kGE": 33.041,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 10.1,
+  "latency_ns": 2220.6,
+  "status": "EVALUATED",
+  "t_total_s": 22.6,
+  "surrogate_pred": [
+   2195.381722061921,
+   20.99919103247962,
+   2459.9005938195282
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.849,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.011,
+   0.035,
+   0.227
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T08:59:34",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "routing",
+  "parents": [
+   "d1077dee26c57652"
+  ],
+  "sig": "c707dd0384ce1f83",
+  "genome": {
+   "P": 4,
+   "W": 2,
+   "T": [
+    89,
+    151,
+    235,
+    10,
+    1,
+    75,
+    187,
+    87
+   ],
+   "S": [
+    [
+     13,
+     82,
+     62,
+     91,
+     96,
+     113,
+     53
+    ],
+    [
+     16,
+     79,
+     74,
+     47,
+     124,
+     88,
+     104
+    ],
+    [
+     90,
+     75,
+     91,
+     119,
+     20,
+     120,
+     28
+    ],
+    [
+     108,
+     105,
+     30,
+     77,
+     115,
+     96,
+     24
+    ],
+    [
+     112,
+     85,
+     26,
+     99,
+     40,
+     80,
+     95
+    ],
+    [
+     68,
+     121,
+     110,
+     99,
+     4,
+     8,
+     92
+    ],
+    [
+     87,
+     61,
+     49,
+     4,
+     43,
+     32,
+     108
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "case"
+  },
+  "static": {
+   "pred_cycles": 232,
+   "gaps": [
+    2,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 80,
+   "address_terms": 1020,
+   "lat": 3
+  },
+  "vector_seed": 2063936456,
+  "t_sim_s": 1.6,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 232,
+  "xc7": {
+   "lut": 2187,
+   "ff": 254,
+   "dsp": 12,
+   "carry4": 153,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 11.0,
+  "sky130": {
+   "logic_um2": 75496.2,
+   "logic_kGE": 20.113,
+   "logic_ff": 344,
+   "delay_ps": 9587.54,
+   "fmax_est_mhz": 104.30204202537877,
+   "storage_ff_um2": 124023.9,
+   "storage_ff_kGE": 33.041,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 10.5,
+  "latency_ns": 2224.3,
+  "status": "EVALUATED",
+  "t_total_s": 23.4,
+  "surrogate_pred": [
+   2246.074846019424,
+   20.984739885842163,
+   2293.4777466812443
+  ],
+  "market": {
+   "beats": [
+    "pqshield-ashes24"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 2.053,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.01,
+   0.043,
+   0.049
   ],
   "reward": 1.0
  },
@@ -28023,6 +25030,186 @@
   "reward": 1.0
  },
  {
+  "time": "2026-12-31T08:15:56",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "crossover",
+  "parents": [
+   "4c48d34b2aadf8c9",
+   "d329fcc6d3cf2229"
+  ],
+  "sig": "d3b4704cb82b02b4",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    47,
+    102,
+    215,
+    143,
+    155,
+    2
+   ],
+   "S": [
+    [
+     18,
+     122,
+     92,
+     83,
+     34,
+     111,
+     57
+    ],
+    [
+     110,
+     112,
+     62,
+     107,
+     42,
+     93,
+     83
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     43,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     51,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     58,
+     4,
+     59,
+     24,
+     107,
+     87,
+     91
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 36,
+   "address_terms": 604,
+   "lat": 3
+  },
+  "vector_seed": 1404119508,
+  "t_sim_s": 0.9,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 746,
+   "ff": 159,
+   "dsp": 6,
+   "carry4": 54,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 6.2,
+  "sky130": {
+   "logic_um2": 43950.9,
+   "logic_kGE": 11.709,
+   "logic_ff": 203,
+   "delay_ps": 6707.93,
+   "fmax_est_mhz": 149.07728613745223,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 5.3,
+  "latency_ns": 3045.4,
+  "status": "EVALUATED",
+  "t_total_s": 12.5,
+  "surrogate_pred": [
+   3246.9428482748676,
+   11.449768830459234,
+   823.0876481219213
+  ],
+  "market": {
+   "beats": [
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.37,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.066,
+   -0.022,
+   0.103
+  ],
+  "reward": 1.0
+ },
+ {
   "time": "2026-12-25T11:35:06",
   "origin": "engine",
   "prov": {
@@ -28919,6 +26106,185 @@
   "reward": 1.0
  },
  {
+  "time": "2026-12-31T12:48:25",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "schedule",
+  "parents": [
+   "03a52e96eddb5880"
+  ],
+  "sig": "d7510b811d81dd1f",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    59,
+    236,
+    73,
+    20,
+    143,
+    57
+   ],
+   "S": [
+    [
+     48,
+     34,
+     92,
+     27,
+     122,
+     113,
+     111
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     33,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     49,
+     101
+    ],
+    [
+     124,
+     42,
+     125,
+     4,
+     79,
+     41,
+     117
+    ],
+    [
+     14,
+     76,
+     15,
+     4,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 455,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 28,
+   "address_terms": 596,
+   "lat": 3
+  },
+  "vector_seed": 1390731405,
+  "t_sim_s": 1.4,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 455,
+  "xc7": {
+   "lut": 713,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 54,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 6.5,
+  "sky130": {
+   "logic_um2": 44317.5,
+   "logic_kGE": 11.807,
+   "logic_ff": 260,
+   "delay_ps": 6799.74,
+   "fmax_est_mhz": 147.06444658178108,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 4.8,
+  "latency_ns": 3093.9,
+  "status": "EVALUATED",
+  "t_total_s": 12.9,
+  "surrogate_pred": [
+   3379.3680983675936,
+   11.552761143638401,
+   763.4435573478481
+  ],
+  "market": {
+   "beats": [
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.313,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.092,
+   -0.022,
+   0.071
+  ],
+  "reward": 1.0
+ },
+ {
   "time": "2026-12-25T10:18:09",
   "origin": "engine",
   "prov": {
@@ -29273,6 +26639,185 @@
    0.024,
    -0.028,
    0.065
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T13:00:40",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "schedule",
+  "parents": [
+   "e5ed4b64ae08e88a"
+  ],
+  "sig": "e3f313aa025ca8fc",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    73,
+    114,
+    236,
+    155,
+    20,
+    2
+   ],
+   "S": [
+    [
+     18,
+     34,
+     92,
+     83,
+     118,
+     53,
+     111
+    ],
+    [
+     122,
+     52,
+     110,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     21,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     43,
+     111,
+     85
+    ],
+    [
+     64,
+     46,
+     2,
+     26,
+     99,
+     49,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     76,
+     15,
+     8,
+     33,
+     49,
+     27
+    ]
+   ],
+   "red": [
+    [
+     "barrett",
+     24,
+     5039
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    1
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 458,
+   "gaps": [
+    0,
+    0,
+    1,
+    4,
+    0,
+    1
+   ],
+   "routing_dynamic_bits": 40,
+   "address_terms": 614,
+   "lat": 4
+  },
+  "vector_seed": 827345396,
+  "t_sim_s": 0.7,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 458,
+  "xc7": {
+   "lut": 703,
+   "ff": 185,
+   "dsp": 6,
+   "carry4": 54,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 5.3,
+  "sky130": {
+   "logic_um2": 46713.6,
+   "logic_kGE": 12.445,
+   "logic_ff": 329,
+   "delay_ps": 6825.87,
+   "fmax_est_mhz": 146.5014716072823,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 4.9,
+  "latency_ns": 3126.2,
+  "status": "EVALUATED",
+  "t_total_s": 11.1,
+  "surrogate_pred": [
+   3381.989145650939,
+   12.274810729697435,
+   782.3092741451501
+  ],
+  "market": {
+   "beats": [
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.303,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.082,
+   -0.014,
+   0.113
   ],
   "reward": 1.0
  },
@@ -34451,6 +31996,185 @@
    0.036,
    0.007,
    0.076
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T10:10:14",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "crossover",
+  "parents": [
+   "c2ea1b56dfe6c526",
+   "d149d1b542a4ac70"
+  ],
+  "sig": "bb4234327f5a4cb2",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    47,
+    102,
+    215,
+    233,
+    155,
+    250
+   ],
+   "S": [
+    [
+     18,
+     122,
+     92,
+     83,
+     34,
+     111,
+     57
+    ],
+    [
+     110,
+     52,
+     42,
+     47,
+     122,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     59
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     85,
+     43,
+     111
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     99,
+     51,
+     101
+    ],
+    [
+     44,
+     66,
+     109,
+     6,
+     21,
+     117,
+     9
+    ],
+    [
+     14,
+     8,
+     41,
+     76,
+     15,
+     49,
+     27
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 44,
+   "address_terms": 556,
+   "lat": 3
+  },
+  "vector_seed": 227631457,
+  "t_sim_s": 0.9,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 714,
+   "ff": 155,
+   "dsp": 6,
+   "carry4": 44,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 5.8,
+  "sky130": {
+   "logic_um2": 40770.3,
+   "logic_kGE": 10.862,
+   "logic_ff": 203,
+   "delay_ps": 7153.59,
+   "fmax_est_mhz": 139.78995161869773,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 4.5,
+  "latency_ns": 3247.7,
+  "status": "EVALUATED",
+  "t_total_s": 11.3,
+  "surrogate_pred": [
+   3419.398592701939,
+   10.874409334320603,
+   870.6695031709088
+  ],
+  "market": {
+   "beats": [
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.312,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.053,
+   0.001,
+   0.219
   ],
   "reward": 1.0
  },
@@ -40154,6 +37878,184 @@
   "reward": 1.0
  },
  {
+  "time": "2026-12-31T11:55:25",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "sparsify",
+  "parents": [
+   "b33815496948be2e"
+  ],
+  "sig": "60d02d39faed6827",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    45,
+    253,
+    215,
+    195,
+    76,
+    2
+   ],
+   "S": [
+    [
+     54,
+     6,
+     126,
+     55,
+     98,
+     53,
+     89
+    ],
+    [
+     122,
+     26,
+     108,
+     59,
+     6,
+     25,
+     83
+    ],
+    [
+     50,
+     58,
+     68,
+     115,
+     94,
+     25,
+     75
+    ],
+    [
+     54,
+     110,
+     120,
+     55,
+     123,
+     69,
+     95
+    ],
+    [
+     64,
+     124,
+     102,
+     28,
+     111,
+     107,
+     3
+    ],
+    [
+     58,
+     18,
+     59,
+     94,
+     127,
+     99,
+     43
+    ],
+    [
+     52,
+     72,
+     53,
+     46,
+     87,
+     109,
+     41
+    ]
+   ],
+   "red": [
+    [
+     "mont",
+     16
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "safe",
+   "carry": 0,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 469,
+   "gaps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "routing_dynamic_bits": 28,
+   "address_terms": 658,
+   "lat": 3
+  },
+  "vector_seed": 1073805685,
+  "t_sim_s": 0.9,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 469,
+  "xc7": {
+   "lut": 721,
+   "ff": 140,
+   "dsp": 6,
+   "carry4": 44,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 5.7,
+  "sky130": {
+   "logic_um2": 39992.1,
+   "logic_kGE": 10.654,
+   "logic_ff": 203,
+   "delay_ps": 7428.96,
+   "fmax_est_mhz": 134.60834356356744,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 4.7,
+  "latency_ns": 3484.2,
+  "status": "EVALUATED",
+  "t_total_s": 11.5,
+  "surrogate_pred": [
+   3571.927631963185,
+   10.880069375860451,
+   802.2469878961559
+  ],
+  "market": {
+   "beats": [
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.368,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.025,
+   0.021,
+   0.113
+  ],
+  "reward": 1.0
+ },
+ {
   "time": "2026-12-30T10:00:17",
   "origin": "engine",
   "prov": {
@@ -43391,6 +41293,199 @@
   "reward": 1.0
  },
  {
+  "time": "2026-12-31T12:37:58",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "schedule",
+  "parents": [
+   "dec92a95329db04d"
+  ],
+  "sig": "0acf9164e6983328",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    9,
+    254,
+    59,
+    236,
+    73,
+    20,
+    143,
+    57
+   ],
+   "S": [
+    [
+     18,
+     34,
+     92,
+     57,
+     122,
+     83,
+     111
+    ],
+    [
+     110,
+     52,
+     122,
+     47,
+     42,
+     93,
+     23
+    ],
+    [
+     16,
+     68,
+     30,
+     81,
+     54,
+     83,
+     111
+    ],
+    [
+     54,
+     10,
+     108,
+     55,
+     111,
+     33,
+     85
+    ],
+    [
+     64,
+     46,
+     26,
+     2,
+     49,
+     99,
+     101
+    ],
+    [
+     124,
+     50,
+     125,
+     4,
+     103,
+     49,
+     93
+    ],
+    [
+     14,
+     4,
+     15,
+     76,
+     33,
+     49,
+     23
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 454,
+   "gaps": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 28,
+   "address_terms": 616,
+   "lat": 3
+  },
+  "vector_seed": 2039471640,
+  "t_sim_s": 1.0,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 454,
+  "xc7": {
+   "lut": 858,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 80,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 5.6,
+  "sky130": {
+   "logic_um2": 38269.2,
+   "logic_kGE": 10.195,
+   "logic_ff": 260,
+   "delay_ps": 9719.0,
+   "fmax_est_mhz": 102.89124395513942,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 4.5,
+  "latency_ns": 4412.4,
+  "status": "EVALUATED",
+  "t_total_s": 11.4,
+  "surrogate_pred": [
+   4353.45811982565,
+   10.473267727332487,
+   870.4765427023473
+  ],
+  "market": {
+   "beats": [
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.576,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.013,
+   0.027,
+   0.015
+  ],
+  "reward": 1.0
+ },
+ {
   "time": "2026-12-25T07:45:25",
   "origin": "engine",
   "prov": {
@@ -43967,6 +42062,392 @@
    -0.026,
    0.037,
    -0.014
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T12:18:28",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "bankmap",
+  "parents": [
+   "19dd19b97febcba8"
+  ],
+  "sig": "81b3de7575d49561",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    143,
+    254,
+    59,
+    73,
+    18,
+    20,
+    9,
+    2
+   ],
+   "S": [
+    [
+     49,
+     34,
+     92,
+     27,
+     122,
+     112,
+     110
+    ],
+    [
+     111,
+     112,
+     126,
+     43,
+     106,
+     86,
+     89
+    ],
+    [
+     17,
+     68,
+     30,
+     67,
+     54,
+     80,
+     111
+    ],
+    [
+     23,
+     10,
+     60,
+     87,
+     62,
+     90,
+     37
+    ],
+    [
+     65,
+     46,
+     26,
+     2,
+     70,
+     22,
+     101
+    ],
+    [
+     13,
+     34,
+     45,
+     70,
+     20,
+     60,
+     1
+    ],
+    [
+     7,
+     38,
+     71,
+     66,
+     80,
+     24,
+     75
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "safe",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 469,
+   "gaps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "routing_dynamic_bits": 52,
+   "address_terms": 608,
+   "lat": 3
+  },
+  "vector_seed": 257036231,
+  "t_sim_s": 1.0,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 469,
+  "xc7": {
+   "lut": 954,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 80,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 6.2,
+  "sky130": {
+   "logic_um2": 37882.6,
+   "logic_kGE": 10.092,
+   "logic_ff": 248,
+   "delay_ps": 9519.93,
+   "fmax_est_mhz": 105.04278918017253,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 4.7,
+  "latency_ns": 4464.8,
+  "status": "EVALUATED",
+  "t_total_s": 12.3,
+  "surrogate_pred": [
+   4556.837070616247,
+   10.541330311996322,
+   1000.8193498807748
+  ],
+  "market": {
+   "beats": [
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.81,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.021,
+   0.045,
+   0.049
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T12:29:58",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "sparsify",
+  "parents": [
+   "81b3de7575d49561"
+  ],
+  "sig": "73b1b3c65c78accb",
+  "genome": {
+   "P": 2,
+   "W": 2,
+   "T": [
+    143,
+    254,
+    59,
+    73,
+    18,
+    20,
+    9,
+    2
+   ],
+   "S": [
+    [
+     49,
+     34,
+     92,
+     27,
+     122,
+     112,
+     110
+    ],
+    [
+     111,
+     112,
+     126,
+     43,
+     106,
+     86,
+     89
+    ],
+    [
+     17,
+     68,
+     30,
+     67,
+     54,
+     80,
+     111
+    ],
+    [
+     23,
+     10,
+     60,
+     87,
+     62,
+     90,
+     37
+    ],
+    [
+     65,
+     46,
+     26,
+     2,
+     70,
+     22,
+     101
+    ],
+    [
+     45,
+     34,
+     13,
+     70,
+     20,
+     60,
+     1
+    ],
+    [
+     7,
+     38,
+     71,
+     66,
+     80,
+     24,
+     75
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "safe",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 469,
+   "gaps": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "routing_dynamic_bits": 52,
+   "address_terms": 602,
+   "lat": 3
+  },
+  "vector_seed": 1499419254,
+  "t_sim_s": 1.0,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 469,
+  "xc7": {
+   "lut": 941,
+   "ff": 152,
+   "dsp": 6,
+   "carry4": 80,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 5.9,
+  "sky130": {
+   "logic_um2": 37925.1,
+   "logic_kGE": 10.104,
+   "logic_ff": 248,
+   "delay_ps": 9519.93,
+   "fmax_est_mhz": 105.04278918017253,
+   "storage_ff_um2": 122139.6,
+   "storage_ff_kGE": 32.539,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 4.4,
+  "latency_ns": 4464.8,
+  "status": "EVALUATED",
+  "t_total_s": 11.6,
+  "surrogate_pred": [
+   4556.824637894188,
+   10.5392805475833,
+   1000.0983008978751
+  ],
+  "market": {
+   "beats": [
+    "ye22-tcas2"
+   ],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.786,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   0.021,
+   0.043,
+   0.063
   ],
   "reward": 1.0
  },
@@ -44937,21 +43418,21 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-29T11:54:57",
+  "time": "2026-12-31T09:08:56",
   "origin": "engine",
   "prov": {
-   "run": "gh-52481193152",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
    "sky130_lib_sha256": "ec0e1067a35c8bf2"
   },
-  "operator": "schedule",
+  "operator": "hazard",
   "parents": [
-   "1b60992499593cd0"
+   "f8b7c0b31fbf956a"
   ],
-  "sig": "d74e1eb3255b55d5",
+  "sig": "5078ea34e9d2a75f",
   "genome": {
    "P": 2,
    "W": 2,
@@ -44982,7 +43463,7 @@
      107,
      42,
      87,
-     41
+     89
     ],
     [
      16,
@@ -45012,13 +43493,13 @@
      101
     ],
     [
-     44,
+     28,
      66,
-     109,
-     6,
-     21,
      93,
-     33
+     6,
+     37,
+     109,
+     17
     ],
     [
      14,
@@ -45075,16 +43556,16 @@
     0,
     0
    ],
-   "routing_dynamic_bits": 40,
-   "address_terms": 566,
+   "routing_dynamic_bits": 36,
+   "address_terms": 552,
    "lat": 3
   },
-  "vector_seed": 1499859380,
-  "t_sim_s": 1.2,
+  "vector_seed": 165331611,
+  "t_sim_s": 1.0,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
   "cycles_sim": 454,
   "xc7": {
-   "lut": 948,
+   "lut": 941,
    "ff": 170,
    "dsp": 6,
    "carry4": 80,
@@ -45092,10 +43573,10 @@
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 5.1,
+  "t_xc7_s": 5.9,
   "sky130": {
-   "logic_um2": 37836.3,
-   "logic_kGE": 10.08,
+   "logic_um2": 37803.8,
+   "logic_kGE": 10.071,
    "logic_ff": 248,
    "delay_ps": 10464.42,
    "fmax_est_mhz": 95.56191360820762,
@@ -45103,14 +43584,14 @@
    "storage_ff_kGE": 32.539,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 4.3,
+  "t_sky130_s": 4.4,
   "latency_ns": 4750.8,
   "status": "EVALUATED",
-  "t_total_s": 11.2,
+  "t_total_s": 11.6,
   "surrogate_pred": [
-   4345.422231279773,
-   10.51424979943938,
-   927.4286946417851
+   4346.408492063939,
+   10.485095792034235,
+   904.3761265876748
   ],
   "market": {
    "beats": [
@@ -45119,13 +43600,13 @@
    "beats_same_function": [],
    "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
    "dominated_by": [],
-   "cycle_atp_vs_leader": 1.741,
+   "cycle_atp_vs_leader": 1.729,
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
    -0.085,
-   0.043,
-   -0.022
+   0.041,
+   -0.039
   ],
   "reward": 1.0
  },
@@ -46964,22 +45445,21 @@
   "reward": 1.0
  },
  {
-  "time": "2026-12-28T09:44:49",
+  "time": "2026-12-31T12:56:28",
   "origin": "engine",
   "prov": {
-   "run": "gh-52254838024",
+   "run": "gh-52927519021",
    "git": "f312780",
    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
    "sky130_lib_sha256": "ec0e1067a35c8bf2"
   },
-  "operator": "crossover",
+  "operator": "schedule",
   "parents": [
-   "fb17743edca5b2ce",
-   "38470c9e3074478e"
+   "b81ab693f2e14b07"
   ],
-  "sig": "9ef536542e232f75",
+  "sig": "886404f3376eb2a6",
   "genome": {
    "P": 1,
    "W": 1,
@@ -46990,16 +45470,16 @@
     241,
     204,
     250,
-    51,
+    115,
     219
    ],
    "S": [
     [
-     66,
-     61,
-     54,
+     65,
+     62,
+     53,
      124,
-     70,
+     69,
      92,
      72
     ],
@@ -47013,11 +45493,11 @@
      22
     ],
     [
-     113,
+     88,
      71,
      103,
      68,
-     88,
+     113,
      36,
      15
     ],
@@ -47040,7 +45520,7 @@
      42
     ],
     [
-     14,
+     64,
      78,
      24,
      18,
@@ -47049,13 +45529,13 @@
      123
     ],
     [
-     80,
-     88,
-     100,
-     76,
+     10,
+     26,
+     38,
+     22,
      1,
-     34,
-     27
+     96,
+     89
     ]
    ],
    "red": [
@@ -47093,8 +45573,8 @@
    "address_terms": 333,
    "lat": 3
   },
-  "vector_seed": 641053909,
-  "t_sim_s": 0.7,
+  "vector_seed": 29299375,
+  "t_sim_s": 1.0,
   "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
   "cycles_sim": 899,
   "xc7": {
@@ -47106,10 +45586,10 @@
    "bram_tiles": 0,
    "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
   },
-  "t_xc7_s": 3.4,
+  "t_xc7_s": 6.1,
   "sky130": {
-   "logic_um2": 22883.2,
-   "logic_kGE": 6.096,
+   "logic_um2": 22855.7,
+   "logic_kGE": 6.089,
    "logic_ff": 152,
    "delay_ps": 6511.65,
    "fmax_est_mhz": 153.57090752727805,
@@ -47117,14 +45597,14 @@
    "storage_ff_kGE": 33.045,
    "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
   },
-  "t_sky130_s": 2.4,
+  "t_sky130_s": 3.9,
   "latency_ns": 5854.0,
   "status": "EVALUATED",
-  "t_total_s": 6.8,
+  "t_total_s": 11.3,
   "surrogate_pred": [
-   6086.29760213205,
-   6.087072030316652,
-   364.8826334399526
+   6112.173048978906,
+   6.079689803032557,
+   364.1577009561712
   ],
   "market": {
    "beats": [],
@@ -47135,9 +45615,9 @@
    "leader": "itabashi22-dsd"
   },
   "surrogate_rel_err": [
-   0.04,
-   -0.001,
-   0.002
+   0.044,
+   -0.002,
+   0.0
   ],
   "reward": 1.0
  },
@@ -56392,6 +54872,197 @@
   "reward": 1.0
  },
  {
+  "time": "2026-12-31T12:16:17",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "bankmap",
+  "parents": [
+   "714437bd35914a52"
+  ],
+  "sig": "ebd361f3dd751bc6",
+  "genome": {
+   "P": 1,
+   "W": 1,
+   "T": [
+    254,
+    16,
+    64,
+    241,
+    204,
+    186,
+    51,
+    219
+   ],
+   "S": [
+    [
+     127,
+     124,
+     54,
+     72,
+     61,
+     92,
+     70
+    ],
+    [
+     78,
+     51,
+     70,
+     64,
+     98,
+     27,
+     86
+    ],
+    [
+     113,
+     71,
+     103,
+     15,
+     28,
+     36,
+     88
+    ],
+    [
+     54,
+     6,
+     31,
+     55,
+     32,
+     106,
+     104
+    ],
+    [
+     114,
+     42,
+     22,
+     73,
+     33,
+     32,
+     122
+    ],
+    [
+     64,
+     78,
+     25,
+     18,
+     1,
+     30,
+     123
+    ],
+    [
+     18,
+     26,
+     96,
+     14,
+     1,
+     38,
+     89
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 900,
+   "gaps": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "routing_dynamic_bits": 14,
+   "address_terms": 376,
+   "lat": 3
+  },
+  "vector_seed": 2031038507,
+  "t_sim_s": 0.8,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 900,
+  "xc7": {
+   "lut": 439,
+   "ff": 104,
+   "dsp": 3,
+   "carry4": 43,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 4.5,
+  "sky130": {
+   "logic_um2": 20382.0,
+   "logic_kGE": 5.43,
+   "logic_ff": 152,
+   "delay_ps": 9256.07,
+   "fmax_est_mhz": 108.0372123374175,
+   "storage_ff_um2": 124036.5,
+   "storage_ff_kGE": 33.045,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 2.6,
+  "latency_ns": 8330.5,
+  "status": "EVALUATED",
+  "t_total_s": 8.2,
+  "surrogate_pred": [
+   8030.384229629385,
+   5.689336852408836,
+   414.7191142230097
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.599,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.036,
+   0.048,
+   -0.055
+  ],
+  "reward": 1.0
+ },
+ {
   "time": "2026-12-28T10:10:10",
   "origin": "engine",
   "prov": {
@@ -59259,6 +57930,197 @@
   "reward": 1.0
  },
  {
+  "time": "2026-12-31T11:30:02",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "sparsify",
+  "parents": [
+   "2398bda05377e5a8"
+  ],
+  "sig": "0abe992d0c7935ac",
+  "genome": {
+   "P": 1,
+   "W": 1,
+   "T": [
+    254,
+    16,
+    64,
+    241,
+    204,
+    201,
+    51,
+    219
+   ],
+   "S": [
+    [
+     127,
+     124,
+     54,
+     72,
+     70,
+     92,
+     61
+    ],
+    [
+     78,
+     51,
+     70,
+     64,
+     98,
+     27,
+     86
+    ],
+    [
+     113,
+     32,
+     103,
+     15,
+     28,
+     36,
+     88
+    ],
+    [
+     54,
+     6,
+     31,
+     55,
+     32,
+     104,
+     106
+    ],
+    [
+     114,
+     42,
+     22,
+     73,
+     33,
+     32,
+     122
+    ],
+    [
+     64,
+     78,
+     18,
+     30,
+     1,
+     25,
+     123
+    ],
+    [
+     14,
+     26,
+     97,
+     18,
+     1,
+     38,
+     89
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 899,
+   "gaps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 14,
+   "address_terms": 336,
+   "lat": 3
+  },
+  "vector_seed": 1000439710,
+  "t_sim_s": 0.8,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 899,
+  "xc7": {
+   "lut": 460,
+   "ff": 104,
+   "dsp": 3,
+   "carry4": 43,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 4.2,
+  "sky130": {
+   "logic_um2": 20101.8,
+   "logic_kGE": 5.355,
+   "logic_ff": 152,
+   "delay_ps": 10603.69,
+   "fmax_est_mhz": 94.30679320123465,
+   "storage_ff_um2": 124036.5,
+   "storage_ff_kGE": 33.045,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 2.5,
+  "latency_ns": 9532.7,
+  "status": "EVALUATED",
+  "t_total_s": 7.8,
+  "surrogate_pred": [
+   8010.272464675041,
+   5.68725933364397,
+   412.3875939985796
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.673,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.16,
+   0.062,
+   -0.104
+  ],
+  "reward": 1.0
+ },
+ {
   "time": "2026-12-28T09:15:25",
   "origin": "engine",
   "prov": {
@@ -59446,197 +58308,6 @@
    -0.165,
    0.068,
    -0.115
-  ],
-  "reward": 1.0
- },
- {
-  "time": "2026-12-28T11:51:03",
-  "origin": "engine",
-  "prov": {
-   "run": "gh-52254838024",
-   "git": "f312780",
-   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
-   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
-   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
-   "sky130_lib_sha256": "ec0e1067a35c8bf2"
-  },
-  "operator": "sparsify",
-  "parents": [
-   "87205d35660ad8dc"
-  ],
-  "sig": "1e923dc1652301c7",
-  "genome": {
-   "P": 1,
-   "W": 1,
-   "T": [
-    254,
-    75,
-    16,
-    11,
-    204,
-    250,
-    56,
-    33
-   ],
-   "S": [
-    [
-     124,
-     61,
-     54,
-     72,
-     70,
-     92,
-     127
-    ],
-    [
-     78,
-     27,
-     64,
-     117,
-     34,
-     86,
-     17
-    ],
-    [
-     88,
-     71,
-     67,
-     15,
-     36,
-     28,
-     113
-    ],
-    [
-     48,
-     6,
-     31,
-     55,
-     32,
-     106,
-     104
-    ],
-    [
-     88,
-     72,
-     98,
-     13,
-     8,
-     116,
-     17
-    ],
-    [
-     64,
-     78,
-     25,
-     18,
-     1,
-     30,
-     123
-    ],
-    [
-     18,
-     77,
-     96,
-     14,
-     86,
-     52,
-     1
-    ]
-   ],
-   "red": [
-    [
-     "fold",
-     18,
-     2482
-    ],
-    [
-     "foldn",
-     14,
-     261,
-     2
-    ],
-    [
-     "csub",
-     4
-    ],
-    [
-     "csub",
-     2
-    ],
-    [
-     "csub",
-     1
-    ]
-   ],
-   "pipe": [
-    1,
-    1,
-    0
-   ],
-   "gap": "min",
-   "carry": 1,
-   "xbar": "andor",
-   "zrom": "table"
-  },
-  "static": {
-   "pred_cycles": 899,
-   "gaps": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "routing_dynamic_bits": 14,
-   "address_terms": 324,
-   "lat": 3
-  },
-  "vector_seed": 1192848799,
-  "t_sim_s": 1.0,
-  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
-  "cycles_sim": 899,
-  "xc7": {
-   "lut": 441,
-   "ff": 104,
-   "dsp": 3,
-   "carry4": 43,
-   "lutram_cells": 0,
-   "bram_tiles": 0,
-   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
-  },
-  "t_xc7_s": 3.5,
-  "sky130": {
-   "logic_um2": 20119.3,
-   "logic_kGE": 5.36,
-   "logic_ff": 152,
-   "delay_ps": 10606.69,
-   "fmax_est_mhz": 94.2801194340553,
-   "storage_ff_um2": 124036.5,
-   "storage_ff_kGE": 33.045,
-   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
-  },
-  "t_sky130_s": 2.4,
-  "latency_ns": 9535.4,
-  "status": "EVALUATED",
-  "t_total_s": 7.4,
-  "surrogate_pred": [
-   7966.946017706314,
-   5.706746517973973,
-   410.81565496271315
-  ],
-  "market": {
-   "beats": [],
-   "beats_same_function": [],
-   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
-   "dominated_by": [],
-   "cycle_atp_vs_leader": 1.604,
-   "leader": "itabashi22-dsd"
-  },
-  "surrogate_rel_err": [
-   -0.164,
-   0.065,
-   -0.068
   ],
   "reward": 1.0
  },
@@ -60210,6 +58881,197 @@
    -0.161,
    0.064,
    -0.116
+  ],
+  "reward": 1.0
+ },
+ {
+  "time": "2026-12-31T09:42:08",
+  "origin": "engine",
+  "prov": {
+   "run": "gh-52927519021",
+   "git": "f312780",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "sky130_lib_sha256": "ec0e1067a35c8bf2"
+  },
+  "operator": "hazard",
+  "parents": [
+   "714437bd35914a52"
+  ],
+  "sig": "a8f49774b1275cd1",
+  "genome": {
+   "P": 1,
+   "W": 1,
+   "T": [
+    254,
+    16,
+    64,
+    241,
+    204,
+    250,
+    51,
+    219
+   ],
+   "S": [
+    [
+     127,
+     124,
+     54,
+     72,
+     61,
+     92,
+     70
+    ],
+    [
+     78,
+     51,
+     70,
+     64,
+     98,
+     27,
+     86
+    ],
+    [
+     113,
+     71,
+     103,
+     15,
+     28,
+     36,
+     88
+    ],
+    [
+     54,
+     6,
+     31,
+     55,
+     32,
+     106,
+     104
+    ],
+    [
+     114,
+     42,
+     22,
+     73,
+     33,
+     32,
+     122
+    ],
+    [
+     64,
+     78,
+     30,
+     18,
+     1,
+     25,
+     123
+    ],
+    [
+     18,
+     26,
+     96,
+     14,
+     1,
+     38,
+     89
+    ]
+   ],
+   "red": [
+    [
+     "fold",
+     18,
+     2482
+    ],
+    [
+     "foldn",
+     14,
+     261,
+     2
+    ],
+    [
+     "csub",
+     4
+    ],
+    [
+     "csub",
+     2
+    ],
+    [
+     "csub",
+     1
+    ]
+   ],
+   "pipe": [
+    1,
+    1,
+    0
+   ],
+   "gap": "min",
+   "carry": 1,
+   "xbar": "andor",
+   "zrom": "table"
+  },
+  "static": {
+   "pred_cycles": 899,
+   "gaps": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "routing_dynamic_bits": 14,
+   "address_terms": 350,
+   "lat": 3
+  },
+  "vector_seed": 1604153117,
+  "t_sim_s": 0.8,
+  "functional": "FUNCTIONAL (SIM, 10 vectors vs FIPS 203 golden NTT, a test not a proof; reducer and add/sub RTL exhaustively checked)",
+  "cycles_sim": 899,
+  "xc7": {
+   "lut": 439,
+   "ff": 104,
+   "dsp": 3,
+   "carry4": 43,
+   "lutram_cells": 0,
+   "bram_tiles": 0,
+   "label": "SYNTH:xc7-yosys (Yosys 0.33 synth_xilinx, banks black-boxed, no place/route, fmax not measured)"
+  },
+  "t_xc7_s": 4.2,
+  "sky130": {
+   "logic_um2": 20094.3,
+   "logic_kGE": 5.353,
+   "logic_ff": 152,
+   "delay_ps": 10606.69,
+   "fmax_est_mhz": 94.2801194340553,
+   "storage_ff_um2": 124036.5,
+   "storage_ff_kGE": 33.045,
+   "label": "SYNTH:sky130 (tt_025C_1v80; Yosys 0.33 generic synthesis + ABC map/stime; flops as dfxtp_1; no buffering, placement or wires)"
+  },
+  "t_sky130_s": 2.5,
+  "latency_ns": 9535.4,
+  "status": "EVALUATED",
+  "t_total_s": 7.8,
+  "surrogate_pred": [
+   8010.101461574268,
+   5.687061637514406,
+   413.6814067252674
+  ],
+  "market": {
+   "beats": [],
+   "beats_same_function": [],
+   "indicative_only": "tool mismatch (Yosys synthesis vs Vivado P&R); fmax and BRAM not compared",
+   "dominated_by": [],
+   "cycle_atp_vs_leader": 1.597,
+   "leader": "itabashi22-dsd"
+  },
+  "surrogate_rel_err": [
+   -0.16,
+   0.062,
+   -0.058
   ],
   "reward": 1.0
  },
