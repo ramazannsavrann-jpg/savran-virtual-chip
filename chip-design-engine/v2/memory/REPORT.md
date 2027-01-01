@@ -1,6 +1,6 @@
 # SAVRAN engine v2: ML-KEM forward-NTT search report
 
-Generated 2026-12-31 13:01 UTC from `memory/designs/*.jsonl` (6770 records). Every design below was chosen by the engine (lanes, bank map, schedules, pipeline, styles, reducer) inside generator templates written by Claude; no design was written by hand, and novelty against the literature is not claimed (memory-based in-place NTTs with conflict-free bank maps are a known class). Correctness: each EVALUATED design matched the FIPS 203 golden NTT on all 256 coefficients of 10 vectors in Icarus simulation (a test, not a proof) and its SIM cycles equalled the static model; the reduction and add/sub RTL is checked exhaustively with Verilator. Labels: cycles = SIM; delay/kGE = SYNTH:sky130 (Yosys+ABC, no placement); latency ns = SIM cycles x SYNTH:sky130 delay; LUT/FF/DSP = SYNTH:xc7-yosys (not Vivado, no P&R, fmax not measured). Coefficient storage (256x12 bit) is excluded from logic, as in BRAM-based papers; papers without BRAM include storage in their LUTs.
+Generated 2027-01-01 13:32 UTC from `memory/designs/*.jsonl` (7027 records). Every design below was chosen by the engine (lanes, bank map, schedules, pipeline, styles, reducer) inside generator templates written by Claude; no design was written by hand, and novelty against the literature is not claimed (memory-based in-place NTTs with conflict-free bank maps are a known class). Correctness: each EVALUATED design matched the FIPS 203 golden NTT on all 256 coefficients of 10 vectors in Icarus simulation (a test, not a proof) and its SIM cycles equalled the static model; the reduction and add/sub RTL is checked exhaustively with Verilator. Labels: cycles = SIM; delay/kGE = SYNTH:sky130 (Yosys+ABC, no placement); latency ns = SIM cycles x SYNTH:sky130 delay; LUT/FF/DSP = SYNTH:xc7-yosys (not Vivado, no P&R, fmax not measured). Coefficient storage (256x12 bit) is excluded from logic, as in BRAM-based papers; papers without BRAM include storage in their LUTs.
 
 **Headline:** best engine design by LUT x cycles is `92fc9d04`: 900 SIM cycles, 288 LUT / 74 FF / 3 DSP (SYNTH:xc7-yosys) = **1.049x** the market leader itabashi22-dsd (274 LUT x 902 cycles, 1 DSP, FNTT+INTT, Vivado P&R). Gate M1 (ratio <= 1 and DSP not higher): **not reached**. Not same-condition (tool, function, fmax): research class C.
 
@@ -8,29 +8,29 @@ Generated 2026-12-31 13:01 UTC from `memory/designs/*.jsonl` (6770 records). Eve
 
 | status | count |
 |---|---|
-| EVALUATED | 6406 |
-| FILTERED_SURROGATE | 363 |
+| EVALUATED | 6653 |
+| FILTERED_SURROGATE | 373 |
 | EVAL_ERROR | 1 |
 
 ## Operators (learned by UCB1 from these outcomes)
 
 | operator | tries | mean reward | entered the front |
 |---|---|---|---|
-| crossover | 773 | 0.41 | 126 |
-| schedule | 1855 | 0.38 | 482 |
-| hazard | 499 | 0.38 | 108 |
-| sparsify | 1444 | 0.37 | 356 |
-| bankmap | 519 | 0.33 | 120 |
-| gap | 466 | 0.33 | 83 |
-| routing | 185 | 0.30 | 26 |
-| style | 214 | 0.27 | 37 |
-| reduction | 170 | 0.25 | 22 |
-| lanes | 143 | 0.24 | 2 |
+| crossover | 847 | 0.41 | 134 |
+| schedule | 1906 | 0.38 | 491 |
+| sparsify | 1463 | 0.37 | 357 |
+| hazard | 533 | 0.37 | 112 |
+| bankmap | 536 | 0.33 | 123 |
+| gap | 474 | 0.32 | 83 |
+| routing | 202 | 0.30 | 28 |
+| style | 215 | 0.27 | 37 |
+| lanes | 162 | 0.24 | 3 |
+| reduction | 174 | 0.24 | 22 |
 | pipeline | 69 | 0.13 | 5 |
 | invent_reduction | 67 | 0.13 | 3 |
-| random | 366 | 0.02 | 7 |
+| random | 379 | 0.02 | 7 |
 
-Surrogate (least squares on log objectives): median |relative error| 0.04 over 19173 predictions.
+Surrogate (least squares on log objectives): median |relative error| 0.04 over 19914 predictions.
 
 ## Pareto front (latency, logic kGE, xc7 LUT)
 
